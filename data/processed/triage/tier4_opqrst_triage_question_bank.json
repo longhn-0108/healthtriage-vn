@@ -1,0 +1,1865 @@
+[
+  {
+    "symptom_group_id": "SYM_01_FEVER",
+    "clinical_symptom_name": "Sốt cấp tính (Thân nhiệt đo ở nách hoặc trán từ 37.5°C – 38.0°C trở lên)",
+    "trigger_keywords": [
+      "sốt",
+      "nóng người",
+      "ớn lạnh",
+      "rét run",
+      "nhiệt độ cao",
+      "hạ sốt"
+    ],
+    "opqrst_questions": {
+      "O_onset": "Tình trạng sốt bắt đầu từ mấy ngày nay và khởi phát đột ngột (sốt cao ngay từ đầu) hay tăng dần?",
+      "P_provocation_palliation": "Sau khi lau mát hoặc dùng thuốc hạ sốt, thân nhiệt có giảm xuống được không hay sốt cao liên tục không đáp ứng?",
+      "Q_quality": "Bạn sốt từng cơn kèm gai rét, rét run (cảm giác lạnh run người trước khi nóng lên) hay sốt nóng âm ỉ cả ngày?",
+      "R_region_localizing": "Bạn có kèm theo dấu hiệu khu trú ở cơ quan nào không, ví dụ: đau rát họng, ho khạc đờm, đau tai, đau bụng hay tiểu buốt (đi tiểu đau rát)?",
+      "S_severity_associated": "Nhiệt độ cao nhất đo bằng nhiệt kế là bao nhiêu độ C? Có kèm theo các dấu hiệu cảnh báo như: xuất huyết dưới da (chấm đỏ trên da căng da không mất), chảy máu chân răng, đau đầu dữ dội, cứng gáy hay nôn liên tục không?",
+      "T_time_patient_context": "Người bệnh bao nhiêu tuổi, có đang mang thai, có bệnh nền mạn tính hoặc đang trong vùng dịch Sốt xuất huyết không?"
+    },
+    "risk_stratification_rules": {
+      "LEVEL_1_EMERGENCY_115": "Sốt kèm lơ mơ, hôn mê, co giật, cứng gáy, khó thở, tím tái, tụt huyết áp, hoặc sốt ở trẻ sơ sinh dưới 2–3 tháng tuổi.",
+      "LEVEL_2_URGENT_24H": "Sốt cao >= 39.5°C không giảm sau khi dùng thuốc hạ sốt đúng liều; sốt từ ngày thứ 3 trở đi nghi ngờ Sốt xuất huyết Dengue; sốt kèm chấm xuất huyết dưới da, nôn nhiều, đau bụng vùng gan (hạ sườn phải); sốt ở phụ nữ mang thai hoặc người suy giảm miễn dịch.",
+      "LEVEL_3_ROUTINE_VISIT": "Sốt nhẹ đến vừa (38.0°C – 38.8°C) kéo dài quá 48–72 giờ chưa rõ nguyên nhân hoặc tái phát nhiều lần.",
+      "LEVEL_4_SELF_CARE_OTC": "Sốt nhẹ dưới 38.5°C–39.0°C mới khởi phát dưới 48 giờ ở người lớn khỏe mạnh, tỉnh táo, uống nước tốt, kèm triệu chứng cảm lạnh thông thường và không có dấu hiệu cảnh báo."
+    },
+    "referral_specialties": [
+      "Khoa Truyền nhiễm",
+      "Khoa Nội Tổng quát",
+      "Khoa Nhi (nếu là trẻ em)"
+    ],
+    "search_topics_t3": [
+      "sốt xuất huyết",
+      "cúm",
+      "sốt rét",
+      "nhiễm khuẩn",
+      "sốt"
+    ],
+    "otc_keywords_t2": [
+      "paracetamol",
+      "oresol"
+    ],
+    "linked_tier3_topics": [
+      {
+        "specialty": "Truyền nhiễm",
+        "topic_title": "BỆNH VIÊM MÀNG NÃO NHIỄM KHUẨN",
+        "doc_id": "DOC_057",
+        "filename": "Truyen-nhiem-1.pdf"
+      },
+      {
+        "specialty": "Truyền nhiễm",
+        "topic_title": "BỆNH SỐT RÉT KHÁNG THUỐC",
+        "doc_id": "DOC_057",
+        "filename": "Truyen-nhiem-1.pdf"
+      },
+      {
+        "specialty": "Truyền nhiễm",
+        "topic_title": "BỆNH CÚM MÙA",
+        "doc_id": "DOC_057",
+        "filename": "Truyen-nhiem-1.pdf"
+      },
+      {
+        "specialty": "Truyền nhiễm",
+        "topic_title": "BỆNH SỐT MÒ",
+        "doc_id": "DOC_057",
+        "filename": "Truyen-nhiem-1.pdf"
+      },
+      {
+        "specialty": "Truyền nhiễm",
+        "topic_title": "NHIỄM KHUẨN HUYẾT",
+        "doc_id": "DOC_057",
+        "filename": "Truyen-nhiem-1.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "SỐC NHIỄM KHUẨN",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      }
+    ],
+    "allowed_level4_otc_generics": [
+      {
+        "monograph_id": "dtqgvn2-drug-0500",
+        "drug_name_vi": "PARACETAMOL",
+        "international_name_inn": "Paracetamol",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột sủi bọt để pha dung dịch uống",
+          "Cốm pha dung dịch uống",
+          "Cốm pha hỗn dịch"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0335",
+        "drug_name_vi": "IBUPROFEN",
+        "international_name_inn": "Ibuprofen",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha hỗn dịch uống",
+          "Cốm pha dung dịch uống",
+          "Cốm sủi bọt"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0313",
+        "drug_name_vi": "GLUCOSE",
+        "international_name_inn": "Glucose/Dextrose",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha dung dịch uống",
+          "Thuốc bột",
+          "Thuốc bột pha dung dịch uống"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0010",
+        "drug_name_vi": "ACID ASCORBIC",
+        "international_name_inn": "Ascorbic acid",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch uống",
+          "Dung dịch uống giọt",
+          "Sirô"
+        ]
+      }
+    ]
+  },
+  {
+    "symptom_group_id": "SYM_02_COUGH_RESPIRATORY",
+    "clinical_symptom_name": "Ho, Đau họng & Triệu chứng Đường hô hấp (Viêm đường hô hấp trên hoặc dưới)",
+    "trigger_keywords": [
+      "ho",
+      "ho khan",
+      "ho có đờm",
+      "đau họng",
+      "rát họng",
+      "sổ mũi",
+      "nghẹt mũi",
+      "khàn tiếng"
+    ],
+    "opqrst_questions": {
+      "O_onset": "Triệu chứng ho hoặc đau họng bắt đầu từ bao giờ (vài ngày nay hay đã kéo dài trên 2 tuần)?",
+      "P_provocation_palliation": "Cơn ho có tăng lên khi nằm xuống ban đêm, khi gặp không khí lạnh, bụi khói hoặc khi gắng sức không?",
+      "Q_quality": "Bạn bị ho khan (ho không có chất tiết) hay ho có đờm? Nếu có đờm thì đờm có màu gì (trắng trong, vàng đặc, xanh hay có lẫn tia máu)?",
+      "R_region_localizing": "Ngoài ho, bạn có cảm giác đau tức vùng ngực khi hít sâu, đau rát vùng hầu họng hay đau nhức vùng xoang mặt (trán, hai bên cánh mũi) không?",
+      "S_severity_associated": "Có kèm theo sốt cao, thở khò khè (tiếng thở rít nhẹ ở ngực), khó thở, sụt cân không rõ nguyên nhân hoặc đổ mồ hôi trộm về chiều đêm không?",
+      "T_time_patient_context": "Bạn có tiền sử bệnh Hen phế quản, Bệnh phổi tắc nghẽn mạn tính (COPD), trào ngược dạ dày hoặc đang dùng thuốc huyết áp nhóm ức chế men chuyển (như Enalapril, Perindopril) không?"
+    },
+    "risk_stratification_rules": {
+      "LEVEL_1_EMERGENCY_115": "Ho kèm khó thở cấp, tím tái môi/đầu chi, không nói được trọn câu, khái huyết (ho ra máu tươi), thở rít thanh quản hoặc SpO2 < 94%.",
+      "LEVEL_2_URGENT_24H": "Ho đờm mủ xanh/vàng đặc kèm sốt cao >= 39°C, đau ngực khi hít thở sâu (nghi viêm phổi); trẻ em ho kèm thở nhanh hoặc rút lõm lồng ngực.",
+      "LEVEL_3_ROUTINE_VISIT": "Ho kéo dài trên 7–14 ngày không giảm (cần tầm soát Lao phổi, Hen phế quản, COPD hoặc ho do trào ngược dạ dày).",
+      "LEVEL_4_SELF_CARE_OTC": "Ho khan hoặc ho đờm trắng nhẹ, sổ mũi, đau rát họng nhẹ mới khởi phát vài ngày do cảm lạnh thông thường, không sốt cao, không khó thở."
+    },
+    "referral_specialties": [
+      "Khoa Nội Hô hấp",
+      "Chuyên khoa Tai Mũi Họng"
+    ],
+    "search_topics_t3": [
+      "viêm phổi",
+      "hen phế quản",
+      "copd",
+      "viêm mũi họng",
+      "ho"
+    ],
+    "otc_keywords_t2": [
+      "acetylcystein",
+      "bromhexin",
+      "guaifenesin",
+      "dextromethorphan",
+      "loratadin",
+      "cetirizin",
+      "natri clorid"
+    ],
+    "linked_tier3_topics": [
+      {
+        "specialty": "Truyền nhiễm",
+        "topic_title": "ĐÁNH GIÁ CỦA WHO",
+        "doc_id": "DOC_001",
+        "filename": "1.-Chẩn-đoán-điều-trị-và-dự-phòng-COVID-19.GSK_.pdf"
+      },
+      {
+        "specialty": "Truyền nhiễm",
+        "topic_title": "SỐC NHIỄM TRÙNG (SEPSIS SHOCK)",
+        "doc_id": "DOC_001",
+        "filename": "1.-Chẩn-đoán-điều-trị-và-dự-phòng-COVID-19.GSK_.pdf"
+      },
+      {
+        "specialty": "Truyền nhiễm",
+        "topic_title": "VIÊM PHỔI BỆNH VIỆN",
+        "doc_id": "DOC_001",
+        "filename": "1.-Chẩn-đoán-điều-trị-và-dự-phòng-COVID-19.GSK_.pdf"
+      },
+      {
+        "specialty": "Truyền nhiễm",
+        "topic_title": "TUẦN HOÀN TRẺ EM",
+        "doc_id": "DOC_001",
+        "filename": "1.-Chẩn-đoán-điều-trị-và-dự-phòng-COVID-19.GSK_.pdf"
+      },
+      {
+        "specialty": "Truyền nhiễm",
+        "topic_title": "CHO NGƯỜI NHIỄM COVID-19 TẠI NHÀ",
+        "doc_id": "DOC_024",
+        "filename": "HD-DM-thuốc-điều-trị-tại-nhà-COVID.-2021.08.25.pdf"
+      },
+      {
+        "specialty": "Truyền nhiễm",
+        "topic_title": "HOẶC NGHI NGỜ NHIỄM MERS-CoV",
+        "doc_id": "DOC_047",
+        "filename": "Hướng-dẫn-phòng-chống-MERS-CoV.pdf"
+      }
+    ],
+    "allowed_level4_otc_generics": [
+      {
+        "monograph_id": "dtqgvn2-drug-0006",
+        "drug_name_vi": "ACETYLCYSTEIN",
+        "international_name_inn": "Acetylcysteine",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha dung dịch uống",
+          "Bột pha hỗn dịch uống",
+          "Cốm pha hỗn dịch"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0041",
+        "drug_name_vi": "AMBROXOL",
+        "international_name_inn": "Ambroxol",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Cốm pha hỗn dịch",
+          "Dung dịch uống",
+          "Si rô"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0087",
+        "drug_name_vi": "BROMHEXIN HYDROCLORID",
+        "international_name_inn": "Bromhexine hydrochloride",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch uống",
+          "Si rô",
+          "Siro"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0321",
+        "drug_name_vi": "GUAIFENESIN",
+        "international_name_inn": "Guaifenesin",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch uống",
+          "Sirô",
+          "Viên nang mềm"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0131",
+        "drug_name_vi": "CETIRIZIN HYDROCLORID",
+        "international_name_inn": "Cetirizine hydrochloride",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch uống",
+          "Viên nang cứng",
+          "Viên nang mềm"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0399",
+        "drug_name_vi": "LORATADIN",
+        "international_name_inn": "Loratadine",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch uống",
+          "Siro",
+          "Sirô"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0450",
+        "drug_name_vi": "NATRI CLORID",
+        "international_name_inn": "Sodium chloride",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha dung dịch uống",
+          "Dung dịch dùng ngoài",
+          "Dung dịch dùng ngoài (nước súc miệng)"
+        ]
+      }
+    ]
+  },
+  {
+    "symptom_group_id": "SYM_03_ABDOMINAL_PAIN_DYSPEPSIA",
+    "clinical_symptom_name": "Đau bụng, Đau vùng thượng vị & Rối loạn tiêu hóa trên (Đau dạ dày - tá tràng, Trào ngược hoặc Đau bụng cấp)",
+    "trigger_keywords": [
+      "đau bụng",
+      "đau dạ dày",
+      "thượng vị",
+      "đau vùng thượng vị",
+      "ợ hơi",
+      "ợ chua",
+      "trào ngược",
+      "nóng rát sau xương ức",
+      "đầy bụng",
+      "khó tiêu",
+      "hố chậu phải",
+      "hạ sườn phải"
+    ],
+    "opqrst_questions": {
+      "O_onset": "Cơn đau bụng khởi phát đột ngột dữ dội hay đau âm ỉ từ từ nhiều ngày nay?",
+      "P_provocation_palliation": "Cơn đau thay đổi thế nào theo bữa ăn (đau tăng khi đói, đau sau khi ăn no, đồ chua cay) hay giảm đi sau khi uống thuốc trung hòa axit/sau khi đại tiện?",
+      "Q_quality": "Tính chất đau như thế nào: đau âm ỉ, cảm giác nóng rát, hay đau quặn từng cơn dữ dội?",
+      "R_region_localizing": "Vị trí đau chính xác ở đâu: vùng thượng vị (vùng bụng trên, ngay dưới xương ức và trên rốn), vùng hạ sườn phải (dưới bờ sườn bên phải), vùng hố chậu phải (bụng dưới bên phải) hay vùng hạ vị (bụng dưới rốn)? Cơn đau có lan ra sau lưng không?",
+      "S_severity_associated": "Mức độ đau từ 1–10 là bao nhiêu? Có kèm theo sốt, nôn ói nhiều, vàng da, vàng mắt, nôn ra máu hoặc đại tiện phân đen (đi ngoài phân đen như bã cà phê) không?",
+      "T_time_patient_context": "Bạn có đang dùng thuốc giảm đau chống viêm (như Ibuprofen, Meloxicam, Diclofenac, Corticoid) không? Nếu là phụ nữ trong độ tuổi sinh sản, bạn có khả năng đang mang thai hoặc trễ kinh không?"
+    },
+    "risk_stratification_rules": {
+      "LEVEL_1_EMERGENCY_115": "Đau bụng dữ dội kèm co cứng thành bụng (bụng cứng như gỗ), nôn ra máu, đại tiện phân đen, choáng váng tụt huyết áp, hoặc phụ nữ mang thai/trễ kinh đau bụng cấp kèm ra máu âm đạo.",
+      "LEVEL_2_URGENT_24H": "Đau khu trú ở vùng hố chậu phải (bụng dưới bên phải) kèm sốt/buồn nôn (nghi Viêm ruột thừa cấp); đau vùng hạ sườn phải kèm sốt và vàng da (nghi Viêm đường mật/túi mật cấp); đau bụng dữ dội lan ra sau lưng (nghi Viêm tụy cấp).",
+      "LEVEL_3_ROUTINE_VISIT": "Đau vùng thượng vị hoặc ợ hơi, ợ chua kéo dài trên 2 tuần, tái phát nhiều lần, hoặc kèm sụt cân, nuốt nghẹn (cần nội soi tiêu hóa và tầm soát vi khuẩn H. pylori).",
+      "LEVEL_4_SELF_CARE_OTC": "Đầy bụng, khó tiêu, ợ chua hoặc đau âm ỉ nhẹ vùng thượng vị sau khi ăn đồ chua cay/ăn quá no, không có triệu chứng cờ đỏ."
+    },
+    "referral_specialties": [
+      "Khoa Nội Tiêu hóa - Gan mật",
+      "Khoa Ngoại Tiêu hóa (nếu nghi bụng ngoại khoa)"
+    ],
+    "search_topics_t3": [
+      "đau bụng",
+      "loét dạ dày",
+      "trào ngược",
+      "viêm tụy cấp",
+      "xuất huyết tiêu hóa"
+    ],
+    "otc_keywords_t2": [
+      "nhôm hydroxyd",
+      "magnesi",
+      "simethicon",
+      "alverin",
+      "famotidin"
+    ],
+    "linked_tier3_topics": [
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "ĐAU BỤNG CHỨC NĂNG",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "BỆNH TRÀO NGƯỢC DẠ DÀY THỰC QUẢN",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "XUẤT HUYẾT TIÊU HÓA",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "XUẤT HUYẾT TIÊU HÓA TRÊN",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "XUẤT HUYẾT TIÊU HÓA DƯỚI",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "LOÉT DẠ DÀY TÁ TRÀNG Ở TRẺ EM",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      }
+    ],
+    "allowed_level4_otc_generics": [
+      {
+        "monograph_id": "dtqgvn2-drug-0460",
+        "drug_name_vi": "NHÔM HYDROXYD",
+        "international_name_inn": "Aluminium hydroxide",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha hỗn dịch uống",
+          "Gel uống",
+          "Hỗn dịch uống"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0461",
+        "drug_name_vi": "NHÔM PHOSPHAT",
+        "international_name_inn": "Aluminium phosphate",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Hỗn dịch uống",
+          "Nguyên liệu làm thuốc"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0623",
+        "drug_name_vi": "THUỐC CHỐNG ACID CHỨA MAGNESI",
+        "international_name_inn": "Magnesium antacids",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Gel uống",
+          "Hỗn dịch uống",
+          "Hỗn dịch uống."
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0583",
+        "drug_name_vi": "SIMETICON",
+        "international_name_inn": "Simeticone",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Gel uống",
+          "Hỗn dịch thuốc",
+          "Hỗn dịch uống"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0593",
+        "drug_name_vi": "SUCRALFAT",
+        "international_name_inn": "Sucralfate",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Cốm pha hỗn dịch uống",
+          "Hỗn dịch uống",
+          "Hỗn dịch uống."
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0263",
+        "drug_name_vi": "FAMOTIDIN",
+        "international_name_inn": "Famotidine",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Viên nén nhai"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0039",
+        "drug_name_vi": "ALVERIN CITRAT",
+        "international_name_inn": "Alverine citrate",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Viên nang mềm"
+        ]
+      }
+    ]
+  },
+  {
+    "symptom_group_id": "SYM_04_DIARRHEA_VOMITING",
+    "clinical_symptom_name": "Tiêu chảy cấp & Nôn ói (Đi ngoài phân lỏng hoặc phân nước từ 3 lần trở lên trong 24 giờ)",
+    "trigger_keywords": [
+      "tiêu chảy",
+      "đi ngoài phân lỏng",
+      "đi cầu lỏng",
+      "đau bụng đi ngoài",
+      "buồn nôn",
+      "nôn",
+      "ngộ độc thực phẩm"
+    ],
+    "opqrst_questions": {
+      "O_onset": "Tình trạng tiêu chảy hoặc nôn bắt đầu từ khi nào, sau khi ăn thực phẩm gì nghi ngờ không?",
+      "P_provocation_palliation": "Người bệnh có uống được nước hoặc dung dịch bù nước điện giải (Oresol) không, hay cứ uống vào là nôn ra ngay?",
+      "Q_quality": "Tính chất phân như thế nào: phân lỏng toàn nước, phân đục như nước vo gạo, hay phân có nhầy máu mũi (phân có chất nhầy lẫn máu đỏ)?",
+      "R_region_localizing": "Có đau quặn bụng quanh rốn hoặc cảm giác mót rặn (muốn đi đại tiện liên tục nhưng đi xong vẫn tức hậu môn) không?",
+      "S_severity_associated": "Đi ngoài bao nhiêu lần một ngày? Có dấu hiệu mất nước như: khát nước nhiều, môi khô, mắt trũng, dấu hiệu véo da mất chậm (véo da bụng thấy nếp da lâu phẳng lại), tiểu rất ít hoặc sốt cao không?",
+      "T_time_patient_context": "Người bệnh là trẻ nhỏ, người cao tuổi hay người trưởng thành? Đã tự ý dùng thuốc cầm tiêu chảy nào chưa?"
+    },
+    "risk_stratification_rules": {
+      "LEVEL_1_EMERGENCY_115": "Tiêu chảy/nôn kèm dấu hiệu mất nước nặng (li bì, mắt rất trũng, không uống được nước, mạch nhanh, tụt huyết áp, vô niệu), phân toàn nước đục như nước vo gạo xối xả (nghi bệnh Tả) hoặc nôn ra máu/phân đen.",
+      "LEVEL_2_URGENT_24H": "Đi ngoài phân có nhầy máu kèm sốt cao >= 38.5°C và mót rặn (hội chứng lỵ/nhiễm khuẩn đường ruột); nôn liên tục không thể bù nước bằng đường uống; tiêu chảy ở trẻ dưới 6 tháng tuổi hoặc người già suy kiệt.",
+      "LEVEL_3_ROUTINE_VISIT": "Tiêu chảy kéo dài trên 3–5 ngày ở người lớn hoặc trên 2 ngày ở trẻ em mà không thuyên giảm.",
+      "LEVEL_4_SELF_CARE_OTC": "Tiêu chảy phân lỏng nhẹ 3–5 lần/ngày, không có máu trong phân, không sốt cao, người bệnh tỉnh táo và uống bù dịch Oresol tốt (Lưu ý: tuyệt đối không tự dùng Loperamid nếu nghi ngờ nhiễm khuẩn/có sốt/phân có máu)."
+    },
+    "referral_specialties": [
+      "Khoa Nội Tiêu hóa",
+      "Khoa Truyền nhiễm",
+      "Khoa Nhi (đối với trẻ em)"
+    ],
+    "search_topics_t3": [
+      "tiêu chảy",
+      "mất nước",
+      "lỵ",
+      "tả",
+      "oresol"
+    ],
+    "otc_keywords_t2": [
+      "oresol",
+      "diosmectit",
+      "loperamid",
+      "kẽm",
+      "berberin",
+      "saccharomyces"
+    ],
+    "linked_tier3_topics": [
+      {
+        "specialty": "Truyền nhiễm",
+        "topic_title": "BỆNH LỴ TRỰC KHUẨN",
+        "doc_id": "DOC_057",
+        "filename": "Truyen-nhiem-1.pdf"
+      },
+      {
+        "specialty": "Truyền nhiễm",
+        "topic_title": "BỆNH TIÊU CHẢY DO VI KHUẨN",
+        "doc_id": "DOC_057",
+        "filename": "Truyen-nhiem-1.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "TIÊU CHẢY CẤP",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "TIÊU CHẢY KÉO DÀI",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "HƯỚNG DẪ XỬ TRÍ TIÊU CHẢY Ở TRẺ EM",
+        "doc_id": "DOC_050",
+        "filename": "Hướng-dẫn-xử-trí-tiêu-chảy-ở-trẻ-em.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "ORS, ORESOL :",
+        "doc_id": "DOC_050",
+        "filename": "Hướng-dẫn-xử-trí-tiêu-chảy-ở-trẻ-em.pdf"
+      }
+    ],
+    "allowed_level4_otc_generics": [
+      {
+        "monograph_id": "dtqgvn2-drug-0313",
+        "drug_name_vi": "GLUCOSE",
+        "international_name_inn": "Glucose/Dextrose",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha dung dịch uống",
+          "Thuốc bột",
+          "Thuốc bột pha dung dịch uống"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0450",
+        "drug_name_vi": "NATRI CLORID",
+        "international_name_inn": "Sodium chloride",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha dung dịch uống",
+          "Dung dịch dùng ngoài",
+          "Dung dịch dùng ngoài (nước súc miệng)"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0210",
+        "drug_name_vi": "DIOSMECTIT",
+        "international_name_inn": "Diosmectite",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha hỗn dịch uống",
+          "Cốm pha hỗn dịch uống",
+          "Hỗn dịch uống"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0374",
+        "drug_name_vi": "LACTOBACILLUS ACIDOPHILUS",
+        "international_name_inn": "Lactobacillus acidophilus",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột cốm",
+          "Thuốc bột uống",
+          "Viên nang cứng"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0397",
+        "drug_name_vi": "LOPERAMID",
+        "international_name_inn": "Loperamide",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Viên nang cứng",
+          "Viên nang cứng",
+          "Viên nén"
+        ]
+      }
+    ]
+  },
+  {
+    "symptom_group_id": "SYM_05_HEADACHE_DIZZINESS",
+    "clinical_symptom_name": "Đau đầu & Chóng mặt / Hoa mắt (Đau đầu nguyên phát hoặc thứ phát, Rối loạn tiền đình)",
+    "trigger_keywords": [
+      "đau đầu",
+      "nhức đầu",
+      "đau nửa đầu",
+      "chóng mặt",
+      "hoa mắt",
+      "choáng váng",
+      "tiền đình",
+      "mất thăng bằng"
+    ],
+    "opqrst_questions": {
+      "O_onset": "Cơn đau đầu hoặc chóng mặt xuất hiện đột ngột dữ dội trong vài giây/vài phút hay khởi phát từ từ?",
+      "P_provocation_palliation": "Cơn đau đầu/chóng mặt có tăng lên khi thay đổi tư thế đầu (nằm nghiêng, ngồi dậy), khi tiếp xúc ánh sáng mạnh/tiếng ồn, hoặc giảm đi khi nghỉ ngơi trong phòng tối không?",
+      "Q_quality": "Cảm giác đau căng tức cả hai bên đầu như có vòng siết, đau nhói giật theo nhịp mạch đập ở một bên đầu, hay cảm giác mọi vật xung quanh xoay tròn (chóng mặt tư thế)?",
+      "R_region_localizing": "Đau tập trung ở vùng trán, thái dương, vùng chẩm (sau gáy) hay lan xuống cổ vai gáy?",
+      "S_severity_associated": "Có kèm theo dấu hiệu thần kinh nguy hiểm nào không: sốt cao, cứng gáy (không cúi sát cằm vào ngực được), nôn vọt (nôn mạnh đột ngột không cần buồn nôn trước), nhìn đôi/nhìn mờ, méo miệng, tê yếu tay chân hay nói ngọng không?",
+      "T_time_patient_context": "Bạn có tiền sử Tăng huyết áp, Đau nửa đầu (Migraine), mới bị chấn thương vùng đầu gần đây, hoặc đang mang thai không?"
+    },
+    "risk_stratification_rules": {
+      "LEVEL_1_EMERGENCY_115": "Đau đầu dữ dội đột ngột như sét đánh; đau đầu/chóng mặt kèm méo miệng, yếu liệt tay chân, nói ngọng (Đột quỵ não); kèm sốt cao, cứng gáy, nôn vọt (Hội chứng màng não); hoặc xuất hiện sau chấn thương sọ não.",
+      "LEVEL_2_URGENT_24H": "Đau đầu kèm huyết áp tăng cao (>= 160/100 mmHg); đau đầu mới xuất hiện ở người trên 50 tuổi hoặc ở phụ nữ đang mang thai (tầm soát Tiền sản giật); đau đầu kèm suy giảm thị lực.",
+      "LEVEL_3_ROUTINE_VISIT": "Đau đầu tái diễn nhiều lần trong tháng, đau nửa đầu Migraine ảnh hưởng sinh hoạt, hoặc chóng mặt kéo dài nhiều ngày.",
+      "LEVEL_4_SELF_CARE_OTC": "Đau đầu căng thẳng mức độ nhẹ–vừa do thiếu ngủ, làm việc căng thẳng hoặc cảm lạnh nhẹ, huyết áp bình thường, không có triệu chứng thần kinh khu trú."
+    },
+    "referral_specialties": [
+      "Khoa Nội Thần kinh",
+      "Khoa Tim mạch (nếu kèm Tăng huyết áp)",
+      "Khoa Tai Mũi Họng (nếu chóng mặt tiền đình ngoại biên)"
+    ],
+    "search_topics_t3": [
+      "đau đầu",
+      "chóng mặt",
+      "tăng áp lực nội sọ",
+      "đột quỵ",
+      "tăng huyết áp"
+    ],
+    "otc_keywords_t2": [
+      "paracetamol",
+      "cinnarizin",
+      "ginkgo"
+    ],
+    "linked_tier3_topics": [
+      {
+        "specialty": "Tim mạch",
+        "topic_title": "CHẨN ĐOÁN VÀ ĐIỀU TRỊ TĂNG HUYẾT ÁP",
+        "doc_id": "DOC_063",
+        "filename": "huong_dan_chan_doan_dieu_tri_tha.pdf"
+      },
+      {
+        "specialty": "Tim mạch",
+        "topic_title": "QUY TRÌNH 4 BƯỚC ĐIỀU TRỊ TĂNG HUYẾT ÁP TẠI TUYẾN CƠ SỞ",
+        "doc_id": "DOC_063",
+        "filename": "huong_dan_chan_doan_dieu_tri_tha.pdf"
+      },
+      {
+        "specialty": "Tim mạch",
+        "topic_title": "CHIẾN LƯỢC ĐIỀU TRỊ TĂNG HUYẾT ÁP THEO ĐỘ HUYẾT ÁP VÀ NGUY CƠ TIM MẠCH",
+        "doc_id": "DOC_063",
+        "filename": "huong_dan_chan_doan_dieu_tri_tha.pdf"
+      },
+      {
+        "specialty": "Thần kinh - Phục hồi chức năng",
+        "topic_title": "CHO BỆNH NHÂN ĐỘT QUỴ",
+        "doc_id": "DOC_016",
+        "filename": "392b42f573936b2213f1ce73ebe82fa6Huong-dan-Hoat-dong-tri-lieu-Dot-quy.pdf"
+      },
+      {
+        "specialty": "Thần kinh - Phục hồi chức năng",
+        "topic_title": "NGƯỜI BỆNH ĐỘT QUỴ",
+        "doc_id": "DOC_058",
+        "filename": "b206d1c72982007dea1c6084b2f4600aHuong-dan-chung-Dot-quy.pdf"
+      },
+      {
+        "specialty": "Nội tiết - Chuyển hóa",
+        "topic_title": "TĂNG HUYẾT ÁP Ở NGƯỜI BỆNH ĐÁI THÁO ĐƯỜNG",
+        "doc_id": "DOC_023",
+        "filename": "Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf"
+      }
+    ],
+    "allowed_level4_otc_generics": [
+      {
+        "monograph_id": "dtqgvn2-drug-0500",
+        "drug_name_vi": "PARACETAMOL",
+        "international_name_inn": "Paracetamol",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột sủi bọt để pha dung dịch uống",
+          "Cốm pha dung dịch uống",
+          "Cốm pha hỗn dịch"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0335",
+        "drug_name_vi": "IBUPROFEN",
+        "international_name_inn": "Ibuprofen",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha hỗn dịch uống",
+          "Cốm pha dung dịch uống",
+          "Cốm sủi bọt"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0137",
+        "drug_name_vi": "CINARIZIN",
+        "international_name_inn": "Cinnarizine",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Hỗn dịch uống",
+          "Viên nang cứng",
+          "Viên nén"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0207",
+        "drug_name_vi": "DIMENHYDRINAT",
+        "international_name_inn": "Dimenhydrinate",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Viên nén",
+          "Viên nén bao phim"
+        ]
+      }
+    ]
+  },
+  {
+    "symptom_group_id": "SYM_06_CHEST_PALPITATION_BP",
+    "clinical_symptom_name": "Đau tức ngực không điển hình, Hồi hộp đánh trống ngực & Tăng huyết áp",
+    "trigger_keywords": [
+      "đánh trống ngực",
+      "tim đập nhanh",
+      "hồi hộp",
+      "tăng huyết áp",
+      "huyết áp cao",
+      "nhói ngực",
+      "phù chân"
+    ],
+    "opqrst_questions": {
+      "O_onset": "Triệu chứng tim đập nhanh, đau tức ngực hoặc huyết áp tăng xuất hiện khi đang nghỉ ngơi hay khi vận động gắng sức (leo cầu thang, đi bộ nhanh)?",
+      "P_provocation_palliation": "Khi ngồi nghỉ ngơi hoặc hít sâu thở ra, triệu chứng có giảm nhanh trong vài phút không, hay đau tăng khi ấn tay vào thành ngực/khi xoay người?",
+      "Q_quality": "Cảm giác đau nhói thoáng qua vài giây ở một điểm trên ngực, cảm giác nóng rát dọc sau xương ức, hay cảm giác đè nặng bóp nghẹt?",
+      "R_region_localizing": "Vị trí khó chịu có khu trú ở một điểm cố định trên xương sườn hay lan rộng sang vai, cổ, hàm, cánh tay trái?",
+      "S_severity_associated": "Chỉ số huyết áp và nhịp tim đo được hiện tại là bao nhiêu? Có kèm khó thở khi nằm đầu thấp, phù ấn lõm ở hai mắt cá chân, vã mồ hôi lạnh hay muốn ngất (tiền ngất) không?",
+      "T_time_patient_context": "Bạn có tiền sử Tăng huyết áp, Suy tim, Đái tháo đường, Rối loạn mỡ máu và hôm nay đã uống thuốc huyết áp/tim mạch theo đơn bác sĩ chưa?"
+    },
+    "risk_stratification_rules": {
+      "LEVEL_1_EMERGENCY_115": "Đau thắt ngực kiểu mạch vành (đè nặng sau xương ức > 15 phút, lan hàm/tay trái, vã mồ hôi, khó thở); cơn tăng huyết áp cấp cứu (Huyết áp >= 180/120 mmHg kèm đau ngực, khó thở, đau đầu dữ dội, nhìn mờ); nhịp tim > 140–150 lần/phút kèm choáng ngất.",
+      "LEVEL_2_URGENT_24H": "Huyết áp tăng cao (160/100 – 179/119 mmHg) chưa kiểm soát được; khó thở tăng dần khi gắng sức nhẹ kèm phù hai chân (dấu hiệu Suy tim mất bù).",
+      "LEVEL_3_ROUTINE_VISIT": "Hồi hộp đánh trống ngực từng cơn ngắn, huyết áp dao động trên 140/90 mmHg hoặc đau nhói thành ngực tái diễn cần đo Điện tâm đồ và Siêu âm tim.",
+      "LEVEL_4_SELF_CARE_OTC": "Cảm giác căng mỏi cơ ngực nhẹ sau vận động thể lực rõ ràng hoặc hồi hộp nhẹ sau khi uống nhiều cà phê/căng thẳng, huyết áp và nhịp tim bình thường (Lưu ý: Bệnh lý tim mạch và huyết áp KHÔNG tự điều trị bằng thuốc OTC)."
+    },
+    "referral_specialties": [
+      "Khoa Nội Tim mạch"
+    ],
+    "search_topics_t3": [
+      "suy tim",
+      "tăng huyết áp",
+      "đau ngực",
+      "rối loạn nhịp",
+      "thuyên tắc huyết khối"
+    ],
+    "otc_keywords_t2": [],
+    "linked_tier3_topics": [
+      {
+        "specialty": "Tim mạch",
+        "topic_title": "ĐIỀU TRỊ SUY TIM CẤP VÀ MẠN",
+        "doc_id": "DOC_002",
+        "filename": "1857_Huong_dan_suy_tim_signed_8e519ed3f9.pdf"
+      },
+      {
+        "specialty": "Tim mạch",
+        "topic_title": "SUY TIM MẠN TÍNH",
+        "doc_id": "DOC_051",
+        "filename": "QD-1762-Ban-hành-Hướng-dẫn-chẩn-đoán-và-điều-trị-suy-tim-mạn-tính.pdf"
+      },
+      {
+        "specialty": "Tim mạch",
+        "topic_title": "ĐỊNH NGHĨA SUY TIM",
+        "doc_id": "DOC_051",
+        "filename": "QD-1762-Ban-hành-Hướng-dẫn-chẩn-đoán-và-điều-trị-suy-tim-mạn-tính.pdf"
+      },
+      {
+        "specialty": "Tim mạch",
+        "topic_title": "ĐIỀU TRỊ SUY TIM",
+        "doc_id": "DOC_051",
+        "filename": "QD-1762-Ban-hành-Hướng-dẫn-chẩn-đoán-và-điều-trị-suy-tim-mạn-tính.pdf"
+      },
+      {
+        "specialty": "Tim mạch",
+        "topic_title": "CHẨN ĐOÁN VÀ ĐIỀU TRỊ TĂNG HUYẾT ÁP",
+        "doc_id": "DOC_063",
+        "filename": "huong_dan_chan_doan_dieu_tri_tha.pdf"
+      },
+      {
+        "specialty": "Tim mạch",
+        "topic_title": "QUY TRÌNH 4 BƯỚC ĐIỀU TRỊ TĂNG HUYẾT ÁP TẠI TUYẾN CƠ SỞ",
+        "doc_id": "DOC_063",
+        "filename": "huong_dan_chan_doan_dieu_tri_tha.pdf"
+      }
+    ],
+    "allowed_level4_otc_generics": []
+  },
+  {
+    "symptom_group_id": "SYM_07_MUSCULOSKELETAL_JOINT_PAIN",
+    "clinical_symptom_name": "Đau cơ xương khớp & Đau cột sống thắt lưng / cổ vai gáy",
+    "trigger_keywords": [
+      "đau khớp",
+      "sưng khớp",
+      "đau lưng",
+      "đau thắt lưng",
+      "đau cổ vai gáy",
+      "đau cơ",
+      "gút",
+      "thoái hóa khớp",
+      "mỏi lưng",
+      "nhức mỏi",
+      "căng cơ",
+      "đau mỏi"
+    ],
+    "opqrst_questions": {
+      "O_onset": "Đau khớp hoặc đau lưng khởi phát đột ngột sau chấn thương/bưng bê nặng, sau một bữa ăn nhiều đạm, hay đau âm ỉ kéo dài nhiều tháng?",
+      "P_provocation_palliation": "Cơn đau có tính chất cơ học (đau tăng khi vận động, giảm khi nghỉ ngơi) hay tính chất viêm (đau tăng về nửa đêm gần sáng, kèm cứng khớp buổi sáng kéo dài trên 30 phút)?",
+      "Q_quality": "Khớp bị đau có kèm theo sưng to, nóng, đỏ ngoài da không?",
+      "R_region_localizing": "Đau ở một khớp đơn độc (như khớp ngón chân cái, khớp gối) hay đau đối xứng nhiều khớp nhỏ ở hai bàn tay? Nếu đau thắt lưng, cơn đau có lan dọc xuống mông, mặt sau đùi và cẳng chân (đau thần kinh tọa) không?",
+      "S_severity_associated": "Có kèm theo sốt cao, tê bì mất cảm giác vùng bẹn/sinh dục, yếu liệt hai chân hoặc bí tiểu tiện/đại tiện không tự chủ (Hội chứng chùm đuôi ngựa) không?",
+      "T_time_patient_context": "Bạn có tiền sử Viêm loét dạ dày - tá tràng, Suy thận, Tăng huyết áp hoặc đang dùng thuốc chống đông máu không (rất quan trọng trước khi cân nhắc bất kỳ thuốc giảm đau nào)?"
+    },
+    "risk_stratification_rules": {
+      "LEVEL_1_EMERGENCY_115": "Đau cột sống thắt lưng kèm yếu liệt hai chân, mất cảm giác vùng yên ngựa (quanh hậu môn - sinh dục) hoặc bí tiểu cấp (Hội chứng chùm đuôi ngựa cần phẫu thuật giải ép khẩn cấp); gãy xương hở hoặc biến dạng chi sau chấn thương.",
+      "LEVEL_2_URGENT_24H": "Sưng, nóng, đỏ, đau dữ dội một khớp kèm theo sốt cao, ớn lạnh (nghi ngờ Viêm khớp nhiễm khuẩn cấp hoặc Cơn Gút cấp lần đầu).",
+      "LEVEL_3_ROUTINE_VISIT": "Đau nhiều khớp kèm cứng khớp buổi sáng > 30 phút, đau lưng lan xuống chân (đau rễ thần kinh tọa) hoặc đau khớp kéo dài trên 1–2 tuần.",
+      "LEVEL_4_SELF_CARE_OTC": "Đau mỏi cơ, căng cơ nhẹ sau vận động hoặc đau khớp thoái hóa nhẹ không sưng nóng đỏ, không có sốt, không có bệnh nền dạ dày/thận."
+    },
+    "referral_specialties": [
+      "Khoa Cơ xương khớp",
+      "Khoa Ngoại Chấn thương Chỉnh hình / Cột sống"
+    ],
+    "search_topics_t3": [
+      "viêm khớp",
+      "gút",
+      "thoái hóa khớp",
+      "đau thắt lưng",
+      "loãng xương"
+    ],
+    "otc_keywords_t2": [
+      "paracetamol",
+      "ibuprofen",
+      "diclofenac",
+      "methyl salicylat"
+    ],
+    "linked_tier3_topics": [
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "LOÃNG XƯƠNG Ở TRẺ EM",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "VIÊM KHỚP TỰ PHÁT THIẾU NIÊN",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Cơ xương khớp",
+        "topic_title": "BỆNH VIÊM KHỚP DẠNG THẤP",
+        "doc_id": "DOC_029",
+        "filename": "HDĐT-Cơ-Xương-Khớp.pdf"
+      },
+      {
+        "specialty": "Cơ xương khớp",
+        "topic_title": "BỆNH VIÊM KHỚP PHẢN ỨNG",
+        "doc_id": "DOC_029",
+        "filename": "HDĐT-Cơ-Xương-Khớp.pdf"
+      },
+      {
+        "specialty": "Cơ xương khớp",
+        "topic_title": "BỆNH VIÊM KHỚP VẨY NẾN",
+        "doc_id": "DOC_029",
+        "filename": "HDĐT-Cơ-Xương-Khớp.pdf"
+      },
+      {
+        "specialty": "Cơ xương khớp",
+        "topic_title": "TÓM TẮT PHÁC ĐỒ ĐIỀU TRỊ VIÊM KHỚP VẨY NẾN",
+        "doc_id": "DOC_029",
+        "filename": "HDĐT-Cơ-Xương-Khớp.pdf"
+      }
+    ],
+    "allowed_level4_otc_generics": [
+      {
+        "monograph_id": "dtqgvn2-drug-0500",
+        "drug_name_vi": "PARACETAMOL",
+        "international_name_inn": "Paracetamol",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột sủi bọt để pha dung dịch uống",
+          "Cốm pha dung dịch uống",
+          "Cốm pha hỗn dịch"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0335",
+        "drug_name_vi": "IBUPROFEN",
+        "international_name_inn": "Ibuprofen",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha hỗn dịch uống",
+          "Cốm pha dung dịch uống",
+          "Cốm sủi bọt"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0198",
+        "drug_name_vi": "DICLOFENAC",
+        "international_name_inn": "Diclofenac",
+        "otc_route_scope": "EXTERNAL_LOCAL_ROUTE_ONLY_OTC",
+        "allowed_otc_dosage_forms": [
+          "Cao dán",
+          "Dung dịch dùng ngoài da",
+          "Dung dịch nhỏ mắt"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0370",
+        "drug_name_vi": "KETOPROFEN",
+        "international_name_inn": "Ketoprofen",
+        "otc_route_scope": "EXTERNAL_LOCAL_ROUTE_ONLY_OTC",
+        "allowed_otc_dosage_forms": [
+          "Cao dán",
+          "Dung dịch xịt ngoài da",
+          "Gel"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0521",
+        "drug_name_vi": "PIROXICAM",
+        "international_name_inn": "Piroxicam",
+        "otc_route_scope": "EXTERNAL_LOCAL_ROUTE_ONLY_OTC",
+        "allowed_otc_dosage_forms": [
+          "Gel",
+          "Gel bôi da",
+          "Gel bôi ngoài da"
+        ]
+      }
+    ]
+  },
+  {
+    "symptom_group_id": "SYM_08_DERMATOLOGY_ALLERGY",
+    "clinical_symptom_name": "Tổn thương Da liễu, Phát ban, Mày đay & Ngứa da",
+    "trigger_keywords": [
+      "nổi mẩn",
+      "ngứa da",
+      "mày đay",
+      "mề đay",
+      "phát ban",
+      "viêm da",
+      "mụn nước",
+      "zona",
+      "nấm da",
+      "chàm"
+    ],
+    "opqrst_questions": {
+      "O_onset": "Tổn thương trên da xuất hiện từ bao giờ? Có xuất hiện ngay sau khi uống một loại thuốc mới, ăn hải sản/thức ăn lạ hay tiếp xúc côn trùng/hóa chất không?",
+      "P_provocation_palliation": "Tình trạng ngứa hoặc đau rát có tăng lên về đêm, khi ra mồ hôi hoặc khi gãi nhiều không?",
+      "Q_quality": "Hình thái tổn thương trên da là gì: các mảng sẩn phù gồ lên mặt da (mày đay), các mụn nước/bọng nước mọc thành chùm, mảng da đỏ bong vảy hình tròn, hay các chấm đỏ ấn kính không mất màu (xuất huyết dưới da)?",
+      "R_region_localizing": "Tổn thương mọc rải rác toàn thân hay chỉ khu trú thành một dải ở một bên cơ thể (dọc theo đường đi của dây thần kinh như trong bệnh Zona)?",
+      "S_severity_associated": "Có kèm theo các dấu hiệu nguy hiểm của phản vệ hoặc dị ứng thuốc nặng không: sưng phù môi/mí mắt, khàn tiếng, khó thở, sốt cao, phồng rộp da kèm loét niêm mạc mắt và miệng?",
+      "T_time_patient_context": "Bạn đã bôi hoặc đắp bất kỳ loại thuốc, lá cây hay kem trộn không rõ nguồn gốc nào lên vùng da tổn thương chưa?"
+    },
+    "risk_stratification_rules": {
+      "LEVEL_1_EMERGENCY_115": "Nổi mày đay/phát ban kèm sưng môi, phù lưỡi, khàn tiếng, khó thở, đau quặn bụng, choáng váng (Phản vệ cấp); hoặc phồng rộp bong tróc da kèm loét miệng, đỏ mắt, sốt sau khi dùng thuốc (Hội chứng Stevens-Johnson / TEN).",
+      "LEVEL_2_URGENT_24H": "Chùm mụn nước đau rát một bên mặt/quanh mắt (Zona thần kinh vùng mắt có nguy cơ tổn thương giác mạc cần dùng thuốc kháng virus đường toàn thân sớm trong 72h); vết thương da sưng nóng đỏ lan rộng kèm mủ và sốt (Viêm mô bào).",
+      "LEVEL_3_ROUTINE_VISIT": "Viêm da cơ địa, nấm da lan rộng, vảy nến hoặc phát ban kéo dài trên 5–7 ngày không rõ nguyên nhân.",
+      "LEVEL_4_SELF_CARE_OTC": "Mày đay cấp mức độ nhẹ khu trú trên da (không kèm sưng môi/khó thở), vết côn trùng đốt nhẹ hoặc hăm da, viêm da tiếp xúc nhẹ."
+    },
+    "referral_specialties": [
+      "Chuyên khoa Da liễu",
+      "Chuyên khoa Dị ứng - Miễn dịch lâm sàng"
+    ],
+    "search_topics_t3": [
+      "mày đay",
+      "viêm da cơ địa",
+      "zona",
+      "vảy nến",
+      "dị ứng thuốc"
+    ],
+    "otc_keywords_t2": [
+      "loratadin",
+      "cetirizin",
+      "fexofenadin",
+      "chlorpheniramin",
+      "kẽm oxyd",
+      "clotrimazol",
+      "ketoconazol"
+    ],
+    "linked_tier3_topics": [
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "DỊ ỨNG THUỐC",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Dị ứng - Miễn dịch",
+        "topic_title": "MÀY ĐAY- PHÙ QUINCKE",
+        "doc_id": "DOC_028",
+        "filename": "HD_Chan_doan_dieu_tri_Di_ung_Mien_dich_2014.pdf"
+      },
+      {
+        "specialty": "Dị ứng - Miễn dịch",
+        "topic_title": "VIÊM DA CƠ ĐỊA",
+        "doc_id": "DOC_028",
+        "filename": "HD_Chan_doan_dieu_tri_Di_ung_Mien_dich_2014.pdf"
+      },
+      {
+        "specialty": "Da liễu",
+        "topic_title": "BỆNH ZONA",
+        "doc_id": "DOC_032",
+        "filename": "Huong-dan-chan-doan-dieu-tri-Da-lieu.pdf"
+      },
+      {
+        "specialty": "Da liễu",
+        "topic_title": "BỆNH MÀY ĐAY",
+        "doc_id": "DOC_032",
+        "filename": "Huong-dan-chan-doan-dieu-tri-Da-lieu.pdf"
+      },
+      {
+        "specialty": "Da liễu",
+        "topic_title": "BỆNH VẢY NẾN",
+        "doc_id": "DOC_032",
+        "filename": "Huong-dan-chan-doan-dieu-tri-Da-lieu.pdf"
+      }
+    ],
+    "allowed_level4_otc_generics": [
+      {
+        "monograph_id": "dtqgvn2-drug-0131",
+        "drug_name_vi": "CETIRIZIN HYDROCLORID",
+        "international_name_inn": "Cetirizine hydrochloride",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch uống",
+          "Viên nang cứng",
+          "Viên nang mềm"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0268",
+        "drug_name_vi": "FEXOFENADIN HYDROCLORID",
+        "international_name_inn": "Fexofenadine hydrochloride",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Cốm pha hỗn dịch uống",
+          "Hỗn dịch uống",
+          "Viên bao phim"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0399",
+        "drug_name_vi": "LORATADIN",
+        "international_name_inn": "Loratadine",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch uống",
+          "Siro",
+          "Sirô"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0188",
+        "drug_name_vi": "DESLORATADIN",
+        "international_name_inn": "Desloratadine",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha hỗn dịch uống",
+          "Cốm pha hỗn dịch uống",
+          "Dung dịch uống"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0367",
+        "drug_name_vi": "KẼM OXYD",
+        "international_name_inn": "Zinc oxide",
+        "otc_route_scope": "EXTERNAL_LOCAL_ROUTE_ONLY_OTC",
+        "allowed_otc_dosage_forms": [
+          "Hỗn dịch dùng ngoài",
+          "Kem bôi da",
+          "Thuốc kem bôi da"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0165",
+        "drug_name_vi": "CLOTRIMAZOL",
+        "international_name_inn": "Clotrimazole",
+        "otc_route_scope": "EXTERNAL_LOCAL_ROUTE_ONLY_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch dùng ngoài",
+          "Dung dịch xịt ngoài da",
+          "Emulgel âm đạo"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0369",
+        "drug_name_vi": "KETOCONAZOL",
+        "international_name_inn": "Ketoconazole",
+        "otc_route_scope": "EXTERNAL_LOCAL_ROUTE_ONLY_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch gội đầu",
+          "Dung dịch thuốc",
+          "Dầu gội"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0608",
+        "drug_name_vi": "TERBINAFIN HYDROCLORID",
+        "international_name_inn": "Terbinafine hydrochloride",
+        "otc_route_scope": "EXTERNAL_LOCAL_ROUTE_ONLY_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch dùng ngoài",
+          "Dung dịch xịt ngoài da",
+          "Kem"
+        ]
+      }
+    ]
+  },
+  {
+    "symptom_group_id": "SYM_09_URINARY_RENAL",
+    "clinical_symptom_name": "Rối loạn Tiểu tiện (Tiểu buốt, Tiểu rắt, Tiểu máu, Đau vùng hông lưng)",
+    "trigger_keywords": [
+      "tiểu buốt",
+      "tiểu rắt",
+      "đái buốt",
+      "đái rắt",
+      "tiểu ra máu",
+      "nước tiểu đục",
+      "đau hông lưng",
+      "sỏi thận"
+    ],
+    "opqrst_questions": {
+      "O_onset": "Triệu chứng tiểu buốt (đau rát khi đi tiểu), tiểu rắt (đi tiểu nhiều lần nhưng mỗi lần rất ít) xuất hiện từ mấy ngày nay?",
+      "P_provocation_palliation": "Uống nhiều nước có làm giảm cảm giác buốt rát không?",
+      "Q_quality": "Màu sắc nước tiểu như thế nào: vàng trong, đục, có mùi khai nồng bất thường, hay có màu hồng/đỏ (tiểu máu)?",
+      "R_region_localizing": "Bạn chỉ thấy tức nhẹ vùng hạ vị (bụng dưới rốn) hay có kèm theo cơn đau dữ dội vùng hông lưng (hố thắt lưng) lan xuống vùng bẹn và bộ phận sinh dục?",
+      "S_severity_associated": "Có kèm theo sốt cao, ớn lạnh, rét run, buồn nôn, phù mặt/phù chân hoặc lượng nước tiểu giảm hẳn (thiểu niệu/vô niệu) không?",
+      "T_time_patient_context": "Người bệnh là nam hay nữ, có đang mang thai, có tiền sử Sỏi tiết niệu, Phì đại tuyến tiền liệt hoặc Đái tháo đường không?"
+    },
+    "risk_stratification_rules": {
+      "LEVEL_1_EMERGENCY_115": "Bí tiểu cấp hoàn toàn (không đi tiểu được kèm căng tức dữ dội vùng bụng dưới); vô niệu (không có nước tiểu); hoặc tiểu buốt kèm sốt cao rét run, lơ mơ, tụt huyết áp (Sốc nhiễm khuẩn từ đường tiết niệu).",
+      "LEVEL_2_URGENT_24H": "Tiểu buốt, tiểu rắt kèm sốt cao >= 38.5°C, ớn lạnh và đau vùng hông lưng (nghi ngờ Viêm thận - bể thận cấp); cơn đau quặn thận dữ dội; tiểu ra máu đỏ tươi; hoặc nhiễm khuẩn tiết niệu ở phụ nữ đang mang thai.",
+      "LEVEL_3_ROUTINE_VISIT": "Tiểu buốt, tiểu rắt nghi ngờ Viêm bàng quang cấp (cần xét nghiệm nước tiểu và dùng kháng sinh theo đơn của bác sĩ — không tự ý mua kháng sinh uống).",
+      "LEVEL_4_SELF_CARE_OTC": "Nước tiểu sẫm màu đơn thuần do uống ít nước (không sốt, không đau lưng, không tiểu máu) — hướng dẫn tăng cường uống đủ 2–2.5 lít nước/ngày và theo dõi."
+    },
+    "referral_specialties": [
+      "Khoa Thận - Tiết niệu",
+      "Khoa Nội Tổng quát"
+    ],
+    "search_topics_t3": [
+      "nhiễm khuẩn tiết niệu",
+      "viêm thận bể thận",
+      "suy thận",
+      "hội chứng thận hư",
+      "tiểu máu"
+    ],
+    "otc_keywords_t2": [],
+    "linked_tier3_topics": [
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "HỘI CHỨNG THẬN HƯ TIÊN PHÁT Ở TRẺ EM",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "SUY THẬN CẤP",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "LƯU ĐỒ XỬ TRÍ SUY THẬN CẤP",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Thận - Tiết niệu",
+        "topic_title": "HỘI CHỨNG THẬN HƯ NGUYÊN PHÁT Ở NGƯỜI TRƯỞNG THÀNH",
+        "doc_id": "DOC_044",
+        "filename": "Hướng-dẫn-chẩn-đoán-và-điều-trị-các-bệnh-Thận-Tiết-niệu.pdf"
+      },
+      {
+        "specialty": "Thận - Tiết niệu",
+        "topic_title": "VIÊM THẬN BỂ THẬN CẤP",
+        "doc_id": "DOC_044",
+        "filename": "Hướng-dẫn-chẩn-đoán-và-điều-trị-các-bệnh-Thận-Tiết-niệu.pdf"
+      },
+      {
+        "specialty": "Đa khoa - Triệu chứng học (Cấp cứu, Hô hấp, Tim mạch, Cơ xương khớp, Thận)",
+        "topic_title": "III. HỘI CHỨNG THẬN HƯ",
+        "doc_id": "DOC_055",
+        "filename": "Triệu chứng học nội khoa tập 1 YHN.pdf"
+      }
+    ],
+    "allowed_level4_otc_generics": []
+  },
+  {
+    "symptom_group_id": "SYM_10_ENT_ORAL_EYE",
+    "clinical_symptom_name": "Triệu chứng Tai Mũi Họng, Nhãn khoa (Mắt) & Răng Hàm Mặt",
+    "trigger_keywords": [
+      "đau mắt",
+      "đỏ mắt",
+      "mờ mắt",
+      "ù tai",
+      "đau tai",
+      "chảy mủ tai",
+      "viêm xoang",
+      "chảy máu cam",
+      "đau răng",
+      "nhiệt miệng",
+      "loét miệng",
+      "môi dưới",
+      "đau mắt đỏ",
+      "viêm kết mạc"
+    ],
+    "opqrst_questions": {
+      "O_onset": "Triệu chứng ở mắt, tai mũi họng hoặc răng miệng bắt đầu từ bao giờ, ở một bên hay cả hai bên?",
+      "P_provocation_palliation": "Triệu chứng có tăng lên khi cúi đầu về phía trước (đau xoang), khi nhai đồ nóng/lạnh (đau răng) hoặc khi nhìn ra ánh sáng (sợ ánh sáng) không?",
+      "Q_quality": "Chất tiết (nếu có) có tính chất gì: ghèn mắt màu vàng xanh, dịch mũi trong hay đặc mủ, dịch chảy từ ống tai có mùi hôi không?",
+      "R_region_localizing": "Vị trí sưng đau có lan sang vùng mặt, vùng quanh hốc mắt, vùng dưới hàm hay vùng xương chũm sau tai không?",
+      "S_severity_associated": "Có kèm theo các dấu hiệu nguy hiểm: giảm thị lực đột ngột (nhìn mờ nhanh), đau nhức mắt dữ dội kèm đau đầu buồn nôn, sưng tấy vùng sàn miệng gây khó nuốt/khó thở, hoặc chảy máu mũi (chảy máu cam) không cầm sau 15–20 phút ép cánh mũi?",
+      "T_time_patient_context": "Bạn có bị chấn thương vùng mắt/mặt, dị vật bắn vào mắt, hoặc đã tự nhỏ thuốc nhỏ mắt có chứa Corticoid (như Dexamethason, Polydexa) chưa?"
+    },
+    "risk_stratification_rules": {
+      "LEVEL_1_EMERGENCY_115": "Mất thị lực hoặc nhìn mờ đột ngột; bỏng mắt do hóa chất (cần rửa mắt ngay bằng nước sạch liên tục ít nhất 15 phút và đi cấp cứu); sưng tấy lan tỏa vùng sàn miệng/cổ gây khó thở, khó nuốt; chảy máu mũi ồ ạt không cầm.",
+      "LEVEL_2_URGENT_24H": "Đỏ mắt kèm đau nhức mắt dữ dội, nhìn mờ, sợ ánh sáng (nghi Glôcôm góc đóng cấp hoặc Loét giác mạc — tuyệt đối không tự nhỏ thuốc chứa Corticoid); đau tai dữ dội kèm sốt cao và sưng đỏ sau tai (Viêm tai xương chũm cấp).",
+      "LEVEL_3_ROUTINE_VISIT": "Viêm kết mạc cấp (đau mắt đỏ có ghèn vàng), viêm mũi xoang cấp kéo dài trên 7–10 ngày, viêm tai giữa, đau răng sâu/viêm tủy răng.",
+      "LEVEL_4_SELF_CARE_OTC": "Mỏi mắt, khô mắt nhẹ, nghẹt mũi/sổ mũi dị ứng nhẹ hoặc loét áp-tơ miệng (nhiệt miệng) kích thước nhỏ không kèm sốt."
+    },
+    "referral_specialties": [
+      "Chuyên khoa Nhãn khoa (Mắt)",
+      "Chuyên khoa Tai Mũi Họng",
+      "Chuyên khoa Răng Hàm Mặt"
+    ],
+    "search_topics_t3": [
+      "viêm kết mạc",
+      "glôcôm",
+      "viêm tai giữa",
+      "viêm mũi xoang",
+      "loét giác mạc",
+      "sâu răng"
+    ],
+    "otc_keywords_t2": [
+      "natri clorid",
+      "loratadin",
+      "cetirizin",
+      "paracetamol",
+      "chlorhexidin",
+      "povidon"
+    ],
+    "linked_tier3_topics": [
+      {
+        "specialty": "Răng Hàm Mặt",
+        "topic_title": "4. SÂU RĂNG SỮA",
+        "doc_id": "DOC_022",
+        "filename": "Bản-cuối-20150728-HD-CĐĐT-RHM.pdf"
+      },
+      {
+        "specialty": "Răng Hàm Mặt",
+        "topic_title": "9. BỆNH SÂU RĂNG",
+        "doc_id": "DOC_022",
+        "filename": "Bản-cuối-20150728-HD-CĐĐT-RHM.pdf"
+      },
+      {
+        "specialty": "Nhãn khoa (Mắt)",
+        "topic_title": "VIÊM KẾT MẠC CẤP",
+        "doc_id": "DOC_026",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Mat_2015.pdf"
+      },
+      {
+        "specialty": "Nhãn khoa (Mắt)",
+        "topic_title": "VIÊM KẾT MẠC DỊ ỨNG CẤP TÍNH",
+        "doc_id": "DOC_026",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Mat_2015.pdf"
+      },
+      {
+        "specialty": "Nhãn khoa (Mắt)",
+        "topic_title": "VIÊM LOÉT GIÁC MẠC DO VI KHUẨN",
+        "doc_id": "DOC_026",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Mat_2015.pdf"
+      },
+      {
+        "specialty": "Nhãn khoa (Mắt)",
+        "topic_title": "VIÊM LOÉT GIÁC MẠC DO NẤM",
+        "doc_id": "DOC_026",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Mat_2015.pdf"
+      }
+    ],
+    "allowed_level4_otc_generics": [
+      {
+        "monograph_id": "dtqgvn2-drug-0450",
+        "drug_name_vi": "NATRI CLORID",
+        "international_name_inn": "Sodium chloride",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha dung dịch uống",
+          "Dung dịch dùng ngoài",
+          "Dung dịch dùng ngoài (nước súc miệng)"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0157",
+        "drug_name_vi": "CLORHEXIDIN",
+        "international_name_inn": "Chlorhexidine",
+        "otc_route_scope": "EXTERNAL_LOCAL_ROUTE_ONLY_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch súc miệng",
+          "Gel"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0524",
+        "drug_name_vi": "POVIDON IOD",
+        "international_name_inn": "Povidone iodine",
+        "otc_route_scope": "EXTERNAL_LOCAL_ROUTE_ONLY_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch dùng ngoài",
+          "Dung dịch dùng ngoài (dung dịch súc miệng, họng)",
+          "Gel bôi da"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0490",
+        "drug_name_vi": "OXYMETAZOLIN HYDROCLORID",
+        "international_name_inn": "Oxymetazoline hydrochloride",
+        "otc_route_scope": "EXTERNAL_LOCAL_ROUTE_ONLY_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch nhỏ mũi",
+          "Dung dịch thuốc",
+          "Dung dịch thuốc xịt mũi"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0682",
+        "drug_name_vi": "XYLOMETAZOLIN",
+        "international_name_inn": "Xylometazoline",
+        "otc_route_scope": "EXTERNAL_LOCAL_ROUTE_ONLY_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch nhỏ mũi",
+          "Dung dịch nhỏ, xịt mũi",
+          "Dung dịch thuốc nhỏ mũi"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0315",
+        "drug_name_vi": "GLYCEROL",
+        "international_name_inn": "Glycerol (glycerin)",
+        "otc_route_scope": "EXTERNAL_LOCAL_ROUTE_ONLY_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch nhỏ mắt",
+          "Dung dịch thuốc tra mắt",
+          "Gel thụt trực tràng"
+        ]
+      }
+    ]
+  },
+  {
+    "symptom_group_id": "SYM_11_OBGYN_WOMEN_HEALTH",
+    "clinical_symptom_name": "Triệu chứng Sản Phụ khoa (Đau bụng kinh, Rối loạn kinh nguyệt, Khí hư bất thường, Chăm sóc thai kỳ)",
+    "trigger_keywords": [
+      "đau bụng kinh",
+      "trễ kinh",
+      "rong kinh",
+      "khí hư",
+      "ngứa vùng kín",
+      "mang thai",
+      "ốm nghén",
+      "cho con bú"
+    ],
+    "opqrst_questions": {
+      "O_onset": "Triệu chứng xuất hiện từ khi nào và có liên quan đến chu kỳ kinh nguyệt hoặc tuần tuổi thai hiện tại không?",
+      "P_provocation_palliation": "Đau bụng hoặc khó chịu có giảm khi nghỉ ngơi, chườm ấm vùng bụng dưới không?",
+      "Q_quality": "Nếu là huyết trắng/khí hư bất thường thì có màu gì (trắng đục như bã đậu, vàng xanh, có bọt) và có mùi hôi kèm ngứa rát không? Nếu ra máu âm đạo thì lượng máu nhiều hay ít, màu đỏ tươi hay nâu đen?",
+      "R_region_localizing": "Đau âm ỉ vùng hạ vị (bụng dưới rốn) hay đau nhói lệch hẳn sang một bên hố chậu (phải hoặc trái)?",
+      "S_severity_associated": "Có kèm theo sốt, đau bụng dữ dội, choáng váng hoa mắt, hoặc nếu đang mang thai thì có kèm phù mặt/tay chân, đau đầu, nhìn mờ, rỉ nước ối hay thai máy yếu không?",
+      "T_time_patient_context": "Ngày đầu tiên của kỳ kinh cuối cùng là khi nào? Bạn có đang mang thai, đang cho con bú hoặc có đặt dụng cụ tử cung không?"
+    },
+    "risk_stratification_rules": {
+      "LEVEL_1_EMERGENCY_115": "Phụ nữ mang thai (hoặc trễ kinh thử que 2 vạch) có ra máu âm đạo, đau bụng dữ dội một bên (nghi Thai ngoài tử cung vỡ), đau đầu nhìn mờ huyết áp cao (Tiền sản giật), hoặc băng huyết âm đạo ồ ạt gây choáng.",
+      "LEVEL_2_URGENT_24H": "Đau vùng bụng dưới kèm sốt cao và khí hư mủ hôi (nghi Viêm vùng chậu cấp); thai phụ nôn nghén nặng không ăn uống được dẫn đến mất nước, sụt cân.",
+      "LEVEL_3_ROUTINE_VISIT": "Khí hư bất thường kèm ngứa rát (Viêm âm đạo do nấm/vi khuẩn cần khám để đặt thuốc đúng nguyên nhân), rong kinh kéo dài trên 7 ngày, hoặc khám thai định kỳ.",
+      "LEVEL_4_SELF_CARE_OTC": "Đau bụng kinh nguyên phát mức độ nhẹ–vừa ở chu kỳ hàng tháng (không mang thai, không sốt) hoặc bổ sung sắt, acid folic chuẩn bị mang thai."
+    },
+    "referral_specialties": [
+      "Chuyên khoa Sản Phụ khoa"
+    ],
+    "search_topics_t3": [
+      "tiền sản giật",
+      "thai ngoài tử cung",
+      "sẩy thai",
+      "viêm âm đạo",
+      "chảy máu sau đẻ"
+    ],
+    "otc_keywords_t2": [
+      "paracetamol",
+      "ibuprofen",
+      "acid folic",
+      "sắt"
+    ],
+    "linked_tier3_topics": [
+      {
+        "specialty": "Da liễu",
+        "topic_title": "VIÊM ÂM ĐẠO DO TRÙNG ROI",
+        "doc_id": "DOC_032",
+        "filename": "Huong-dan-chan-doan-dieu-tri-Da-lieu.pdf"
+      },
+      {
+        "specialty": "Sản phụ khoa",
+        "topic_title": "VIÊM ÂM ĐẠO",
+        "doc_id": "DOC_038",
+        "filename": "Hướng-dẫn-chẩn-đoán-và-điều-trị-Sản-phụ-khoa.pdf"
+      },
+      {
+        "specialty": "Sản phụ khoa",
+        "topic_title": "SẨY THAI",
+        "doc_id": "DOC_054",
+        "filename": "Sản Huế.pdf"
+      },
+      {
+        "specialty": "Sản phụ khoa",
+        "topic_title": "THAI NGOÀI TỬ CUNG",
+        "doc_id": "DOC_054",
+        "filename": "Sản Huế.pdf"
+      },
+      {
+        "specialty": "Sản phụ khoa",
+        "topic_title": "TIỀN SẢN GIẬT - SẢN GIẬT",
+        "doc_id": "DOC_054",
+        "filename": "Sản Huế.pdf"
+      },
+      {
+        "specialty": "Sản phụ khoa",
+        "topic_title": "2.TIỀN SẢN GIẬT",
+        "doc_id": "DOC_054",
+        "filename": "Sản Huế.pdf"
+      }
+    ],
+    "allowed_level4_otc_generics": [
+      {
+        "monograph_id": "dtqgvn2-drug-0500",
+        "drug_name_vi": "PARACETAMOL",
+        "international_name_inn": "Paracetamol",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột sủi bọt để pha dung dịch uống",
+          "Cốm pha dung dịch uống",
+          "Cốm pha hỗn dịch"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0335",
+        "drug_name_vi": "IBUPROFEN",
+        "international_name_inn": "Ibuprofen",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha hỗn dịch uống",
+          "Cốm pha dung dịch uống",
+          "Cốm sủi bọt"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0014",
+        "drug_name_vi": "ACID FOLIC",
+        "international_name_inn": "Folic acid",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Viên bao phim",
+          "Viên nang cứng",
+          "Viên nang mềm"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0574",
+        "drug_name_vi": "SẮT (II) SULFAT",
+        "international_name_inn": "Ferrous sulfate",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch uống",
+          "Viên nang cứng",
+          "Viên nang mềm"
+        ]
+      }
+    ]
+  },
+  {
+    "symptom_group_id": "SYM_12_PEDIATRIC_CARE",
+    "clinical_symptom_name": "Triệu chứng Thường gặp ở Trẻ em (Sốt, Ho, Khò khè, Tiêu chảy, Phát ban ở trẻ nhỏ)",
+    "trigger_keywords": [
+      "trẻ bị sốt",
+      "bé bị ho",
+      "trẻ tiêu chảy",
+      "bé nôn trớ",
+      "trẻ biếng ăn",
+      "tay chân miệng",
+      "sởi",
+      "rôm sảy",
+      "bé ",
+      "trẻ nhỏ",
+      "trẻ em",
+      "con mình",
+      "bé nhà mình"
+    ],
+    "opqrst_questions": {
+      "O_onset": "Bé hiện tại được bao nhiêu tháng/tuổi và cân nặng của bé là bao nhiêu kg (rất quan trọng vì mọi liều thuốc ở trẻ em đều phải tính theo cân nặng)? Triệu chứng bắt đầu từ mấy ngày nay?",
+      "P_provocation_palliation": "Khi hạ sốt xong bé có tỉnh táo chơi đùa, bú/uống sữa bình thường không, hay vẫn mệt lả, quấy khóc liên tục?",
+      "Q_quality": "Nhiệt độ của bé đo được bao nhiêu độ C? Phân của bé hoặc đờm ho có tính chất gì bất thường không?",
+      "R_region_localizing": "Trên da, lòng bàn tay, lòng bàn chân, mông hoặc trong niêm mạc miệng của bé có nổi mụn nước, vết loét (dấu hiệu bệnh Tay - Chân - Miệng) hay phát ban đỏ từ sau tai lan xuống người (dấu hiệu bệnh Sởi) không?",
+      "S_severity_associated": "Kiểm tra ngay các dấu hiệu nguy hiểm ở trẻ: bé có bỏ bú/không uống được, nôn tất cả mọi thứ, co giật, ngủ li bì khó đánh thức, thở nhanh, rút lõm lồng ngực hoặc giật mình chới với (khi thiu thiu ngủ) không?",
+      "T_time_patient_context": "Bé đã được tiêm chủng đầy đủ theo lịch chưa và gia đình đã cho bé uống thuốc gì (hàm lượng bao nhiêu mg) rồi?"
+    },
+    "risk_stratification_rules": {
+      "LEVEL_1_EMERGENCY_115": "Trẻ có bất kỳ dấu hiệu nguy hiểm toàn thân nào (bỏ bú/không uống được, nôn tất cả, co giật, li bì khó đánh thức); trẻ sơ sinh < 2–3 tháng tuổi có sốt >= 38.0°C; trẻ thở rút lõm lồng ngực, tím tái; hoặc trẻ mắc Tay-Chân-Miệng có giật mình chới với, run chi, đi loạng choạng.",
+      "LEVEL_2_URGENT_24H": "Trẻ sốt cao >= 39°C liên tục hoặc sốt > 2 ngày; trẻ nổi mụn nước lòng bàn tay/chân/loét miệng (nghi Tay-Chân-Miệng cần khám phân độ); trẻ tiêu chảy có dấu hiệu mất nước (khát nước, mắt trũng, quấy khóc).",
+      "LEVEL_3_ROUTINE_VISIT": "Trẻ ho, sổ mũi kéo dài trên 5–7 ngày, phát ban nhẹ hoặc biếng ăn chậm tăng cân.",
+      "LEVEL_4_SELF_CARE_OTC": "Trẻ trên 6 tháng tuổi sốt nhẹ/cảm lạnh thông thường dưới 48 giờ, sau khi hạ sốt vẫn chơi ngoan, uống sữa/nước tốt, không có dấu hiệu nguy hiểm (Chỉ dùng Paracetamol đơn chất tính đúng liều 10–15 mg/kg/lần cách mỗi 4–6 giờ và bù Oresol đúng tỷ lệ pha)."
+    },
+    "referral_specialties": [
+      "Chuyên khoa Nhi"
+    ],
+    "search_topics_t3": [
+      "tiêu chảy ở trẻ em",
+      "viêm phổi",
+      "sốt xuất huyết",
+      "còi xương",
+      "suy dinh dưỡng"
+    ],
+    "otc_keywords_t2": [
+      "paracetamol",
+      "oresol",
+      "kẽm",
+      "cholecalciferol"
+    ],
+    "linked_tier3_topics": [
+      {
+        "specialty": "Truyền nhiễm",
+        "topic_title": "VIÊM PHỔI BỆNH VIỆN",
+        "doc_id": "DOC_001",
+        "filename": "1.-Chẩn-đoán-điều-trị-và-dự-phòng-COVID-19.GSK_.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "VIÊM PHỔI LIÊN QUAN ĐẾN THỞ MÁY",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "2. TIÊU CHUẨN XÁC ĐỊNH VIÊM PHỔI LIÊN QUAN ĐẾN THỞ MÁY",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "6. CÁC BIỆN PHÁP PHÒNG NGỪA VIÊM PHỔI THỞ MÁY",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "VIÊM PHỔI DO VIRUS",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "VIÊM PHỔI DO VI KHUẨN Ở TRẺ EM",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      }
+    ],
+    "allowed_level4_otc_generics": [
+      {
+        "monograph_id": "dtqgvn2-drug-0500",
+        "drug_name_vi": "PARACETAMOL",
+        "international_name_inn": "Paracetamol",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột sủi bọt để pha dung dịch uống",
+          "Cốm pha dung dịch uống",
+          "Cốm pha hỗn dịch"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0313",
+        "drug_name_vi": "GLUCOSE",
+        "international_name_inn": "Glucose/Dextrose",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha dung dịch uống",
+          "Thuốc bột",
+          "Thuốc bột pha dung dịch uống"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0450",
+        "drug_name_vi": "NATRI CLORID",
+        "international_name_inn": "Sodium chloride",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha dung dịch uống",
+          "Dung dịch dùng ngoài",
+          "Dung dịch dùng ngoài (nước súc miệng)"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0374",
+        "drug_name_vi": "LACTOBACILLUS ACIDOPHILUS",
+        "international_name_inn": "Lactobacillus acidophilus",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột cốm",
+          "Thuốc bột uống",
+          "Viên nang cứng"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0678",
+        "drug_name_vi": "VITAMIN D VÀ CÁC THUỐC TƯƠNG TỰ",
+        "international_name_inn": "Vitamin D and analogues",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha hỗn dịch uống",
+          "Cốm bột pha hỗn dịch",
+          "Dung dịch uống"
+        ]
+      }
+    ]
+  },
+  {
+    "symptom_group_id": "SYM_13_ENDOCRINE_METABOLIC",
+    "clinical_symptom_name": "Triệu chứng Nội tiết - Chuyển hóa (Đái tháo đường, Tuyến giáp, Mệt mỏi sụt cân)",
+    "trigger_keywords": [
+      "tiểu đường",
+      "đái tháo đường",
+      "đường huyết cao",
+      "hạ đường huyết",
+      "bướu cổ",
+      "tuyến giáp",
+      "khát nước nhiều",
+      "sụt cân"
+    ],
+    "opqrst_questions": {
+      "O_onset": "Các triệu chứng như khát nước nhiều, đi tiểu nhiều, mệt mỏi hoặc sụt cân xuất hiện từ bao lâu nay?",
+      "P_provocation_palliation": "Triệu chứng mệt mỏi, run tay chân có xuất hiện khi đói/bỏ bữa và giảm ngay sau khi ăn uống đồ ngọt không?",
+      "Q_quality": "Bạn có bộ 4 triệu chứng điển hình của tăng đường huyết: ăn nhiều, uống nhiều (khát nước liên tục), tiểu nhiều (cả ban đêm) và gầy sụt cân nhanh không?",
+      "R_region_localizing": "Có kèm theo tê bì như kiến bò ở hai bàn chân, vết thương ở bàn chân lâu lành, nhìn mờ, hay vùng cổ phía trước to lên kèm tim đập nhanh, run tay không?",
+      "S_severity_associated": "Chỉ số đường huyết mao mạch (hoặc HbA1c) đo gần nhất là bao nhiêu? Có kèm buồn nôn, đau bụng, thở nhanh sâu, hơi thở có mùi trái cây chín hay lơ mơ không?",
+      "T_time_patient_context": "Bạn đã được chẩn đoán Đái tháo đường hay bệnh Tuyến giáp chưa và hiện đang dùng thuốc viên hay tiêm Insulin?"
+    },
+    "risk_stratification_rules": {
+      "LEVEL_1_EMERGENCY_115": "Đường huyết hạ thấp (< 3.9 mmol/L hoặc < 70 mg/dL) kèm vã mồ hôi, lú lẫn, lơ mơ, hôn mê; hoặc Đường huyết tăng rất cao (> 16.7 mmol/L hoặc > 300 mg/dL) kèm buồn nôn, đau bụng, thở nhanh sâu, lơ mơ (Nhiễm toan ceton hoặc Tăng áp lực thẩm thấu do đái tháo đường).",
+      "LEVEL_2_URGENT_24H": "Người bệnh Đái tháo đường có vết loét, sưng nóng đỏ ở bàn chân (Nhiễm trùng bàn chân đái tháo đường) hoặc đường huyết dao động cao kèm sốt.",
+      "LEVEL_3_ROUTINE_VISIT": "Có triệu chứng khát nhiều, tiểu nhiều, sụt cân hoặc chỉ số đường huyết lúc đói >= 7.0 mmol/L cần khám chuyên khoa Nội tiết để xét nghiệm chẩn đoán và kê đơn.",
+      "LEVEL_4_SELF_CARE_OTC": "Tư vấn chế độ dinh dưỡng giảm đường tinh luyện, tập luyện thể lực và theo dõi đường huyết tại nhà theo hướng dẫn của bác sĩ (Thuốc điều trị Đái tháo đường và Tuyến giáp đều là thuốc kê đơn ETC, không tự ý mua)."
+    },
+    "referral_specialties": [
+      "Khoa Nội tiết - Đái tháo đường"
+    ],
+    "search_topics_t3": [
+      "đái tháo đường",
+      "hạ đường huyết",
+      "nhiễm toan ceton",
+      "cường giáp",
+      "suy giáp"
+    ],
+    "otc_keywords_t2": [],
+    "linked_tier3_topics": [
+      {
+        "specialty": "Nội tiết - Chuyển hóa",
+        "topic_title": "ĐIỀU TRỊ TIỀN ĐÁI THÁO ĐƯỜNG",
+        "doc_id": "DOC_008",
+        "filename": "3087_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-tien-dai-thao-duong-1.pdf"
+      },
+      {
+        "specialty": "Nội tiết - Chuyển hóa",
+        "topic_title": "HƯỚNG DẪN CHẨN ĐOÁN VÀ ĐIỀU TRỊ ĐÁI THÁO ĐƯỜNG TÍP 2",
+        "doc_id": "DOC_013",
+        "filename": "3319_QD-BYT_HD-chan-doan-dieu-tri-DTD-tip-2-2017.pdf"
+      },
+      {
+        "specialty": "Nội tiết - Chuyển hóa",
+        "topic_title": "ĐÁNH GIÁ TOÀN DIỆN ĐỐI VỚI ĐÁI THÁO ĐƯỜNG",
+        "doc_id": "DOC_013",
+        "filename": "3319_QD-BYT_HD-chan-doan-dieu-tri-DTD-tip-2-2017.pdf"
+      },
+      {
+        "specialty": "Nội tiết - Chuyển hóa",
+        "topic_title": "IV. CƯỜNG GIÁP DO MỘT SỐ NGUYÊN NHÂN KHÁC",
+        "doc_id": "DOC_023",
+        "filename": "Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf"
+      },
+      {
+        "specialty": "Nội tiết - Chuyển hóa",
+        "topic_title": "SUY GIÁP Ở NGƯỜI LỚN",
+        "doc_id": "DOC_023",
+        "filename": "Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf"
+      },
+      {
+        "specialty": "Nội tiết - Chuyển hóa",
+        "topic_title": "BỆNH ĐÁI THÁO ĐƯỜNG TYP 2",
+        "doc_id": "DOC_023",
+        "filename": "Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf"
+      }
+    ],
+    "allowed_level4_otc_generics": []
+  },
+  {
+    "symptom_group_id": "SYM_14_GENERAL_MEDICATION_INQUIRY",
+    "clinical_symptom_name": "Tra cứu Thông tin Thuốc, Kiểm tra Chống chỉ định & Cảnh báo Trùng Hoạt chất (OTC & ETC Guardrail)",
+    "trigger_keywords": [
+      "uống thuốc gì",
+      "thuốc này",
+      "liều dùng",
+      "tác dụng phụ",
+      "chống chỉ định",
+      "uống chung",
+      "kết hợp thuốc",
+      "kháng sinh"
+    ],
+    "opqrst_questions": {
+      "O_onset": "Bạn đang muốn tra cứu thông tin về tên thuốc cụ thể nào (tên biệt dược trên vỏ hộp hoặc tên hoạt chất) và dùng cho triệu chứng gì?",
+      "P_provocation_palliation": "Hiện tại bạn hoặc người bệnh đang sử dụng những loại thuốc nào khác trong cùng ngày (để hệ thống kiểm tra nguy cơ trùng lặp hoạt chất hoặc tương tác thuốc)?",
+      "Q_quality": "Thuốc bạn đang hỏi ở dạng bào chế nào (viên nén, viên sủi, gói bột, siro, thuốc nhỏ mắt hay kem bôi ngoài da) và hàm lượng bao nhiêu mg?",
+      "R_region_localizing": "Triệu chứng cần dùng thuốc đã kéo dài bao nhiêu ngày và mức độ nặng hay nhẹ?",
+      "S_severity_associated": "Người dùng thuốc có bất kỳ dấu hiệu cảnh báo (sốt cao, khó thở, đau dữ dội, xuất huyết) hoặc tiền sử dị ứng với bất kỳ loại thuốc nào trước đây không?",
+      "T_time_patient_context": "Người dùng thuốc bao nhiêu tuổi, cân nặng bao nhiêu (nếu là trẻ em), có đang mang thai, cho con bú, hoặc có bệnh nền về Gan (viêm gan, xơ gan), Thận (suy thận), Dạ dày hay Tim mạch không?"
+    },
+    "risk_stratification_rules": {
+      "LEVEL_1_EMERGENCY_115": "Người dùng đã uống quá liều thuốc tối đa hoặc xuất hiện dấu hiệu phản vệ/dị ứng nặng (sưng môi, khó thở, nổi mày đay toàn thân, choáng váng) sau khi dùng thuốc.",
+      "LEVEL_2_URGENT_24H": "Người dùng đang hỏi về việc tự mua Thuốc Kê Đơn (ETC: kháng sinh, corticoid đường uống/tiêm, thuốc tim mạch, tiểu đường, an thần...) cho một tình trạng nhiễm trùng hoặc bệnh lý cấp tính — hệ thống CHẶN CỨNG việc gợi ý tự mua và hướng dẫn đi khám bác sĩ trong 24h.",
+      "LEVEL_3_ROUTINE_VISIT": "Người bệnh đang dùng thuốc theo đơn bác sĩ nhưng gặp tác dụng không mong muốn mức độ nhẹ–vừa cần hỏi ý kiến bác sĩ điều trị để chỉnh liều/đổi thuốc.",
+      "LEVEL_4_SELF_CARE_OTC": "Tra cứu thông tin thuốc Không Kê Đơn (OTC) hợp lệ trong Danh mục Cục Quản lý Dược (Tầng 1) & Dược thư Quốc gia (Tầng 2) cho triệu chứng nhẹ, đã kiểm tra không có chống chỉ định và không bị trùng hoạt chất."
+    },
+    "referral_specialties": [
+      "Dược sĩ Lâm sàng / Nhà thuốc GPP",
+      "Bác sĩ Chuyên khoa tương ứng với bệnh lý"
+    ],
+    "search_topics_t3": [
+      "kháng sinh",
+      "dị ứng thuốc",
+      "ngộ độc",
+      "tương tác thuốc"
+    ],
+    "otc_keywords_t2": [
+      "paracetamol",
+      "ibuprofen",
+      "oresol",
+      "loratadin",
+      "cetirizin",
+      "acetylcystein"
+    ],
+    "linked_tier3_topics": [
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "NGUYÊN TẮC TIẾP CẬN VÀ XỬ LÝ NGỘ ĐỘC CẤP Ở TRẺ EM",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "4. KHÁNG SINH TIẾP THEO SAU KHI CÓ KẾT QUẢ VI SINH:",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "DỊ ỨNG THUỐC",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "NGUYÊN TẮC SỬ DỤNG KHÁNG SINH TRONG NHI KHOA",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "2. CÁC LOẠI KHÁNG SINH KHÁNG VI KHUẨN",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      },
+      {
+        "specialty": "Nhi khoa",
+        "topic_title": "ĐƯỜNG DÙNG KHÁNG SINH Ở TRẺ EM:",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf"
+      }
+    ],
+    "allowed_level4_otc_generics": [
+      {
+        "monograph_id": "dtqgvn2-drug-0500",
+        "drug_name_vi": "PARACETAMOL",
+        "international_name_inn": "Paracetamol",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột sủi bọt để pha dung dịch uống",
+          "Cốm pha dung dịch uống",
+          "Cốm pha hỗn dịch"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0335",
+        "drug_name_vi": "IBUPROFEN",
+        "international_name_inn": "Ibuprofen",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha hỗn dịch uống",
+          "Cốm pha dung dịch uống",
+          "Cốm sủi bọt"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0131",
+        "drug_name_vi": "CETIRIZIN HYDROCLORID",
+        "international_name_inn": "Cetirizine hydrochloride",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch uống",
+          "Viên nang cứng",
+          "Viên nang mềm"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0399",
+        "drug_name_vi": "LORATADIN",
+        "international_name_inn": "Loratadine",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Dung dịch uống",
+          "Siro",
+          "Sirô"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0006",
+        "drug_name_vi": "ACETYLCYSTEIN",
+        "international_name_inn": "Acetylcysteine",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha dung dịch uống",
+          "Bột pha hỗn dịch uống",
+          "Cốm pha hỗn dịch"
+        ]
+      },
+      {
+        "monograph_id": "dtqgvn2-drug-0460",
+        "drug_name_vi": "NHÔM HYDROXYD",
+        "international_name_inn": "Aluminium hydroxide",
+        "otc_route_scope": "ORAL_OR_EXTERNAL_OTC",
+        "allowed_otc_dosage_forms": [
+          "Bột pha hỗn dịch uống",
+          "Gel uống",
+          "Hỗn dịch uống"
+        ]
+      }
+    ]
+  }
+]

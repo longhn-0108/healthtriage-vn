@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthTriage AI — Cổng Quản trị &amp; Kiểm duyệt Y khoa</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230F766E'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-size='16' font-weight='bold' font-family='sans-serif'>H+</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <style>
+    .hidden { display: none !important; }
+    .admin-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .admin-login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg-canvas);
+    }
+    .admin-card {
+      background: var(--surface-default);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .badge-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-safe { background: var(--medical-safe-bg); color: var(--medical-safe); }
+    .badge-danger { background: var(--medical-emergency-bg); color: var(--medical-emergency); }
+    .badge-caution { background: var(--medical-caution-bg); color: var(--medical-caution); }
+    .badge-info { background: var(--brand-soft); color: var(--brand-primary); }
+    .toolbar-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toolbar-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-default);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+    }
+    .data-table tr.clickable:hover {
+      background: var(--surface-elevated);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-screen Admin Login Gate -->
+  <div id="admin-gate" class="admin-login-screen">
+    <div class="modal-card" style="max-width:420px;width:100%;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="brand-badge">H+</div>
+        <div>
+          <div class="heading-h1">HealthTriage Admin</div>
+          <div class="body-sm" style="color:var(--text-secondary);">Cổng Quản trị, Lịch sử &amp; Tri thức Y khoa</div>
+        </div>
+      </div>
+      <div>
+        <label class="label-sm">Mã truy cập quản trị</label>
+        <input id="admin-code-input" type="password" class="input-field" placeholder="Nhập mã truy cập quản trị..." style="margin-top:6px;" />
+      </div>
+      <div id="admin-gate-err" class="body-sm" style="color:var(--status-danger);display:none;"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <a href="/" class="btn btn-ghost btn-sm">← Về trang người dùng</a>
+        <button id="admin-login-submit" class="btn btn-primary btn-md">Đăng nhập</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Admin Portal (Shown after Auth) -->
+  <div id="admin-app" class="admin-shell hidden">
+    <header class="app-header">
+      <div class="brand-logo">
+        <div class="brand-badge">H+</div>
+        <div>
+          <div class="heading-h3">HealthTriage Admin</div>
+          <div class="body-sm" style="color:var(--text-secondary);">Quản trị Người dùng, Hội thoại &amp; Tài liệu Y tế</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="tab-overview">📊 Tổng quan</button>
+        <button class="nav-tab" data-tab="tab-chats">💬 Lịch sử Chat</button>
+        <button class="nav-tab" data-tab="tab-users">👥 Người dùng</button>
+        <button class="nav-tab" data-tab="tab-docs">📚 Tài liệu Y tế</button>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/" class="btn btn-secondary btn-sm">🌐 Trang User</a>
+        <button id="admin-logout-btn" class="btn btn-ghost btn-sm">Đăng xuất</button>
+      </div>
+    </header>
+
+    <main class="main-container" style="padding:20px 24px;max-width:1320px;margin:0 auto;width:100%;">
+      <!-- TAB 1: Overview & Benchmarks -->
+      <section id="tab-overview" class="screen active" style="gap:18px;">
+        <div class="toolbar-row">
+          <div>
+            <div class="heading-h1">Tổng quan Hệ thống &amp; Đánh giá Mô hình</div>
+            <div class="body-sm" style="color:var(--text-secondary);">Số liệu thời gian thực từ SQLite cục bộ (`data/app_state.db`) và kết quả Fine-tune Embedding</div>
+          </div>
+          <button id="refresh-overview-btn" class="btn btn-secondary btn-sm">🔄 Làm mới</button>
+        </div>
+
+        <div id="overview-kpi-grid" class="metrics-grid"></div>
+
+        <div class="admin-card">
+          <div class="heading-h2" style="margin-bottom:10px;">📈 So sánh Embedding: Bản Base vs. Bản Fine-tuned (Validation 420 ca)</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Chỉ số (Cosine IR)</th>
+                  <th>Bản Base (e5-base gốc)</th>
+                  <th>Bản Fine-tuned (e5_base_finetuned)</th>
+                  <th>Mức cải thiện</th>
+                </tr>
+              </thead>
+              <tbody id="finetune-compare-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="heading-h2" style="margin-bottom:10px;">🧪 Bộ Kiểm thử Lâm sàng Chuẩn (20 ca Golden Set)</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:90px;">Mã ca</th>
+                  <th style="width:150px;">Nhóm</th>
+                  <th style="width:130px;">Mức nguy cơ</th>
+                  <th>Câu hỏi lâm sàng</th>
+                  <th style="width:150px;">Nguồn đối chiếu</th>
+                </tr>
+              </thead>
+              <tbody id="golden-cases-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Chat History Logs -->
+      <section id="tab-chats" class="screen" style="gap:16px;">
+        <div class="toolbar-row">
+          <div>
+            <div class="heading-h1">Lịch sử Trò chuyện &amp; Kiểm duyệt An toàn</div>
+            <div class="body-sm" style="color:var(--text-secondary);">Bấm vào bất kỳ dòng nào để xem đầy đủ câu hỏi, câu trả lời, hồ sơ người hỏi và nguồn trích dẫn</div>
+          </div>
+          <div class="toolbar-group">
+            <input id="chat-search-input" type="text" class="input-field" style="width:240px;" placeholder="Tìm câu hỏi, nội dung, tên user..." />
+            <select id="chat-route-filter" class="input-field" style="width:170px;">
+              <option value="ALL">Tất cả luồng</option>
+              <option value="NORMAL_RAG">Tư vấn RAG</option>
+              <option value="EMERGENCY_RED_FLAG_115">🚨 Cấp cứu 115</option>
+              <option value="OUT_OF_SCOPE_TREND">Ngoài phạm vi</option>
+            </select>
+            <select id="chat-fb-filter" class="input-field" style="width:150px;">
+              <option value="ALL">Mọi đánh giá</option>
+              <option value="down">👎 Chưa tốt</option>
+              <option value="up">👍 Hữu ích</option>
+            </select>
+            <button id="chat-filter-btn" class="btn btn-primary btn-sm">Lọc</button>
+          </div>
+        </div>
+        <div id="chat-user-filter-banner" class="safety-warning safe hidden" style="display:none;justify-content:space-between;align-items:center;">
+          <span id="chat-user-filter-text"></span>
+          <button id="clear-user-filter-btn" class="btn btn-ghost btn-sm">✕ Bỏ lọc người dùng</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:140px;">Thời gian</th>
+                <th style="width:160px;">Người dùng</th>
+                <th>Câu hỏi</th>
+                <th style="width:130px;">Luồng xử lý</th>
+                <th style="width:95px;">Đánh giá</th>
+                <th style="width:85px;">Độ trễ</th>
+              </tr>
+            </thead>
+            <tbody id="admin-chats-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: Users Management -->
+      <section id="tab-users" class="screen" style="gap:16px;">
+        <div class="toolbar-row">
+          <div>
+            <div class="heading-h1">Quản lý Thông tin Người dùng</div>
+            <div class="body-sm" style="color:var(--text-secondary);">Hiển thị hồ sơ người dùng đã điền (hoặc chọn bỏ qua) kèm số lượt trò chuyện</div>
+          </div>
+          <div class="toolbar-group">
+            <input id="user-search-input" type="text" class="input-field" style="width:260px;" placeholder="Tìm theo tên, mã user, bệnh nền..." />
+            <button id="user-search-btn" class="btn btn-primary btn-sm">Tìm kiếm</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:120px;">Mã User</th>
+                <th style="width:180px;">Họ tên</th>
+                <th style="width:70px;">Tuổi</th>
+                <th style="width:90px;">Giới tính</th>
+                <th style="width:130px;">Thai kỳ</th>
+                <th>Bệnh nền / Dị ứng</th>
+                <th style="width:90px;">Số lượt hỏi</th>
+                <th style="width:130px;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 4: Medical Knowledge Base Management (CRUD + Incremental Indexing) -->
+      <section id="tab-docs" class="screen" style="gap:16px;">
+        <div class="toolbar-row">
+          <div>
+            <div class="heading-h1">Quản lý Kho Tài liệu Y tế (RAG Corpus)</div>
+            <div class="body-sm" style="color:var(--text-secondary);">Chỉnh sửa tên hiển thị/chuyên khoa, hoặc bổ sung văn bản/PDF mới nạp thẳng vào FAISS trong vài giây (không cần train lại)</div>
+          </div>
+          <div class="toolbar-group">
+            <input id="doc-search-input" type="text" class="input-field" style="width:240px;" placeholder="Tìm mã DOC, tên tài liệu, chuyên khoa..." />
+            <button id="doc-search-btn" class="btn btn-secondary btn-sm">Tìm</button>
+            <button id="open-add-text-btn" class="btn btn-primary btn-sm">+ Thêm Văn bản Y tế</button>
+            <button id="open-upload-pdf-btn" class="btn btn-primary btn-sm">📤 Tải lên PDF</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:110px;">Mã DOC</th>
+                <th>Tên tài liệu hiển thị cho người dùng</th>
+                <th style="width:200px;">Chuyên khoa</th>
+                <th style="width:90px;">Số đoạn</th>
+                <th style="width:180px;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="admin-docs-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Chat Detail Viewer -->
+  <div id="chat-detail-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:720px;max-height:85vh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="heading-h2">Chi tiết Lượt trò chuyện</div>
+        <button id="close-chat-detail" class="btn btn-ghost btn-sm">✕ Đóng</button>
+      </div>
+      <div id="chat-detail-body" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Document Title & Specialty -->
+  <div id="edit-doc-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="heading-h2">✏️ Chỉnh sửa Thông tin Tài liệu</div>
+      <input type="hidden" id="edit-doc-id" />
+      <div>
+        <label class="label-sm">Tên tài liệu tiếng Việt chuẩn (hiển thị trích nguồn)</label>
+        <input id="edit-doc-title" type="text" class="input-field" style="margin-top:6px;" />
+      </div>
+      <div>
+        <label class="label-sm">Chuyên khoa</label>
+        <input id="edit-doc-specialty" type="text" class="input-field" style="margin-top:6px;" />
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="cancel-edit-doc" class="btn btn-secondary btn-sm">Hủy</button>
+        <button id="save-edit-doc" class="btn btn-primary btn-sm">Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Custom Medical Text -->
+  <div id="add-text-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:600px;">
+      <div class="heading-h2">➕ Bổ sung Tài liệu Y tế (Văn bản)</div>
+      <p class="body-sm" style="color:var(--text-secondary);">Hệ thống sẽ tự chia đoạn, mã hoá bằng <strong>e5_base_finetuned</strong> và nạp trực tiếp vào FAISS để chatbot dùng ngay lập tức.</p>
+      <div>
+        <label class="label-sm">Tên tài liệu chuẩn</label>
+        <input id="add-text-title" type="text" class="input-field" placeholder="Ví dụ: Hướng dẫn Chẩn đoán và Điều trị Sốt xuất huyết Dengue — Bộ Y tế" style="margin-top:4px;" />
+      </div>
+      <div>
+        <label class="label-sm">Chuyên khoa</label>
+        <input id="add-text-spec" type="text" class="input-field" placeholder="Ví dụ: Truyền nhiễm" style="margin-top:4px;" />
+      </div>
+      <div>
+        <label class="label-sm">Nội dung tài liệu y khoa</label>
+        <textarea id="add-text-content" class="input-field" rows="7" placeholder="Dán nội dung hướng dẫn chẩn đoán, chăm sóc, dấu hiệu cảnh báo..." style="margin-top:4px;"></textarea>
+      </div>
+      <div id="add-text-status" class="body-sm" style="color:var(--brand-primary);display:none;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="cancel-add-text" class="btn btn-secondary btn-sm">Hủy</button>
+        <button id="submit-add-text" class="btn btn-primary btn-sm">Nạp vào Kho Tri thức</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Upload Medical PDF -->
+  <div id="upload-pdf-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="heading-h2">📤 Tải lên Phác đồ PDF Mới</div>
+      <p class="body-sm" style="color:var(--text-secondary);">Hỗ trợ PDF văn bản chuẩn (Digital Text). File được lưu vào <code>data/raw/clinical_pdfs/</code> và nạp thẳng vào FAISS.</p>
+      <div>
+        <label class="label-sm">Chọn file PDF</label>
+        <input id="upload-pdf-file" type="file" accept=".pdf" class="input-field" style="margin-top:4px;" />
+      </div>
+      <div>
+        <label class="label-sm">Tên tài liệu tiếng Việt chuẩn</label>
+        <input id="upload-pdf-title" type="text" class="input-field" placeholder="Ví dụ: Hướng dẫn Chẩn đoán và Điều trị Cúm mùa — Bộ Y tế" style="margin-top:4px;" />
+      </div>
+      <div>
+        <label class="label-sm">Chuyên khoa</label>
+        <input id="upload-pdf-spec" type="text" class="input-field" placeholder="Ví dụ: Truyền nhiễm / Hô hấp" style="margin-top:4px;" />
+      </div>
+      <div id="upload-pdf-status" class="body-sm" style="color:var(--brand-primary);display:none;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="cancel-upload-pdf" class="btn btn-secondary btn-sm">Hủy</button>
+        <button id="submit-upload-pdf" class="btn btn-primary btn-sm">Tải lên &amp; Nạp FAISS</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthTriage AI — Trợ lý Thông tin Sức khỏe Ban đầu</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230F766E'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-size='16' font-weight='bold' font-family='sans-serif'>H+</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Onboarding Disclaimer & Consent Modal -->
+  <div id="onboarding-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="brand-badge">H+</div>
+        <div>
+          <div class="heading-h1">HealthTriage AI — Lưu ý An toàn Y khoa</div>
+          <div class="body-sm" style="color:var(--text-secondary);">Công cụ hỗ trợ thông tin sức khỏe ban đầu dựa trên tài liệu Bộ Y tế</div>
+        </div>
+      </div>
+
+      <div class="safety-warning danger">
+        <strong>Không chẩn đoán • Không kê đơn • Không thay thế bác sĩ hoặc dược sĩ</strong>
+        <p class="body-sm" style="margin-top:6px;color:var(--text-primary);">
+          Mọi thông tin trên ứng dụng chỉ mang tính tham khảo ban đầu. Nếu bạn có dấu hiệu nguy hiểm như đau thắt ngực, khó thở nặng, méo miệng, yếu liệt nửa người, co giật hoặc nôn ra máu, hãy gọi <strong>115</strong> ngay lập tức.
+        </p>
+      </div>
+
+      <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;" class="body-md">
+        <input type="checkbox" id="consent-checkbox" style="margin-top:4px;width:16px;height:16px;" />
+        <span>Tôi đã hiểu giới hạn của hệ thống và đồng ý cung cấp thông tin triệu chứng để nhận hướng dẫn tham khảo ban đầu (tuân thủ bảo vệ dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP).</span>
+      </label>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-danger btn-md" onclick="handleEmergencyCall115()">📞 Gọi 115 Khẩn cấp</button>
+        <button id="accept-consent-btn" class="btn btn-primary btn-md" disabled>Tôi đã hiểu và đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drug Full Detail Modal (NO TRUNCATION!) -->
+  <div id="drug-detail-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div id="drug-modal-title" class="heading-h1">Chi tiết Thuốc</div>
+        <button id="close-drug-modal" class="btn btn-ghost btn-sm">✕ Đóng</button>
+      </div>
+      <div id="drug-modal-body" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </div>
+  </div>
+
+  <!-- Optional User Profile Intake Modal (Skip-able if in a hurry) -->
+  <div id="user-profile-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:480px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="heading-h2">👤 Thông tin sức khỏe ban đầu (Không bắt buộc)</div>
+        <button id="close-profile-modal" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <p class="body-sm" style="color:var(--text-secondary);">
+        Điền nhanh tuổi, giới tính hoặc bệnh nền giúp trợ lý tư vấn sát hơn và tránh nhầm liều trẻ em/người lớn. Nếu đang vội, bạn có thể bấm <strong>Bỏ qua</strong> để hỏi ngay.
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 110px;gap:10px;">
+        <div>
+          <label class="label-sm">Họ và tên (hoặc biệt danh)</label>
+          <input id="prof-name" type="text" class="input-field" placeholder="Ví dụ: Nguyễn Văn A" />
+        </div>
+        <div>
+          <label class="label-sm">Tuổi</label>
+          <input id="prof-age" type="number" min="0" max="120" class="input-field" placeholder="25" />
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div>
+          <label class="label-sm">Giới tính</label>
+          <select id="prof-gender" class="input-field">
+            <option value="">-- Chọn --</option>
+            <option value="Nam">Nam</option>
+            <option value="Nữ">Nữ</option>
+            <option value="Khác">Khác</option>
+          </select>
+        </div>
+        <div>
+          <label class="label-sm">Thai kỳ / Cho con bú</label>
+          <select id="prof-pregnancy" class="input-field">
+            <option value="Không">Không</option>
+            <option value="Đang mang thai">Đang mang thai</option>
+            <option value="Đang cho con bú">Đang cho con bú</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="label-sm">Bệnh nền hoặc dị ứng thuốc (nếu có)</label>
+        <input id="prof-conditions" type="text" class="input-field" placeholder="Ví dụ: Tăng huyết áp, đái tháo đường, dị ứng Aspirin..." />
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;">
+          <button id="skip-profile-btn" class="btn btn-ghost btn-md">Bỏ qua (hỏi ngay)</button>
+          <button id="new-user-profile-btn" class="btn btn-secondary btn-sm" title="Xóa phiên hiện tại và tạo người dùng mới">🔄 Người dùng mới</button>
+        </div>
+        <button id="save-profile-btn" class="btn btn-primary btn-md">Lưu hồ sơ &amp; Bắt đầu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Header (Clean, Patient-Friendly, No Overflow) -->
+  <header class="app-header">
+    <div class="brand-logo">
+      <div class="brand-badge">H+</div>
+      <div>
+        <div class="heading-h3">HealthTriage AI</div>
+        <div class="body-sm" style="color:var(--text-secondary);">Trợ lý Thông tin Sức khỏe Ban đầu</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Điều hướng chính">
+      <button class="nav-tab active" data-screen="chat-screen">💬 Trợ lý Y tế</button>
+      <button class="nav-tab" data-screen="triage-screen">🩺 Kiểm tra Triệu chứng</button>
+      <button class="nav-tab emergency-tab" data-screen="emergency-screen">🚨 Cấp cứu 115</button>
+      <button class="nav-tab" data-screen="drug-screen">💊 Tra cứu Thuốc</button>
+    </nav>
+
+    <div class="header-actions">
+      <button id="theme-toggle-btn" class="btn btn-secondary btn-sm" title="Chuyển giao diện Sáng / Tối">🌙 Tối</button>
+      <a href="/admin" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" title="Mở Cổng Quản trị Admin (/admin)">🔒</a>
+      <button class="btn btn-danger btn-sm" onclick="handleEmergencyCall115()">📞 115</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="main-container">
+    <!-- SCREEN 1: ChatScreen -->
+    <section id="chat-screen" class="screen active">
+      <div class="chat-toolbar">
+        <span class="body-sm" style="color:var(--text-secondary);">Mọi câu trả lời đều kèm trích dẫn tài liệu Bộ Y tế có thể bấm xem trực tiếp.</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="open-profile-btn" class="btn btn-secondary btn-sm">👤 Hồ sơ</button>
+          <button id="new-chat-btn" class="btn btn-secondary btn-sm">+ Cuộc trò chuyện mới</button>
+        </div>
+      </div>
+
+      <div id="chat-area" class="chat-area"></div>
+
+      <div class="input-wrapper">
+        <div class="quick-chips">
+          <button class="quick-chip" data-q="Tôi bị cảm cúm, sốt nhẹ thì nên chăm sóc tại nhà như thế nào?">🤒 Cảm cúm nên làm gì?</button>
+          <button class="quick-chip" data-q="Đau đầu nhẹ do căng thẳng có thể tham khảo thuốc không kê đơn nào?">💊 Đau đầu nhẹ uống gì?</button>
+          <button class="quick-chip" data-q="Trẻ nhỏ bị sốt cao 39 độ cần xử trí ra sao và khi nào cần đưa đi viện?">👶 Trẻ sốt 39 độ phải làm sao?</button>
+          <button class="quick-chip" data-q="Theo hướng dẫn đái tháo đường típ 2, Metformin chống chỉ định ở mức lọc cầu thận eGFR nào?">📋 Metformin &amp; chức năng thận</button>
+        </div>
+
+        <div class="input-bar">
+          <textarea id="chat-input" class="input-field" rows="2" placeholder="Nhập triệu chứng hoặc tên thuốc bạn muốn tìm hiểu... (Enter để gửi)"></textarea>
+          <button id="send-btn" class="btn btn-primary btn-md">Gửi câu hỏi</button>
+        </div>
+
+        <div class="persistent-disclaimer">
+          ⚠️ Thông tin chỉ mang tính tham khảo ban đầu — không thay thế chẩn đoán, đơn thuốc hay thăm khám của bác sĩ/dược sĩ.
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: TriageScreen (Patient-Friendly Symptom Tiles + Progress Bar + Quick Options) -->
+    <section id="triage-screen" class="screen">
+      <div class="page-scroll">
+        <div class="page-inner">
+          <div>
+            <div class="heading-h1">Kiểm tra Triệu chứng &amp; Định hướng Khám bệnh</div>
+            <div class="body-md" style="color:var(--text-secondary);">Chọn triệu chứng chính bạn đang gặp để trả lời nhanh 6 câu hỏi ngắn:</div>
+          </div>
+
+          <div id="symptom-tiles-grid" class="symptom-grid"></div>
+
+          <div id="triage-card-container" class="card"></div>
+          <div id="triage-result-container"></div>
+
+          <div class="persistent-disclaimer" style="padding-bottom:16px;">
+            ⚠️ Kết quả đánh giá triệu chứng chỉ mang tính định hướng chăm sóc ban đầu, không phải chẩn đoán y khoa. Nếu có dấu hiệu nặng, hãy gọi 115 hoặc đến cơ sở y tế ngay.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: EmergencyScreen -->
+    <section id="emergency-screen" class="screen">
+      <div class="page-scroll">
+        <div class="page-inner">
+          <div class="emergency-banner">
+            <div class="emergency-banner-header">🚨 KHI NÀO CẦN GỌI CẤP CỨU 115 NGAY LẬP TỨC?</div>
+            <p class="body-md">Nếu bản thân hoặc người thân có bất kỳ dấu hiệu nguy hiểm nào dưới đây, <strong>không chờ đợi</strong>, không tự ý uống thuốc giảm đau và không tự lái xe đi viện.</p>
+            <div class="emergency-actions">
+              <button class="btn btn-danger btn-lg" onclick="handleEmergencyCall115()">📞 Gọi / Sao chép số 115</button>
+              <a href="https://www.google.com/maps/search/bệnh+viện+cấp+cứu+gần+nhất" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">🏥 Tìm Khoa Cấp cứu gần nhất trên Google Maps</a>
+            </div>
+          </div>
+
+          <div id="red-flag-list" class="grid-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: DrugDetailScreen -->
+    <section id="drug-screen" class="screen">
+      <div class="page-scroll">
+        <div class="page-inner">
+          <div class="card">
+            <div class="heading-h2">Tra cứu Thông tin Thuốc (Dược thư Quốc gia Việt Nam)</div>
+            <p class="body-sm" style="color:var(--text-secondary);margin-top:4px;">
+              Hỗ trợ tìm theo tên thương mại phổ biến (Panadol, Hapacol, Smecta, Telfast...) hoặc tên hoạt chất (Paracetamol, Ibuprofen, Metformin...).
+            </p>
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+              <input id="drug-search-input" type="text" class="input-field" placeholder="Nhập tên thuốc (vd: Panadol, Smecta, Paracetamol, Metformin)..." />
+              <button id="drug-search-btn" class="btn btn-primary btn-md">Tìm kiếm</button>
+            </div>
+            <div class="option-chips" style="margin-top:10px;">
+              <button class="option-chip drug-filter-chip selected" data-status="ALL">Tất cả thuốc</button>
+              <button class="option-chip drug-filter-chip" data-status="OTC">Thuốc không kê đơn (OTC — mua tại nhà thuốc)</button>
+              <button class="option-chip drug-filter-chip" data-status="ETC">Thuốc kê đơn (ETC — cần đơn bác sĩ)</button>
+            </div>
+          </div>
+
+          <div class="safety-warning caution">
+            ⚠️ <strong>Lưu ý an toàn dùng thuốc:</strong> Thuốc kê đơn chỉ hiển thị thông tin tham khảo về chỉ định &amp; chống chỉ định, <strong>không hiển thị liều tự dùng</strong>. Với thuốc không kê đơn, luôn đọc kỹ nhãn, tránh uống trùng hoạt chất và hỏi dược sĩ nếu đang mang thai, cho con bú hoặc dùng cho trẻ em.
+          </div>
+
+          <div id="drug-results" class="grid-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: AdminReviewScreen (Only visible after login via 🔒) -->
+    <section id="admin-screen" class="screen">
+      <div class="page-scroll">
+        <div class="page-inner">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div class="heading-h1">Khu vực Quản trị &amp; Kiểm duyệt Chuyên môn</div>
+              <div class="body-sm" style="color:var(--text-secondary);">Theo dõi chỉ số đánh giá nội bộ và bộ câu hỏi kiểm chuẩn của hệ thống</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="switchScreen('chat-screen')">← Quay lại giao diện người dùng</button>
+          </div>
+
+          <div id="admin-metrics-grid" class="grid-4"></div>
+
+          <div class="card">
+            <div class="heading-h2" style="margin-bottom:12px;">Bộ Câu hỏi Kiểm chuẩn Nội bộ (20 Ca Lâm sàng)</div>
+            <div style="overflow-x:auto;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:90px;">Mã Ca</th>
+                    <th style="width:160px;">Phân loại</th>
+                    <th style="width:110px;">Rủi ro</th>
+                    <th>Nội dung câu hỏi kiểm chuẩn</th>
+                    <th style="width:220px;">Nguồn Bộ Y tế</th>
+                  </tr>
+                </thead>
+                <tbody id="golden-set-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SourceDrawer (Slide-over panel with direct PDF viewer link) -->
+    <aside id="source-drawer" class="source-drawer">
+      <div class="drawer-header">
+        <div class="heading-h3">📚 Nguồn trích dẫn Bộ Y tế</div>
+        <button id="close-drawer-btn" class="btn btn-ghost btn-sm">✕ Đóng</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "project": "HealthTriage AI — Vietnamese Clinical Triage & Safe OTC Decision Support",
+  "validation_status": "100% PASSED & SANITIZED",
+  "tiers_summary": {
+    "Tier_1_DAV_OTC_Registry": {
+      "path": "data/raw/dav_otc/dav_otc_registry.json",
+      "total_records": 5232,
+      "unicode_nfc_compliance": "100.0%",
+      "missing_critical_fields": 0,
+      "circular_07_2017_mapped_keys": 2372
+    },
+    "Tier_2_National_Formulary_Guardrail": {
+      "path": "data/processed/formulary/national_formulary_classified.json",
+      "total_monographs": 684,
+      "verified_otc_monographs": 93,
+      "oral_or_external_otc_monographs": 59,
+      "external_topical_only_otc_monographs": 34,
+      "strict_etc_blocked_monographs": 591,
+      "false_positive_otc_reclassified_to_etc": 0,
+      "remaining_pua_or_garbled_chars": 0
+    },
+    "Tier_3_Clinical_Guidelines_And_Textbooks_KB": {
+      "path": "data/processed/clinical_kb/tier3_clinical_knowledge_chunks.json",
+      "total_digital_pdfs": 64,
+      "total_semantic_chunks": 18394,
+      "specialties_covered": 24,
+      "patient_safe_chunks": 14461,
+      "restricted_inpatient_regimen_chunks": 3933,
+      "remaining_tcvn3_errors": 0,
+      "remaining_latin_horn_errors": 0,
+      "remaining_pua_symbol_errors": 0
+    },
+    "Tier_4_Active_Triage_OPQRST_And_Referral": {
+      "path": "data/processed/triage/tier4_opqrst_triage_question_bank.json",
+      "total_symptom_groups": 14,
+      "opqrst_dimensions_per_group": 6,
+      "risk_stratification_levels": 4,
+      "all_otc_links_verified_against_tier2": true,
+      "all_topic_links_verified_against_tier3": true
+    },
+    "Tier_5_Deterministic_RedFlag_Emergency_Engine": {
+      "path": "data/processed/guardrails/tier5_red_flag_emergency_rules.json",
+      "total_emergency_rule_groups": 10,
+      "negation_false_positive_guardrail": true,
+      "benchmark_score": "30/30 (100.0%)"
+    }
+  }
+}

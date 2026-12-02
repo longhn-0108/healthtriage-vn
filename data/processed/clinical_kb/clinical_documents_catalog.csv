@@ -1,0 +1,65 @@
+﻿doc_id,filename,specialty,authority,publish_year,decision_number,total_pdf_pages,kept_clinical_pages,topics_extracted,skipped_hospital_procedure_topics,total_chunks
+DOC_001,1.-Chẩn-đoán-điều-trị-và-dự-phòng-COVID-19.GSK_.pdf,Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2021,BYT-COVID/MERS/Ebola,311,256,79,0,156
+DOC_002,1857_Huong_dan_suy_tim_signed_8e519ed3f9.pdf,Tim mạch,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2022,1857/QĐ-BYT,27,24,10,0,56
+DOC_003,1886_QD-BYT_Huong-dan-dieu-tri-quan-ly-BKLN-trong-dich-COVID19.pdf,Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2021,BYT-COVID/MERS/Ebola,18,15,6,0,34
+DOC_004,1f80e317dbde9ceb3691920c502e95ffHuong-dan-Hoat-dong-tri-lieu-Nao-ung-thuy-va-Nut-dot-song.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2018,5623/QĐ-BYT,59,57,3,0,120
+DOC_005,2057_QD-BYT-Huong-dan-CSSKTT-COVID19.pdf,Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2021,BYT-COVID/MERS/Ebola,15,12,2,0,33
+DOC_006,21084b418fdec54573bcf1a9d4c27c50Huong-dan-cham-soc-y-te-Nao-ung-thuy-va-Nut-dot-song-1.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2018,5623/QĐ-BYT,72,69,2,0,134
+DOC_007,2767__QD__HD_chan_doan_va_dieu_tri_COPD_2023final_signed_e5721.pdf,Hô hấp,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2023,2767/QĐ-BYT,87,80,29,0,195
+DOC_008,3087_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-tien-dai-thao-duong-1.pdf,Nội tiết - Chuyển hóa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2020,3087/QĐ-BYT,19,13,6,0,17
+DOC_009,3127_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-ung-thu-DD-1.pdf,Ung bướu & Y học hạt nhân,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2020,3127-3130/QĐ-BYT,39,36,5,0,64
+DOC_010,3128_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-ung-thu-vu.pdf,Ung bướu & Y học hạt nhân,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2020,3127-3130/QĐ-BYT,60,57,6,0,98
+DOC_011,3129_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-ung-thu-bieu-mo-te-bao-gan.pdf,Ung bướu & Y học hạt nhân,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2020,3127-3130/QĐ-BYT,36,33,25,0,83
+DOC_012,3130_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-UT-tuyen-tien-liẹt.pdf,Ung bướu & Y học hạt nhân,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2020,3127-3130/QĐ-BYT,36,33,10,0,53
+DOC_013,3319_QD-BYT_HD-chan-doan-dieu-tri-DTD-tip-2-2017.pdf,Nội tiết - Chuyển hóa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2017,3319/QĐ-BYT,37,36,12,0,99
+DOC_014,33d0fd2d911dd8ba0852275841cb8e9bHuong-dan-Hoat-dong-tri-lieu-Chan-thuong-so-nao.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2018,5623/QĐ-BYT,45,43,3,0,94
+DOC_015,3908__QD__ban_hanh_HD_thuyen_tac_huyet_khoi_tinh_mach_signed_12ec6.pdf,Tim mạch - Mạch máu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2023,3908/QĐ-BYT,81,74,48,0,169
+DOC_016,392b42f573936b2213f1ce73ebe82fa6Huong-dan-Hoat-dong-tri-lieu-Dot-quy.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2018,5623/QĐ-BYT,45,43,7,0,89
+DOC_017,47c27eaaddc4ae85d2121cce450c7d43Huong-dan-Vat-ly-tri-lieu-Dot-quy.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2018,5623/QĐ-BYT,41,39,11,0,88
+DOC_018,53644a5fd045718f539d333e24445092Huong-dan-chung-Chan-thuong-so-nao.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2018,5623/QĐ-BYT,54,52,8,0,113
+DOC_019,55c24896ca7a3101bc8b15b56912ededHuong-dan-Vat-ly-tri-lieu-Chan-thuong-so-nao.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2018,5623/QĐ-BYT,45,45,12,0,102
+DOC_020,811ad3c79673dbbb33296cb7184d4190Huong-dan-chung-Bai-nao.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2018,5623/QĐ-BYT,102,101,11,0,206
+DOC_021,8e34f4784af204a4b9c2d8131a48c515Huong-dan-chung-nut-dot-song-va-nao-ung-thuy-1.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2018,5623/QĐ-BYT,60,57,3,0,118
+DOC_022,Bản-cuối-20150728-HD-CĐĐT-RHM.pdf,Răng Hàm Mặt,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2015,3108/QĐ-BYT,208,207,66,0,483
+DOC_023,Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf,Nội tiết - Chuyển hóa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2014,3879/QĐ-BYT,275,269,73,0,803
+DOC_024,HD-DM-thuốc-điều-trị-tại-nhà-COVID.-2021.08.25.pdf,Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2021,BYT-COVID/MERS/Ebola,4,1,1,0,7
+DOC_025,HD_Chan_doan_dieu_tri_Benh_Ho_hap_2012.pdf,Hô hấp,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2012,4235/QĐ-BYT,225,225,8,0,396
+DOC_026,HD_Chan_doan_dieu_tri_Benh_Mat_2015.pdf,Nhãn khoa (Mắt),"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2015,40/QĐ-BYT,143,141,41,0,271
+DOC_027,HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf,Nhi khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2015,3312/QĐ-BYT,807,805,360,0,1568
+DOC_028,HD_Chan_doan_dieu_tri_Di_ung_Mien_dich_2014.pdf,Dị ứng - Miễn dịch,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2014,3942/QĐ-BYT,144,142,45,0,271
+DOC_029,HDĐT-Cơ-Xương-Khớp.pdf,Cơ xương khớp,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2014,361/QĐ-BYT,218,212,87,0,577
+DOC_030,HDĐT-TMH.pdf,Tai Mũi Họng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2015,5643/QĐ-BYT,299,292,110,0,790
+DOC_031,Huong-dan-Mers-CoV-trinh-ban-hanh.pdf,Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2021,BYT-COVID/MERS/Ebola,8,7,3,0,19
+DOC_032,Huong-dan-chan-doan-dieu-tri-Da-lieu.pdf,Da liễu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2015,75/QĐ-BYT,330,328,102,0,640
+DOC_033,Huong-dan-chan-doan-dieu-tri-du-phong-benh-lao-ban-hành-kèm-Q-.pdf,Hô hấp - Truyền nhiễm (Lao),"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2015,4263/QĐ-BYT,108,101,28,0,212
+DOC_034,Huong-dan-chan-doan-va-xu-tri-Ngo-doc.pdf,Chống độc & Cấp cứu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2015,3610/QĐ-BYT,228,223,69,0,500
+DOC_035,Hướng-dẫn-chẩn-đoán-và-điều-trị-Ebola.pdf,Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2021,BYT-COVID/MERS/Ebola,6,6,1,0,17
+DOC_036,Hướng-dẫn-chẩn-đoán-và-điều-trị-Hen-phế-quản-người-lớn-và-trẻ-_12-tuổi.pdf,Hô hấp,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2020,1851/QĐ-BYT,48,38,14,0,95
+DOC_037,Hướng-dẫn-chẩn-đoán-và-điều-trị-Rắn-lục-xanh-đuôi-đỏ.pdf,Chống độc & Cấp cứu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2015,3610/QĐ-BYT,5,5,2,0,14
+DOC_038,Hướng-dẫn-chẩn-đoán-và-điều-trị-Sản-phụ-khoa.pdf,Sản phụ khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2015,315/QĐ-BYT,285,280,78,0,594
+DOC_039,Hướng-dẫn-chẩn-đoán-và-điều-trị-YHHN.pdf,Ung bướu & Y học hạt nhân,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2014,3127-3130/QĐ-BYT,115,113,33,0,278
+DOC_040,Hướng-dẫn-chẩn-đoán-và-điều-trị-bệnh-viêm-gan-vi-rút-A.pdf,Tiêu hóa - Gan mật - Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2014,5447-5450/QĐ-BYT,4,3,1,0,15
+DOC_041,Hướng-dẫn-chẩn-đoán-và-điều-trị-bệnh-viêm-gan-vi-rút-B.pdf,Tiêu hóa - Gan mật - Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2014,5447-5450/QĐ-BYT,10,9,5,0,19
+DOC_042,Hướng-dẫn-chẩn-đoán-và-điều-trị-bệnh-viêm-gan-vi-rút-D.pdf,Tiêu hóa - Gan mật - Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2014,5447-5450/QĐ-BYT,4,3,2,0,12
+DOC_043,Hướng-dẫn-chẩn-đoán-và-điều-trị-bệnh-viêm-gan-vi-rút-E.pdf,Tiêu hóa - Gan mật - Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2014,5447-5450/QĐ-BYT,4,3,1,0,16
+DOC_044,Hướng-dẫn-chẩn-đoán-và-điều-trị-các-bệnh-Thận-Tiết-niệu.pdf,Thận - Tiết niệu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2015,3931/QĐ-BYT,202,199,73,0,356
+DOC_045,Hướng-dẫn-chẩn-đoán-và-điều-trị-một-số-bệnh-lý-Huyết-học.pdf,Huyết học,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2015,1494/QĐ-BYT,236,233,144,0,589
+DOC_046,Hướng-dẫn-chẩn-đoán-điều-trị-hồi-sức-tích-cực.pdf,Hồi sức - Cấp cứu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2015,1493/QĐ-BYT,217,214,51,0,535
+DOC_047,Hướng-dẫn-phòng-chống-MERS-CoV.pdf,Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2021,BYT-COVID/MERS/Ebola,97,93,23,0,234
+DOC_048,Hướng-dẫn-sử-dụng-kháng-sinh-Cập-nhật-lần-cuối-khi-in-09.01.2015.pdf,Dược lâm sàng & Sử dụng Kháng sinh,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2015,708/QĐ-BYT,277,266,106,0,618
+DOC_049,Hướng-dẫn-thực-hành-dược-lâm-sàng-cho-Dược-sỹ-trong-một-số-bệnh-không-lây-nhiễm.pdf,Dược lâm sàng & Sử dụng Kháng sinh,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2019,3809/QĐ-BYT,372,361,51,0,591
+DOC_050,Hướng-dẫn-xử-trí-tiêu-chảy-ở-trẻ-em.pdf,Nhi khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2009,4121/QĐ-BYT,53,50,14,0,110
+DOC_051,QD-1762-Ban-hành-Hướng-dẫn-chẩn-đoán-và-điều-trị-suy-tim-mạn-tính.pdf,Tim mạch,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2020,1762/QĐ-BYT,22,19,5,0,31
+DOC_052,QD-ban-hanh-HD-benh-than-giai-doan-cuoi-final.signed.pdf,Thận - Tiết niệu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2021,1470/QĐ-BYT,14,11,9,0,25
+DOC_053,QD_ban_hanh_HD_chan_doan__dieu_tri_benh_than_man_va_mot_so_benh_ly_than__2024_08_12_f0584.pdf,Thận - Tiết niệu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2024,2388/QĐ-BYT,192,180,86,0,427
+DOC_054,Sản Huế.pdf,Sản phụ khoa,Trường Đại học Y Dược Huế,2018,Giáo trình ĐH Y Dược Huế,415,411,249,6,1290
+DOC_055,Triệu chứng học nội khoa tập 1 YHN.pdf,"Đa khoa - Triệu chứng học (Cấp cứu, Hô hấp, Tim mạch, Cơ xương khớp, Thận)",Trường Đại học Y Hà Nội,2018,Giáo trình ĐH Y Hà Nội (Tập 1),568,556,132,31,1474
+DOC_056,Triệu chứng học nội khoa tập 2 YHN.pdf,"Đa khoa - Triệu chứng học (Tiêu hóa, Huyết học, Nội tiết, Thần kinh, Lão khoa)",Trường Đại học Y Hà Nội,2018,Giáo trình ĐH Y Hà Nội (Tập 2),500,489,195,19,1336
+DOC_057,Truyen-nhiem-1.pdf,Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2015,5642/QĐ-BYT,86,78,26,0,199
+DOC_058,b206d1c72982007dea1c6084b2f4600aHuong-dan-chung-Dot-quy.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2018,5623/QĐ-BYT,63,62,5,0,131
+DOC_059,bc36faa61127d3458392b6715a28a51fHuong-dan-Vat-ly-tri-lieu-Nao-ung-thuy-va-Nut-dot-song.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2018,5623/QĐ-BYT,64,62,5,0,121
+DOC_060,c2.-Tài-liệu-đào-tạo-Cấp-cứu-cơ-bản.pdf,Hồi sức - Cấp cứu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2015,1493/QĐ-BYT,148,143,22,0,277
+DOC_061,c4810db98f1a7bde8f8da08d9679c424Huong-dan-vat-ly-tri-lieu-Bai-nao.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2018,5623/QĐ-BYT,96,95,12,0,201
+DOC_062,d040522af4470e3bb5bbe8782ea8a300Huong-dan-cham-soc-dieu-duong-Nao-ung-thuy-va-Nut-dot-song-2.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2018,5623/QĐ-BYT,52,50,4,0,77
+DOC_063,huong_dan_chan_doan_dieu_tri_tha.pdf,Tim mạch,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2010,3192/QĐ-BYT,19,18,12,0,37
+DOC_064,huongdanchandoan-dieu-tri-viem-da-day-sung.pdf,Da liễu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh (kcb.vn)",2012,1454/QĐ-BYT,5,5,4,0,17

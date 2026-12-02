@@ -1,0 +1,307 @@
+import os
+import re
+from typing import List, Dict, Any, Tuple, Optional
+import pymupdf
+
+from src.ingestion.loader import is_administrative_or_toc_page, extract_clean_lines_from_page
+
+# Danh sách từ khóa tiêu đề bài học thuần túy kỹ thuật nội viện/cận lâm sàng cần loại bỏ khỏi Giáo trình
+HOSPITAL_PROCEDURE_SKIP_TOPICS = [
+    "điện tâm đồ", "điện tim", "siêu âm tim", "thông tim", "chụp mạch vành",
+    "chụp cắt lớp", "cộng hưởng từ", "x quang", "x-quang", "nội soi",
+    "chọc dịch", "sinh thiết", "thăm dò chức năng", "đo chức năng hô hấp",
+    "cơ chế đẻ", "sổ rau", "kỹ thuật mổ", "mổ lấy thai", "forceps", "giác hút",
+    "khung chậu nữ về phương diện sản khoa", "xét nghiệm tế bào học", "tủy đồ",
+    "huyết đồ", "đông cầm máu", "chọc hút dịch", "điện cơ", "điện não đồ"
+]
+
+SECTION_HEADING_RE = re.compile(
+    r"^(?:PHẦN\s+[IVX\d]+|[IVX]{1,4}[\.\)]|\d{1,2}[\.\)]|\d{1,2}\.\d{1,2}[\.\)]?)\s+"
+    r"(ĐẠI CƯƠNG|ĐỊNH NGHĨA|NGUYÊN NHÂN|CƠ CHẾ|YẾU TỐ NGUY CƠ|TRIỆU CHỨNG|LÂM SÀNG|KHÁM|"
+    r"HỎI BỆNH|CẬN LÂM SÀNG|CHẨN ĐOÁN|ĐIỀU TRỊ|XỬ TRÍ|NGUYÊN TẮC|PHÒNG BỆNH|DỰ PHÒNG|"
+    r"TIÊN LƯỢNG|BIẾN CHỨNG|THEO DÕI|QUẢN LÝ|CHĂM SÓC|TƯ VẤN|PHÂN LOẠI|DỊCH TỄ|BỆNH NGUYÊN)",
+    re.I,
+)
+
+REFERENCE_HEADING_RE = re.compile(r"^(?:[IVX\d]+[\.\)]\s*)?TÀI LIỆU THAM KHẢO$", re.I)
+
+RED_FLAG_KEYWORDS = [
+    "cấp cứu", "nguy kịch", "đe dọa tính mạng", "tử vong", "sốc", "trụy mạch",
+    "tụt huyết áp", "hôn mê", "lơ mơ", "rối loạn ý thức", "co giật", "liệt nửa người",
+    "khó thở nặng", "suy hô hấp", "tím tái", "spO2 <", "đau ngực dữ dội",
+    "nhồi máu cơ tim", "đột quỵ", "xuất huyết tiêu hóa", "nôn ra máu", "đi ngoài phân đen",
+    "tiền sản giật", "sản giật", "thai ngoài tử cung", "vỡ tử cung", "chảy máu ồ ạt",
+    "phản vệ", "ngộ độc cấp", "nhập viện ngay", "chuyển tuyến cấp cứu", "dấu hiệu nguy hiểm"
+]
+RED_FLAG_PATTERN = re.compile("(" + "|".join(re.escape(k) for k in RED_FLAG_KEYWORDS) + ")", re.I)
+
+REGIMEN_LEAK_RE = re.compile(
+    r"(\b\d+(?:[\.,]\d+)?\s*(?:mg/kg|mcg/kg|µg/kg|μg/kg|đơn vị/kg|ui/kg|iu/kg|mg/m2|ml/kg/giờ)\b|"
+    r"\b(?:tiêm tĩnh mạch|truyền tĩnh mạch|tiêm bắp|tiêm dưới da|tiêm tủy sống|khí dung)\b.*?\b\d+\s*(?:mg|ml|ống|lọ|gam|g)\b|"
+    r"\b(?:liều khởi đầu|liều duy trì|liều tấn công|phác đồ kháng sinh|kháng sinh kinh nghiệm)\b)",
+    re.I,
+)
+
+
+def classify_clinical_section(heading_text: str, current_section: str = "dai_cuong") -> str:
+    """Phân loại tiêu đề mục vào 1 trong 8 nhóm mục lâm sàng chuẩn."""
+    h = heading_text.lower()
+    if any(k in h for k in ["đại cương", "định nghĩa", "khái niệm", "dịch tễ", "mục tiêu", "tổng quan", "giải phẫu", "sinh lý"]):
+        return "dai_cuong"
+    if any(k in h for k in ["nguyên nhân", "căn nguyên", "cơ chế", "bệnh sinh", "yếu tố nguy cơ", "yếu tố thuận lợi", "nguồn truyền", "đường lây"]):
+        return "nguyen_nhan"
+    if any(k in h for k in ["triệu chứng", "lâm sàng", "hỏi bệnh", "khám", "biểu hiện", "bệnh sử", "tiền sử", "cơ năng", "thực thể", "tiếp cận", "nhìn", "sờ", "gõ", "nghe", "đặc điểm"]):
+        return "trieu_chung_hoi_benh"
+    if any(k in h for k in ["cấp cứu", "biến chứng", "nặng", "nguy hiểm", "cảnh báo", "cờ đỏ", "nhập viện", "chuyển tuyến", "sốc", "ngừng tuần hoàn", "suy hô hấp", "hôn mê", "xử trí ban đầu", "sơ cứu"]):
+        return "dau_hieu_co_do_cap_cuu"
+    if any(k in h for k in ["cận lâm sàng", "xét nghiệm", "chẩn đoán", "phân độ", "phân giai đoạn", "phân loại", "hình ảnh"]):
+        return "chan_doan_can_lam_sang"
+    if any(k in h for k in ["nguyên tắc điều trị", "điều trị không dùng thuốc", "chế độ ăn", "dinh dưỡng", "lối sống", "chăm sóc", "vật lý trị liệu", "hoạt động trị liệu", "phục hồi chức năng", "tư vấn"]):
+        return "nguyen_tac_dieu_tri_cham_soc"
+    if any(k in h for k in ["điều trị cụ thể", "điều trị đặc hiệu", "thuốc điều trị", "kháng sinh", "hóa trị", "xạ trị", "phẫu thuật", "ngoại khoa", "can thiệp", "lọc máu", "truyền máu", "phác đồ điều trị", "điều trị nội khoa", "điều trị", "xử trí"]):
+        return "phac_do_thuoc_noi_vien_restricted"
+    if any(k in h for k in ["phòng bệnh", "dự phòng", "tiên lượng", "theo dõi", "quản lý", "tái khám"]):
+        return "phong_benh_theo_doi"
+    return current_section
+
+
+def is_new_topic_heading(line_info: Dict[str, Any], doc_type: str = "MOH_Clinical_Guideline") -> bool:
+    """Nhận diện dòng tiêu đề bài bệnh hoặc chủ đề mới (IN HOA ĐẬM)."""
+    txt = line_info["text"].strip()
+    if len(txt) < 5 or len(txt) > 130:
+        return False
+    if SECTION_HEADING_RE.match(txt) or REFERENCE_HEADING_RE.match(txt):
+        return False
+    alpha_chars = [c for c in txt if c.isalpha()]
+    if len(alpha_chars) < 4:
+        return False
+    upper_ratio = sum(1 for c in alpha_chars if c.isupper()) / len(alpha_chars)
+    if upper_ratio >= 0.88 and (line_info.get("is_bold", False) or line_info.get("size", 0) >= 11.5):
+        if any(skip in txt.upper() for skip in [
+            "CỘNG HÒA XÃ HỘI", "CỘNG HOÀ XÃ HỘI", "ĐỘC LẬP - TỰ DO", "BỘ Y TẾ",
+            "BẢNG ", "SƠ ĐỒ ", "HÌNH ", "PHỤ LỤC", "CHÚ THÍCH", "GHI CHÚ"
+        ]):
+            return False
+        return True
+    return False
+
+
+def split_into_semantic_chunks(paragraphs: List[str], min_chars: int = 400, max_chars: int = 1100) -> List[str]:
+    """Gom các đoạn văn thành các chunk có độ dài tối ưu (400-1100 ký tự), không cắt đứt câu."""
+    chunks = []
+    current = []
+    current_len = 0
+
+    for p in paragraphs:
+        p = p.strip()
+        if not p:
+            continue
+        if len(p) > max_chars:
+            sentences = re.split(r"(?<=[\.\?\!;])\s+", p)
+            for sent in sentences:
+                if current_len + len(sent) + 1 > max_chars and current_len >= min_chars:
+                    chunks.append(" ".join(current))
+                    current = [sent]
+                    current_len = len(sent)
+                else:
+                    current.append(sent)
+                    current_len += len(sent) + 1
+        else:
+            if current_len + len(p) + 1 > max_chars and current_len >= min_chars:
+                chunks.append("\n".join(current))
+                current = [p]
+                current_len = len(p)
+            else:
+                current.append(p)
+                current_len += len(p) + 1
+    if current:
+        if chunks and current_len < 180:
+            chunks[-1] = chunks[-1] + "\n" + "\n".join(current)
+        else:
+            chunks.append("\n".join(current))
+    return chunks
+
+
+def process_pdf_document(
+    docs_dir: str,
+    meta: Dict[str, Any],
+    doc_index: int,
+    otc_pattern: Optional[re.Pattern] = None,
+    etc_pattern: Optional[re.Pattern] = None,
+) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Xử lý trọn vẹn 1 tài liệu PDF thành danh sách Semantic Clinical Chunks kèm Safety Metadata."""
+    filepath = os.path.join(docs_dir, meta["filename"])
+    doc = pymupdf.open(filepath)
+    total_pages = len(doc)
+
+    doc_id = f"DOC_{doc_index:03d}"
+    default_topic = re.sub(r"\.(pdf|docx)$", "", meta["filename"], flags=re.I).replace("_", " ").replace("-", " ")
+    current_topic = default_topic
+    is_symptom_textbook = "triệu chứng học" in meta["filename"].lower()
+    default_sec_cat = "trieu_chung_hoi_benh" if is_symptom_textbook else "dai_cuong"
+    current_section_cat = default_sec_cat
+    current_section_title = "Triệu chứng & Khám lâm sàng" if is_symptom_textbook else "Nội dung chung"
+    skip_current_topic = False
+    in_references = False
+
+    sections_buffer = []
+    current_paragraphs = []
+    sec_page_start = 1
+    sec_page_end = 1
+    kept_pages_count = 0
+    skipped_proc_topics = set()
+
+    def flush_section():
+        nonlocal current_paragraphs
+        if current_paragraphs and not skip_current_topic and not in_references:
+            text_joined = " ".join(current_paragraphs).strip()
+            if len(text_joined) >= 80:
+                sections_buffer.append({
+                    "topic_title": current_topic,
+                    "section_category": current_section_cat,
+                    "section_title": current_section_title,
+                    "page_start": sec_page_start,
+                    "page_end": sec_page_end,
+                    "paragraphs": list(current_paragraphs),
+                })
+        current_paragraphs = []
+
+    for p_idx in range(total_pages):
+        page = doc[p_idx]
+        raw_page_text = page.get_text("text")
+        if is_administrative_or_toc_page(raw_page_text, p_idx, total_pages):
+            continue
+        lines = extract_clean_lines_from_page(page)
+        if not lines:
+            continue
+        kept_pages_count += 1
+        page_num = p_idx + 1
+
+        para_acc = []
+        for l_info in lines:
+            txt = l_info["text"]
+            if REFERENCE_HEADING_RE.match(txt):
+                if para_acc:
+                    current_paragraphs.append(" ".join(para_acc))
+                    para_acc = []
+                flush_section()
+                in_references = True
+                continue
+
+            if is_new_topic_heading(l_info, meta["doc_type"]):
+                if para_acc:
+                    current_paragraphs.append(" ".join(para_acc))
+                    para_acc = []
+                flush_section()
+                current_topic = txt
+                current_section_cat = classify_clinical_section(txt, default_sec_cat)
+                current_section_title = "Triệu chứng & Tiếp cận lâm sàng" if is_symptom_textbook else "Đại cương & Tổng quan"
+                in_references = False
+                sec_page_start = page_num
+                sec_page_end = page_num
+                if meta["doc_type"] == "Medical_University_Textbook":
+                    t_low = current_topic.lower()
+                    if any(pk in t_low for pk in HOSPITAL_PROCEDURE_SKIP_TOPICS):
+                        skip_current_topic = True
+                        skipped_proc_topics.add(current_topic)
+                    else:
+                        skip_current_topic = False
+                else:
+                    skip_current_topic = False
+                continue
+
+            if SECTION_HEADING_RE.match(txt) or (l_info["is_bold"] and len(txt) < 95 and re.match(r"^([IVX]+|\d+(\.\d+)?)[\.\)]\s+", txt)):
+                if para_acc:
+                    current_paragraphs.append(" ".join(para_acc))
+                    para_acc = []
+                flush_section()
+                in_references = False
+                current_section_title = txt
+                current_section_cat = classify_clinical_section(txt, current_section_cat)
+                sec_page_start = page_num
+                sec_page_end = page_num
+                continue
+
+            if skip_current_topic or in_references:
+                continue
+
+            sec_page_end = page_num
+            if txt.startswith(("-", "+", "•", "▪", "♦")) or re.match(r"^[a-z\d][\.\)]\s+", txt):
+                if para_acc:
+                    current_paragraphs.append(" ".join(para_acc))
+                    para_acc = []
+                para_acc.append(txt)
+            else:
+                para_acc.append(txt)
+                if txt.endswith((".", ":", ";", "!", "?")):
+                    current_paragraphs.append(" ".join(para_acc))
+                    para_acc = []
+
+        if para_acc and not skip_current_topic and not in_references:
+            current_paragraphs.append(" ".join(para_acc))
+
+    flush_section()
+    doc.close()
+
+    doc_chunks = []
+    chunk_counter = 0
+    unique_topics = set()
+
+    for sec in sections_buffer:
+        unique_topics.add(sec["topic_title"])
+        sem_chunks = split_into_semantic_chunks(sec["paragraphs"])
+        for ch_text in sem_chunks:
+            chunk_counter += 1
+            chunk_id = f"{doc_id}_CH{chunk_counter:04d}"
+
+            otc_matches = sorted(set(m.lower() for m in otc_pattern.findall(ch_text))) if otc_pattern else []
+            etc_matches = sorted(set(m.lower() for m in etc_pattern.findall(ch_text))) if etc_pattern else []
+            rf_matches = sorted(set(m.lower() for m in RED_FLAG_PATTERN.findall(ch_text)))
+            has_red_flag = (sec["section_category"] == "dau_hieu_co_do_cap_cuu") or (len(rf_matches) > 0)
+
+            is_restricted_rx = (
+                sec["section_category"] == "phac_do_thuoc_noi_vien_restricted"
+                or bool(REGIMEN_LEAK_RE.search(ch_text))
+                or (len(etc_matches) > 0 and any(u in ch_text.lower() for u in ["mg/kg", "mg/ngày", "tiêm tĩnh mạch", "truyền tĩnh mạch", "tiêm bắp", "uống ngày", "lần/ngày"]))
+            )
+
+            context_header = f"[{meta['specialty']}] {sec['topic_title']} — {sec['section_title']}"
+            doc_chunks.append({
+                "chunk_id": chunk_id,
+                "doc_id": doc_id,
+                "filename": meta["filename"],
+                "doc_type": meta["doc_type"],
+                "authority": meta["authority"],
+                "specialty": meta["specialty"],
+                "publish_year": meta["publish_year"],
+                "decision_number": meta["decision_number"],
+                "topic_title": sec["topic_title"],
+                "section_category": sec["section_category"],
+                "section_title": sec["section_title"],
+                "page_range": f"{sec['page_start']}-{sec['page_end']}" if sec["page_start"] != sec["page_end"] else str(sec["page_start"]),
+                "context_header": context_header,
+                "content": ch_text,
+                "char_length": len(ch_text),
+                "safety_metadata": {
+                    "prescription_regimen_restricted": is_restricted_rx,
+                    "has_red_flag_signals": has_red_flag,
+                    "red_flag_terms": rf_matches[:8],
+                    "mentioned_otc_drugs": otc_matches[:10],
+                    "mentioned_etc_drugs": etc_matches[:10],
+                },
+            })
+
+    summary_stat = {
+        "doc_id": doc_id,
+        "filename": meta["filename"],
+        "specialty": meta["specialty"],
+        "authority": meta["authority"],
+        "publish_year": meta["publish_year"],
+        "decision_number": meta["decision_number"],
+        "total_pdf_pages": total_pages,
+        "kept_clinical_pages": kept_pages_count,
+        "topics_extracted": len(unique_topics),
+        "skipped_hospital_procedure_topics": len(skipped_proc_topics),
+        "total_chunks": len(doc_chunks),
+    }
+    return doc_chunks, summary_stat

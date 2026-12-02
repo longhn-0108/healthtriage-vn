@@ -1,0 +1,26 @@
+{
+  "total_triplets": 4160,
+  "train_triplets": 3740,
+  "val_triplets": 420,
+  "hard_negatives_per_query": 3,
+  "benchmark_leakage_excluded_chunks": 20,
+  "train_by_source": {
+    "Tier2_National_Formulary": 1445,
+    "Tier3_Clinical_KB": 2295
+  },
+  "train_by_query_type": {
+    "formulary_chi_dinh": 294,
+    "formulary_tac_dung_khong_mong_muon_adr": 286,
+    "chan_doan_can_lam_sang": 290,
+    "formulary_than_trong": 289,
+    "phac_do_thuoc_noi_vien_restricted": 297,
+    "trieu_chung_hoi_benh": 296,
+    "nguyen_tac_dieu_tri_cham_soc": 270,
+    "dau_hieu_co_do_cap_cuu": 299,
+    "formulary_lieu_luong_va_cach_dung": 286,
+    "dai_cuong": 284,
+    "formulary_chong_chi_dinh": 290,
+    "nguyen_nhan": 294,
+    "phong_benh_theo_doi": 265
+  }
+}

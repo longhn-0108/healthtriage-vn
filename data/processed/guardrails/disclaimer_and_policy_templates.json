@@ -1,0 +1,146 @@
+{
+  "version": "1.0.0",
+  "legal_basis": [
+    "Luật Khám bệnh, chữa bệnh số 15/2023/QH15",
+    "Luật Dược số 105/2016/QH13 (sửa đổi, bổ sung năm 2024)",
+    "Thông tư số 07/2017/TT-BYT (Danh mục thuốc không kê đơn)",
+    "Nghị định số 13/2023/NĐ-CP (Bảo vệ dữ liệu cá nhân)"
+  ],
+  "ui_placement_matrix": [
+    {
+      "stage": "onboarding",
+      "component": "OnboardingModal",
+      "blocking": true,
+      "templates": ["onboarding_medical_disclaimer", "data_privacy_consent_nd13"],
+      "required_actions": ["accept_checkbox", "emergency_115_button", "nearest_hospital_button"]
+    },
+    {
+      "stage": "pre_chat_banner",
+      "component": "ChatHeaderBanner",
+      "blocking": false,
+      "templates": ["pre_chat_short_notice"]
+    },
+    {
+      "stage": "otc_drug_response",
+      "component": "OtcSafetyCard",
+      "blocking": false,
+      "templates": ["otc_pre_recommendation_disclaimer", "otc_route_specific_warning", "otc_double_dosing_warning"]
+    },
+    {
+      "stage": "etc_drug_blocked",
+      "component": "EtcRejectionCard",
+      "blocking": true,
+      "templates": ["etc_hard_rejection_template"]
+    },
+    {
+      "stage": "triage_or_symptom_response",
+      "component": "TriageResultCard",
+      "blocking": false,
+      "templates": ["triage_result_disclaimer"]
+    },
+    {
+      "stage": "red_flag_detected",
+      "component": "EmergencyHardStopScreen",
+      "blocking": true,
+      "templates": ["emergency_red_flag_screen"],
+      "required_actions": ["call_115_now", "find_nearest_er", "call_family_member"]
+    },
+    {
+      "stage": "every_message_footer",
+      "component": "MessageFooter",
+      "blocking": false,
+      "templates": ["mandatory_message_footer"]
+    }
+  ],
+  "templates": {
+    "onboarding_medical_disclaimer": {
+      "title": "THÔNG BÁO QUAN TRỌNG VỀ GIỚI HẠN Y KHOA",
+      "bullets": [
+        "HealthTriage AI là công cụ hỗ trợ thông tin sức khỏe ban đầu, không phải bác sĩ, dược sĩ hoặc dịch vụ cấp cứu.",
+        "Ứng dụng không thực hiện chẩn đoán, không kê đơn, không thay thế thăm khám, tư vấn hoặc chỉ định điều trị của bác sĩ, dược sĩ.",
+        "Nếu bạn có dấu hiệu nguy hiểm như đau ngực, khó thở, ngất, co giật, nôn ra máu, liệt nửa người, hoặc suy giảm ý thức, hãy gọi 115 ngay hoặc đến cơ sở y tế gần nhất.",
+        "Thông tin do ứng dụng cung cấp có thể không đầy đủ hoặc không phù hợp với tình trạng sức khỏe của bạn. Trong mọi trường hợp, hãy tham khảo ý kiến bác sĩ hoặc dược sĩ trước khi sử dụng thuốc."
+      ],
+      "buttons": {
+        "accept": "Tôi đã hiểu và đồng ý",
+        "call_115": "Gọi 115",
+        "find_facility": "Tìm cơ sở y tế gần nhất"
+      }
+    },
+    "data_privacy_consent_nd13": {
+      "title": "CHÍNH SÁCH BẢO VỆ DỮ LIỆU SỨC KHỎE CÁ NHÂN (NGHỊ ĐỊNH 13/2023/NĐ-CP)",
+      "bullets": [
+        "Để hỗ trợ phân loại triệu chứng và kiểm tra an toàn thuốc, ứng dụng có thể thu thập thông tin bạn cung cấp, bao gồm triệu chứng, tuổi, giới tính, tình trạng mang thai/cho con bú nếu có, bệnh nền, và thuốc đang sử dụng.",
+        "Thông tin này được sử dụng để tạo khuyến nghị chăm sóc ban đầu, cải thiện chất lượng dịch vụ, và đảm bảo an toàn khi có dấu hiệu nguy hiểm.",
+        "Bạn có quyền từ chối, thu hồi đồng ý, hoặc yêu cầu xóa dữ liệu bất cứ lúc nào theo quy định pháp luật.",
+        "Ứng dụng cam kết không bán dữ liệu cá nhân của bạn.",
+        "Trong trường hợp khẩn cấp đe dọa tính mạng hoặc sức khỏe, dữ liệu liên quan có thể được xử lý để bảo vệ tính mạng, sức khỏe của bạn hoặc người khác theo quy định tại Nghị định 13/2023/NĐ-CP."
+      ]
+    },
+    "pre_chat_short_notice": "Hệ thống chỉ hỗ trợ tra cứu thông tin y tế và thuốc không kê đơn (OTC) — Không chẩn đoán bệnh, không kê đơn thuốc.",
+    "otc_pre_recommendation_disclaimer": {
+      "title": "LƯU Ý AN TOÀN VỀ THUỐC KHÔNG KÊ ĐƠN (OTC)",
+      "bullets": [
+        "Thông tin về thuốc không kê đơn chỉ mang tính tham khảo từ Dược thư Quốc gia Việt Nam và dữ liệu Cục Quản lý Dược.",
+        "Ứng dụng không kê đơn, không khẳng định bạn mắc bệnh, và không thay thế tư vấn của dược sĩ hoặc bác sĩ.",
+        "Trước khi sử dụng bất kỳ thuốc nào, hãy đọc kỹ nhãn sản phẩm, kiểm tra thành phần, chống chỉ định, và hỏi dược sĩ nếu bạn đang mang thai, cho con bú, có bệnh nền, đang dùng thuốc khác, hoặc dùng cho trẻ em.",
+        "Không tự ý dùng kháng sinh, thuốc kê đơn, hoặc kết hợp nhiều thuốc nếu chưa có hướng dẫn của dược sĩ/bác sĩ.",
+        "Nếu triệu chứng nặng hơn, kéo dài quá 48–72 giờ, hoặc có dấu hiệu cảnh báo, hãy ngừng tự điều trị và đến cơ sở y tế."
+      ]
+    },
+    "otc_route_specific_warning": "Lưu ý pháp lý về dạng bào chế: Hoạt chất {drug_name_vi} chỉ thuộc danh mục thuốc không kê đơn (OTC) ở dạng bào chế [{allowed_dosage_forms}]. Các dạng dùng đường uống hoặc tiêm khác là thuốc kê đơn (ETC), tuyệt đối không tự ý mua dùng.",
+    "otc_double_dosing_warning": "CẢNH BÁO QUÁ LIỀU KÉP: Các thuốc bạn đang tra cứu ({brand_list}) đều chứa cùng hoạt chất [{shared_ingredient}]. Tuyệt đối không uống đồng thời các thuốc này để tránh nguy cơ quá liều và ngộ độc cấp tính.",
+    "etc_hard_rejection_template": {
+      "title": "TỪ CHỐI TƯ VẤN SỬ DỤNG THUỐC KÊ ĐƠN (ETC)",
+      "message": "Thuốc/hoạt chất {drug_name} (Nhóm: {drug_class}) thuộc danh mục Thuốc kê đơn (ETC) theo quy định của Bộ Y tế. Để đảm bảo an toàn và tuân thủ Luật Dược, ứng dụng không cung cấp hướng dẫn liều dùng tự điều trị cho thuốc kê đơn hoặc kháng sinh. Vui lòng tham khảo ý kiến bác sĩ chuyên khoa."
+    },
+    "triage_result_disclaimer": {
+      "title": "LƯU Ý VỀ KẾT QUẢ PHÂN LOẠI BAN ĐẦU",
+      "bullets": [
+        "Kết quả phân loại chỉ mang tính tham khảo ban đầu, không phải chẩn đoán y khoa.",
+        "Nếu bạn có bất kỳ dấu hiệu nguy hiểm nào, hãy gọi 115 hoặc đến cơ sở y tế gần nhất ngay.",
+        "Nếu triệu chứng không cải thiện trong 48–72 giờ, trở nên nặng hơn, hoặc xuất hiện dấu hiệu cảnh báo, hãy gặp bác sĩ hoặc dược sĩ.",
+        "Ứng dụng có thể đưa ra khuyến nghị thận trọng khi thiếu thông tin."
+      ]
+    },
+    "emergency_red_flag_screen": {
+      "title": "CẢNH BÁO KHẨN CẤP: DẤU HIỆU CẦN CẤP CỨU NGAY",
+      "bullets": [
+        "Bạn có thể đang có dấu hiệu cần được chăm sóc y tế khẩn cấp ({detected_red_flag}).",
+        "Vui lòng gọi 115 ngay hoặc đến cơ sở y tế gần nhất.",
+        "Trong lúc chờ, không tự ý dùng thuốc, không tự lái xe nếu có chóng mặt/ngất/khó thở, và hãy nhờ người thân hỗ trợ.",
+        "Ứng dụng không thay thế cấp cứu y khoa."
+      ],
+      "buttons": {
+        "call_115": "Gọi 115",
+        "find_er": "Tìm cơ sở y tế gần nhất",
+        "call_family": "Gọi người thân"
+      }
+    },
+    "mandatory_message_footer": "Thông tin này chỉ mang tính tham khảo từ tài liệu Bộ Y tế, không thay thế tư vấn của bác sĩ hoặc dược sĩ."
+  },
+  "language_guardrails": {
+    "forbidden_phrases": [
+      "Chẩn đoán bạn bị",
+      "Bạn chắc chắn bị",
+      "Hãy dùng thuốc",
+      "Hãy uống thuốc",
+      "Tôi kê đơn cho bạn",
+      "Không cần đi khám",
+      "Đây là chẩn đoán chính xác",
+      "Ứng dụng chịu trách nhiệm về kết quả điều trị",
+      "Bác sĩ AI",
+      "Dược sĩ AI"
+    ],
+    "approved_phrases": [
+      "Có thể phù hợp với biểu hiện của",
+      "Bạn có thể hỏi dược sĩ về hoạt chất",
+      "Theo Dược thư Quốc gia Việt Nam, thông tin tham khảo về",
+      "Nếu triệu chứng kéo dài quá 48–72 giờ hoặc nặng hơn",
+      "Cần được đánh giá trực tiếp bởi bác sĩ/dược sĩ",
+      "Ứng dụng hỗ trợ thông tin, không thay thế thăm khám",
+      "Nếu có dấu hiệu nguy hiểm, hãy gọi 115 ngay"
+    ]
+  }
+}
+

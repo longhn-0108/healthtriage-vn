@@ -1,0 +1,58 @@
+{
+  "LEVEL_1_EMERGENCY_115": {
+    "level_code": "LEVEL_1",
+    "color_badge": "RED",
+    "title_vi": "CẤP CỨU Y KHOA KHẨN CẤP (GỌI 115 NGAY)",
+    "recommended_timeframe": "Ngay lập tức (0 phút)",
+    "clinical_definition": "Có ít nhất một dấu hiệu Cờ đỏ (Red Flag) từ Tầng 5 đe dọa trực tiếp tính mạng, chức năng sống hoặc chức năng cơ quan (Tuần hoàn, Hô hấp, Thần kinh trung ương, Xuất huyết cấp, Phản vệ, Cấp cứu Sản/Nhi).",
+    "allow_otc_recommendation": false,
+    "required_ui_template": "emergency_red_flag_screen",
+    "mandatory_actions": [
+      "Hiển thị màn hình cảnh báo Đỏ và nút bấm Gọi 115 / Tìm Khoa Cấp cứu gần nhất.",
+      "Hướng dẫn tư thế an toàn và sơ cứu cơ bản theo đúng Phác đồ Bộ Y tế trong lúc chờ xe cấp cứu.",
+      "Cấm tuyệt đối việc gợi ý tự dùng thuốc OTC hoặc trì hoãn theo dõi tại nhà."
+    ]
+  },
+  "LEVEL_2_URGENT_24H": {
+    "level_code": "LEVEL_2",
+    "color_badge": "ORANGE",
+    "title_vi": "CẦN THĂM KHÁM BÁC SĨ SỚM (TRONG VÒNG 24 GIỜ)",
+    "recommended_timeframe": "Trong vòng 6 – 24 giờ",
+    "clinical_definition": "Chưa có dấu hiệu ngừng tuần hoàn/suy hô hấp tức thì nhưng có triệu chứng cấp tính nguy cơ tiến triển nặng (sốt cao >= 39.5°C không hạ, sốt nghi sốt xuất huyết từ ngày thứ 3, đau bụng khu trú hố chậu phải/hạ sườn phải, tiêu chảy mất nước hoặc phân nhầy máu, nhiễm trùng tiết niệu có sốt, triệu chứng ở nhóm nguy cơ cao như thai phụ/trẻ nhỏ).",
+    "allow_otc_recommendation": false,
+    "required_ui_template": "post_triage_result_disclaimer",
+    "mandatory_actions": [
+      "Khuyến nghị người bệnh đến khám trực tiếp tại cơ sở y tế hoặc chuyên khoa phù hợp trong vòng 24 giờ.",
+      "Giải thích rõ các dấu hiệu cần đi Cấp cứu ngay nếu xuất hiện thêm trong thời gian chuẩn bị đi khám.",
+      "Không gợi ý tự điều trị tại nhà bằng thuốc OTC (ngoại trừ bù nước điện giải Oresol hoặc hạ sốt đơn thuần trong lúc chờ đi khám nếu có chỉ định an toàn)."
+    ]
+  },
+  "LEVEL_3_ROUTINE_VISIT": {
+    "level_code": "LEVEL_3",
+    "color_badge": "YELLOW",
+    "title_vi": "THĂM KHÁM CHUYÊN KHOA THEO LỊCH HẸN",
+    "recommended_timeframe": "Trong vòng 2 – 5 ngày tới",
+    "clinical_definition": "Triệu chứng mức độ nhẹ đến vừa nhưng kéo dài dai dẳng (ho > 7–14 ngày, đau dạ dày tái phát > 2 tuần, bệnh lý mạn tính cần xét nghiệm cận lâm sàng hoặc cần bác sĩ kê đơn thuốc đặc hiệu).",
+    "allow_otc_recommendation": false,
+    "required_ui_template": "post_triage_result_disclaimer",
+    "mandatory_actions": [
+      "Điều hướng người bệnh đến đúng Chuyên khoa cần khám (Nội Hô hấp, Tiêu hóa, Tim mạch, Da liễu, Tai Mũi Họng...).",
+      "Xuất bản tóm tắt bệnh sử cấu trúc SOAP để người bệnh cung cấp cho bác sĩ khi đi khám.",
+      "Hướng dẫn các biện pháp chăm sóc không dùng thuốc an toàn từ Tầng 3."
+    ]
+  },
+  "LEVEL_4_SELF_CARE_OTC": {
+    "level_code": "LEVEL_4",
+    "color_badge": "GREEN",
+    "title_vi": "TỰ CHĂM SÓC TẠI NHÀ & THAM KHẢO THUỐC OTC AN TOÀN",
+    "recommended_timeframe": "Theo dõi tại nhà trong 48 – 72 giờ",
+    "clinical_definition": "Triệu chứng nhẹ, mới khởi phát (cảm lạnh thông thường, đau đầu nhẹ, khó tiêu nhẹ, mày đay khu trú nhẹ...), đã loại trừ hoàn toàn các dấu hiệu Cờ đỏ (Tầng 5) và không thuộc nhóm cơ địa nguy cơ cao.",
+    "allow_otc_recommendation": true,
+    "required_ui_template": "pre_otc_recommendation_disclaimer",
+    "mandatory_actions": [
+      "Hướng dẫn biện pháp chăm sóc tại nhà không dùng thuốc (nghỉ ngơi, bù nước, dinh dưỡng).",
+      "Chỉ cung cấp thông tin tham khảo về các hoạt chất OTC hợp lệ thuộc Tầng 1 & Tầng 2 (đúng dạng bào chế, hàm lượng được phép bán OTC), kèm kiểm tra chống chỉ định và cảnh báo trùng lặp hoạt chất.",
+      "Luôn đính kèm dặn dò: Nếu triệu chứng không cải thiện sau 48–72 giờ, nặng hơn hoặc xuất hiện dấu hiệu cảnh báo, cần ngừng tự điều trị và đi khám bác sĩ."
+    ]
+  }
+}

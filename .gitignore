@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv-1/
+.ipynb_checkpoints/
+
+# Secrets & local config
+.env
+
+# Model weights (too large for GitHub, download separately - see README)
+models/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Vector indexes (rebuild with src/database/build_vectorstore.py)
+vectorstore/
+*.npy
+*.pkl
+*.faiss
+
+# Raw source documents (PDFs from Bộ Y tế / Dược thư, large)
+data/raw/
+
+# Local app database (contains user health profiles & chat logs - never commit)
+data/app_state.db
+*.db
+*.sqlite
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

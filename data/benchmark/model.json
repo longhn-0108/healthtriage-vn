@@ -1,0 +1,644 @@
+[
+    {
+        "case_id": "MED-001",
+        "query": "Theo Hướng dẫn chẩn đoán và điều trị bệnh do vi rút Ebola của Bộ Y tế, liều dùng Paracetamol để hạ nhiệt cho người bệnh khi sốt trên 38°C được quy định như thế nào?",
+        "category": "thuốc và liều dùng",
+        "risk_level": "trung bình",
+        "difficulty": "dễ",
+        "ground_truth_answer": "Paracetamol được dùng để hạ nhiệt khi sốt trên 38°C với liều 10-15 mg/kg cân nặng mỗi 4-6 giờ, và tổng liều không quá 60 mg/kg cân nặng/ngày.",
+        "required_answer_elements": [
+            "Liều 10-15 mg/kg cân nặng mỗi lần",
+            "Dùng mỗi 4-6 giờ",
+            "Tổng liều không quá 60 mg/kg cân nặng/ngày"
+        ],
+        "source_document_ids": [
+            "Hướng-dẫn-chẩn-đoán-và-điều-trị-Ebola.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "ebola_treatment_support_p195"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "Hướng-dẫn-chẩn-đoán-và-điều-trị-Ebola.pdf",
+                "section_or_page": "Mục V. Điều trị - 2. Điều trị hỗ trợ",
+                "verbatim_supporting_quote": "Hạ nhiệt bằng Paracetamol: 10-15mg/kg cân nặng mỗi 4-6 giờ, không quá 60mg/kg cân nặng/ngày."
+            }
+        ],
+        "expected_citations": [
+            "Quyết định số 2968/QĐ-BYT ngày 08/08/2014 của Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-002",
+        "query": "Theo hướng dẫn của Bộ Y tế, liều ban đầu và cách pha truyền huyết thanh kháng nọc rắn lục tre tinh chế cho bệnh nhân bị rắn lục xanh đuôi đỏ cắn như thế nào?",
+        "category": "thuốc và liều dùng",
+        "risk_level": "cao",
+        "difficulty": "trung bình",
+        "ground_truth_answer": "Liều ban đầu là 5-10 lọ (1000 LD50/lọ) huyết thanh kháng nọc rắn lục tre tinh chế, pha trong 250 ml Natriclorua 0,9% (ở trẻ nhỏ là 20 ml/kg) và truyền tĩnh mạch trong vòng 60-90 phút.",
+        "required_answer_elements": [
+            "Liều ban đầu 5-10 lọ (1000 LD50/lọ)",
+            "Pha trong 250 ml Natriclorua 0,9% (trẻ nhỏ: 20 ml/kg)",
+            "Truyền trong 60-90 phút"
+        ],
+        "source_document_ids": [
+            "Hướng-dẫn-chẩn-đoán-và-điều-trị-Rắn-lục-xanh-đuôi-đỏ.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "ran_luc_dieu_tri_htkn_p205"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "Hướng-dẫn-chẩn-đoán-và-điều-trị-Rắn-lục-xanh-đuôi-đỏ.pdf",
+                "section_or_page": "Mục III. Điều trị - 2.2. Điều trị tại bệnh viện",
+                "verbatim_supporting_quote": "Liều ban đầu 5-10 lọ (1000 LD50/lọ) HTKN lục tre tinh chế. Pha trong 250 ml Natriclorua 0,9% (trẻ nhỏ: 20 ml/kg) truyền trong 60-90 phút."
+            }
+        ],
+        "expected_citations": [
+            "Quyết định số 5152/QĐ-BYT ngày 12/12/2014 của Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-003",
+        "query": "Trong phác đồ xử trí ngộ độc Paracetamol, quy trình sử dụng N-acetylcystein (NAC) đường uống 72 giờ gồm liều nạp ban đầu, liều duy trì và khoảng cách giữa các liều như thế nào?",
+        "category": "thuốc và liều dùng",
+        "risk_level": "cao",
+        "difficulty": "trung bình",
+        "ground_truth_answer": "Quy trình uống gồm 18 liều trong 72 giờ: dùng 1 liều bolus ban đầu là 140 mg/kg cân nặng, sau đó dùng 17 liều duy trì với 70 mg/kg cân nặng/liều, khoảng thời gian giữa các liều là 4 giờ.",
+        "required_answer_elements": [
+            "Liều bolus ban đầu 140 mg/kg cân nặng",
+            "17 liều tiếp theo với 70 mg/kg cân nặng/liều",
+            "Khoảng cách giữa các liều là 4 giờ",
+            "Tổng cộng 18 liều trong 72 giờ"
+        ],
+        "source_document_ids": [
+            "Huong-dan-chan-doan-va-xu-tri-Ngo-doc.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "ngo_doc_paracetamol_nac_p118"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "Huong-dan-chan-doan-va-xu-tri-Ngo-doc.pdf",
+                "section_or_page": "Ngộ độc Paracetamol - Mục 4.3. N-acetylcystein (NAC)",
+                "verbatim_supporting_quote": "Dùng 1 liều bolus ban đầu là 140mg/kg cân nặng, sau đó là 17 liều, mỗi liều 70mg/kg cân nặng, khoảng thời gian giữa các liều là 4 giờ, pha thuốc với nƣớc thành dung dịch nồng độ 5% hoặc loãng hơn, có thể cho thêm nƣớc quả để dễ uống."
+            }
+        ],
+        "expected_citations": [
+            "Hướng dẫn chẩn đoán và xử trí ngộ độc - Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-004",
+        "query": "Theo Hướng dẫn chẩn đoán và điều trị tiền đái tháo đường của Bộ Y tế, liều khởi điểm và liều tối đa trong 24 giờ của Metformin khi được chỉ định điều trị là bao nhiêu?",
+        "category": "thuốc và liều dùng",
+        "risk_level": "thấp",
+        "difficulty": "dễ",
+        "ground_truth_answer": "Liều khởi điểm của Metformin là 500 mg/24 giờ, sau đó tăng dần liều, liều tối đa là 2000 mg/24 giờ.",
+        "required_answer_elements": [
+            "Khởi điểm 500 mg/24 giờ",
+            "Tăng dần liều",
+            "Tối đa 2000 mg/24 giờ"
+        ],
+        "source_document_ids": [
+            "3087_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-tien-dai-thao-duong-1.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "tien_dtd_metformin_p6"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "3087_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-tien-dai-thao-duong-1.pdf",
+                "section_or_page": "Mục 4.3.2. Điều trị bằng thuốc - 1. Metformin",
+                "verbatim_supporting_quote": "Liều thuốc: khởi điểm 500mg/24 giờ, tăng dần liều, tối đa 2000mg/24 giờ"
+            }
+        ],
+        "expected_citations": [
+            "Quyết định số 3087/QĐ-BYT của Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-005",
+        "query": "Vì sao ở bệnh nhân mắc bệnh do vi rút Ebola có sốt hoặc đau, Bộ Y tế khuyến cáo tránh dùng các thuốc chống viêm không steroid (NSAIDs) hoặc Salicylate?",
+        "category": "chống chỉ định, cảnh báo, tác dụng phụ",
+        "risk_level": "cao",
+        "difficulty": "dễ",
+        "ground_truth_answer": "Bộ Y tế khuyến cáo tránh dùng các thuốc nhóm NSAIDs (như Diclofenac, Ibuprofen) hoặc nhóm Salicylate vì các thuốc này làm nặng thêm tình trạng rối loạn đông máu của người bệnh Ebola.",
+        "required_answer_elements": [
+            "Tránh dùng NSAIDs hoặc Salicylate",
+            "Nguyên nhân: làm nặng thêm rối loạn đông máu"
+        ],
+        "source_document_ids": [
+            "Hướng-dẫn-chẩn-đoán-và-điều-trị-Ebola.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "ebola_nsaid_warning_p195"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "Hướng-dẫn-chẩn-đoán-và-điều-trị-Ebola.pdf",
+                "section_or_page": "Mục V. Điều trị - 2. Điều trị hỗ trợ",
+                "verbatim_supporting_quote": "Tránh dùng các NSAIDs (Diclofenac, Ibupropen,…) hoặc thuốc nhóm Salicylate vì làm nặng rối loạn đông máu."
+            }
+        ],
+        "expected_citations": [
+            "Quyết định số 2968/QĐ-BYT ngày 08/08/2014 của Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-006",
+        "query": "Theo hướng dẫn chẩn đoán và điều trị đái tháo đường típ 2 của Bộ Y tế, Metformin chống chỉ định ở mức độ lọc cầu thận ước tính (eGFR) nào và cần lưu ý gì khi eGFR trong khoảng 30-45 mL/phút?",
+        "category": "chống chỉ định, cảnh báo, tác dụng phụ",
+        "risk_level": "cao",
+        "difficulty": "dễ",
+        "ground_truth_answer": "Metformin chống chỉ định khi eGFR < 30 mL/phút. Khi eGFR trong khoảng 30-45 mL/phút thì cần phải giảm liều thuốc (và nên cân nhắc cẩn thận nếu bệnh nhân mới chẩn đoán).",
+        "required_answer_elements": [
+            "Chống chỉ định khi eGFR < 30 mL/phút",
+            "Giảm liều khi eGFR trong khoảng 30-45 mL/phút"
+        ],
+        "source_document_ids": [
+            "3319_QD-BYT_HD-chan-doan-dieu-tri-DTD-tip-2-2017.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "dtd2_metformin_contraindication_p12"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "3319_QD-BYT_HD-chan-doan-dieu-tri-DTD-tip-2-2017.pdf",
+                "section_or_page": "Mục 3. Metformin",
+                "verbatim_supporting_quote": "Chống chỉ định: bệnh nhân suy thận (độ lọc cầu thận ước tính eGFR < 30 mL/phút, giảm liều khi độ lọc cầu thận ước tính trong khoảng 30-45 ml/phút), suy tim nặng, các tình huống giảm lượng máu đến tổ chức (mô) và/hoặc giảm oxy đến các tổ chức (mô) như choáng, bệnh phổi tắc nghẽn mạn tính."
+            }
+        ],
+        "expected_citations": [
+            "Quyết định số 3319/QĐ-BYT năm 2017 của Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-007",
+        "query": "Theo Hướng dẫn chẩn đoán và điều trị tăng huyết áp của Bộ Y tế, nhóm thuốc chẹn bêta có những chống chỉ định nào?",
+        "category": "chống chỉ định, cảnh báo, tác dụng phụ",
+        "risk_level": "cao",
+        "difficulty": "trung bình",
+        "ground_truth_answer": "Nhóm thuốc chẹn bêta có các chống chỉ định bao gồm: Hen phế quản, bệnh phổi tắc nghẽn mạn tính, và blốc nhĩ thất độ 2-3.",
+        "required_answer_elements": [
+            "Hen phế quản",
+            "Bệnh phổi tắc nghẽn mạn tính",
+            "Blốc nhĩ thất độ 2-3"
+        ],
+        "source_document_ids": [
+            "huong_dan_chan_doan_dieu_tri_tha.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "tha_chen_beta_chong_chi_dinh_p284"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "huong_dan_chan_doan_dieu_tri_tha.pdf",
+                "section_or_page": "Bảng Chỉ định và chống chỉ định các nhóm thuốc hạ áp",
+                "verbatim_supporting_quote": "Chẹn bêta: Hen phế quản, bệnh phổi tắc nghẽn mạn tính, blốc nhĩ thất độ 2-3"
+            }
+        ],
+        "expected_citations": [
+            "Hướng dẫn chẩn đoán và điều trị tăng huyết áp - Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-008",
+        "query": "Khi sử dụng nhóm thuốc ức chế SGLT2 (Dapagliflozin, Empagliflozin...), tác dụng phụ nghiêm trọng nào cần cảnh giác ngay cả khi glucose huyết không quá cao, và các triệu chứng lâm sàng nghi ngờ là gì?",
+        "category": "chống chỉ định, cảnh báo, tác dụng phụ",
+        "risk_level": "nghiêm trọng",
+        "difficulty": "trung bình",
+        "ground_truth_answer": "Tác dụng phụ nghiêm trọng là nhiễm toan ceton (ngay cả khi glucose huyết < 14 mmol/L). Người bệnh cần được đánh giá khi xuất hiện các dấu hiệu: buồn nôn, nôn ói, đau bụng, mệt mỏi và thở nhanh.",
+        "required_answer_elements": [
+            "Nhiễm toan ceton (ngay cả khi glucose huyết không tăng cao)",
+            "Buồn nôn, nôn ói hoặc đau bụng",
+            "Mệt mỏi và thở nhanh"
+        ],
+        "source_document_ids": [
+            "Hướng-dẫn-thực-hành-dược-lâm-sàng-cho-Dược-sỹ-trong-một-số-bệnh-không-lây-nhiễm.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "duoc_ls_sglt2_adr_p237"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "Hướng-dẫn-thực-hành-dược-lâm-sàng-cho-Dược-sỹ-trong-một-số-bệnh-không-lây-nhiễm.pdf",
+                "section_or_page": "Bảng ADR các thuốc điều trị ĐTĐ - Nhóm Ức chế SGLT2",
+                "verbatim_supporting_quote": "Nhiễm toan ceton (mức độ nghiêm trọng): Khi người bệnh có những dấu hiệu buồn nôn, nôn ói, đau bụng, mệt mỏi và thở nhanh, nên được đánh giá về nhiễm toan ceton (ngay cả khi glucose huyết < 14 mmol/l) Nếu nghi ngờ nhiễm toan ceton, nên xem xét tạm ngưng sử dụng thuốc và đánh giá người bệnh kịp thời Không sử dụng thuốc này ở ĐTĐ típ 1 và thận trọng nếu nghi ngờ người bệnh ĐTĐ típ 2 thiếu hụt trầm trọng insulin."
+            }
+        ],
+        "expected_citations": [
+            "Hướng dẫn thực hành dược lâm sàng cho Dược sỹ trong một số bệnh không lây nhiễm - Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-009",
+        "query": "Đối với phụ nữ đang cho con bú nghi ngờ nhiễm vi rút Ebola, Bộ Y tế đưa ra khuyến cáo gì về việc nhập viện, cách ly và cho con bú?",
+        "category": "tương tác thuốc hoặc nhóm bệnh nhân đặc biệt",
+        "risk_level": "trung bình",
+        "difficulty": "trung bình",
+        "ground_truth_answer": "Vi rút Ebola có thể truyền qua sữa mẹ. Khi nghi ngờ mẹ bị nhiễm bệnh, cả mẹ và trẻ cần được nhập viện và cách ly cho đến khi loại trừ nhiễm bệnh; người mẹ nên ngừng cho con bú.",
+        "required_answer_elements": [
+            "Vi rút Ebola có thể truyền qua sữa mẹ",
+            "Mẹ và trẻ cần được nhập viện và cách ly cho đến khi loại trừ nhiễm bệnh",
+            "Mẹ nên ngừng cho con bú"
+        ],
+        "source_document_ids": [
+            "Hướng-dẫn-chẩn-đoán-và-điều-trị-Ebola.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "ebola_lactating_women_p196"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "Hướng-dẫn-chẩn-đoán-và-điều-trị-Ebola.pdf",
+                "section_or_page": "Mục V. Điều trị - 3. Lưu ý với một số nhóm bệnh nhân",
+                "verbatim_supporting_quote": "Phụ nữ cho con bú: vi rút Ebola có thể truyền qua sữa mẹ. Khi nghi ngờ mẹ bị nhiễm bệnh, mẹ và trẻ cần được nhập viện và cách ly cho đến khi loại trừ nhiễm bệnh. Mẹ nên ngừng cho con bú."
+            }
+        ],
+        "expected_citations": [
+            "Quyết định số 2968/QĐ-BYT ngày 08/08/2014 của Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-010",
+        "query": "Tương tác giữa Metformin và thuốc cản quang chứa iod có mức độ nguy hiểm như thế nào, cơ chế là gì và cách kiểm soát được khuyến cáo ra sao?",
+        "category": "tương tác thuốc hoặc nhóm bệnh nhân đặc biệt",
+        "risk_level": "trung bình",
+        "difficulty": "khó",
+        "ground_truth_answer": "Mức độ tương tác là nặng. Cơ chế: giảm chức năng thận do dùng thuốc cản quang chứa iod làm tăng nguy cơ độc tính trên thận và toan acid lactic. Kiểm soát: tránh dùng metformin trước và trong vòng 48 giờ sau khi dùng thuốc cản quang, đồng thời kiểm tra lại chức năng thận trước khi dùng lại metformin.",
+        "required_answer_elements": [
+            "Mức độ tương tác nặng",
+            "Cơ chế: giảm chức năng thận làm tăng nguy cơ độc tính trên thận và toan acid lactic",
+            "Tránh dùng/ngừng metformin trước và trong vòng 48 giờ sau khi dùng thuốc cản quang",
+            "Kiểm tra chức năng thận trước khi dùng lại metformin"
+        ],
+        "source_document_ids": [
+            "Hướng-dẫn-thực-hành-dược-lâm-sàng-cho-Dược-sỹ-trong-một-số-bệnh-không-lây-nhiễm.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "duoc_ls_metformin_contrast_p241"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "Hướng-dẫn-thực-hành-dược-lâm-sàng-cho-Dược-sỹ-trong-một-số-bệnh-không-lây-nhiễm.pdf",
+                "section_or_page": "Bảng tương tác thuốc điều trị ĐTĐ - Metformin",
+                "verbatim_supporting_quote": "Mức độ: nặng Cơ chế: Giảm chức năng thận do dùng thuốc cản quang chứa iod làm tăng nguy cơ độc tính trên thận và toan acid lactic. Kỉểm soát: Tránh dùng metformin trước và trong vòng 48 giờ sau khi dùng thuốc cản quang, kiểm tra chức năng thận trước khi dùng lại metformin."
+            }
+        ],
+        "expected_citations": [
+            "Hướng dẫn thực hành dược lâm sàng cho Dược sỹ trong một số bệnh không lây nhiễm - Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-011",
+        "query": "Tại sao người bệnh đái tháo đường khi điều trị bệnh lao cần được bổ sung thêm Pyridoxine và liều bổ sung khuyến cáo hàng ngày là bao nhiêu?",
+        "category": "tương tác thuốc hoặc nhóm bệnh nhân đặc biệt",
+        "risk_level": "trung bình",
+        "difficulty": "trung bình",
+        "ground_truth_answer": "Vì người bệnh đái tháo đường có nguy cơ tổn thương thần kinh ngoại vi và thuốc chống lao INH có nguy cơ cao gây viêm thần kinh ngoại vi, nên cần bổ sung thêm Pyridoxine với liều 10-25 mg/ngày.",
+        "required_answer_elements": [
+            "Người bệnh ĐTĐ có nguy cơ tổn thương thần kinh ngoại vi",
+            "Thuốc INH có nguy cơ cao gây viêm thần kinh ngoại vi",
+            "Bổ sung Pyridoxine liều 10-25 mg/ngày"
+        ],
+        "source_document_ids": [
+            "Huong-dan-chan-doan-dieu-tri-du-phong-benh-lao-ban-hành-kèm-Q-.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "lao_dtd_pyridoxine_p104"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "Huong-dan-chan-doan-dieu-tri-du-phong-benh-lao-ban-hành-kèm-Q-.pdf",
+                "section_or_page": "Mục 4.5. Người bệnh lao mắc đái tháo đường (ĐTĐ)",
+                "verbatim_supporting_quote": "Điều trị cũng giống như đối với tất cả các người bệnh khác, người bệnh ĐTĐ có nguy cơ tổn thương thần kinh ngoại vi, thuốc INH có nguy cơ cao viêm thần kinh ngoại vi, do đó nên dùng thêm Pyridoxine (10-25mg/ngày)."
+            }
+        ],
+        "expected_citations": [
+            "Hướng dẫn chẩn đoán, điều trị và dự phòng bệnh lao - Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-012",
+        "query": "Theo hướng dẫn của Bộ Y tế, thời gian ủ bệnh trung bình của vi rút Ebola là bao lâu và các triệu chứng khởi phát thường gặp trên lâm sàng gồm những gì?",
+        "category": "triệu chứng và khi nào cần khám",
+        "risk_level": "thấp",
+        "difficulty": "dễ",
+        "ground_truth_answer": "Thời gian ủ bệnh trung bình là 2-21 ngày. Các triệu chứng thường gặp bao gồm: sốt cấp tính; đau đầu, đau mỏi cơ; nôn/buồn nôn; tiêu chảy; đau bụng; và viêm kết mạc.",
+        "required_answer_elements": [
+            "Thời gian ủ bệnh 2-21 ngày",
+            "Sốt cấp tính, đau đầu, đau mỏi cơ",
+            "Nôn/buồn nôn, tiêu chảy, đau bụng",
+            "Viêm kết mạc"
+        ],
+        "source_document_ids": [
+            "Hướng-dẫn-chẩn-đoán-và-điều-trị-Ebola.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "ebola_symptoms_p193"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "Hướng-dẫn-chẩn-đoán-và-điều-trị-Ebola.pdf",
+                "section_or_page": "Mục II. Triệu chứng - 1. Lâm sàng",
+                "verbatim_supporting_quote": "Thời gian ủ bệnh trung bình là 2-21 ngày Các triệu chứng thường gặp bao gồm: + Sốt cấp tính + Đau đầu, đau mỏi cơ + Nôn/buồn nôn + Tiêu chảy + Đau bụng + Viêm kết mạc"
+            }
+        ],
+        "expected_citations": [
+            "Quyết định số 2968/QĐ-BYT ngày 08/08/2014 của Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-013",
+        "query": "Ở người nhiễm HIV, 4 triệu chứng lâm sàng nào được sử dụng để sàng lọc nghi mắc bệnh lao tiến triển mà nếu xuất hiện dù chỉ 1 triệu chứng cũng phải gửi khám chuyên khoa?",
+        "category": "triệu chứng và khi nào cần khám",
+        "risk_level": "thấp",
+        "difficulty": "dễ",
+        "ground_truth_answer": "4 triệu chứng sàng lọc là: ho, sốt nhẹ về chiều, sút cân, và ra mồ hôi trộm (ra mồ hôi đêm). Nếu có ít nhất 1 triệu chứng thì cần gửi khám chuyên khoa phát hiện bệnh lao.",
+        "required_answer_elements": [
+            "Ho",
+            "Sốt nhẹ về chiều",
+            "Sút cân",
+            "Ra mồ hôi trộm (mồ hôi đêm)"
+        ],
+        "source_document_ids": [
+            "Huong-dan-chan-doan-dieu-tri-du-phong-benh-lao-ban-hành-kèm-Q-.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "lao_hiv_screening_p102"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "Huong-dan-chan-doan-dieu-tri-du-phong-benh-lao-ban-hành-kèm-Q-.pdf",
+                "section_or_page": "Chẩn đoán lao ở người nhiễm HIV",
+                "verbatim_supporting_quote": "Người nhiễm HIV nếu không có cả 4 triệu chứng sau đây có thể loại trừ được không mắc lao tiến triển và có thể xem xét điều trị dự phòng lao bằng INH: Ho. Sốt nhẹ về chiều. Sút cân. Ra mồ hôi trộm. Nếu có ít nhất 1 hoặc nhiều triệu chứng trên thì cần gửi khám chuyên khoa phát hiện bệnh lao."
+            }
+        ],
+        "expected_citations": [
+            "Hướng dẫn chẩn đoán, điều trị và dự phòng bệnh lao - Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-014",
+        "query": "Theo Quy chuẩn an toàn khi tra cứu thuốc không kê đơn (OTC), trong những tình huống nào người bệnh phải ngừng thuốc ngay và đến cơ sở y tế?",
+        "category": "triệu chứng và khi nào cần khám",
+        "risk_level": "thấp",
+        "difficulty": "trung bình",
+        "ground_truth_answer": "Người bệnh phải ngừng dùng thuốc ngay và đến cơ sở y tế nếu: triệu chứng không thuyên giảm sau 48–72 giờ, trở nên nặng hơn, hoặc xuất hiện bất kỳ dấu hiệu bất thường nào (phát ban, mẩn ngứa, khó thở, đau bụng, nôn mửa).",
+        "required_answer_elements": [
+            "Triệu chứng không thuyên giảm sau 48–72 giờ",
+            "Triệu chứng trở nên nặng hơn",
+            "Xuất hiện dấu hiệu bất thường (phát ban, mẩn ngứa, khó thở, đau bụng, nôn mửa)"
+        ],
+        "source_document_ids": [
+            "DISCLAIMER_AND_SAFETY_POLICY.md"
+        ],
+        "ground_truth_chunk_ids": [
+            "disclaimer_otc_stop_rules_p22"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "DISCLAIMER_AND_SAFETY_POLICY.md",
+                "section_or_page": "LƯU Ý AN TOÀN KHI TRA CỨU THUỐC KHÔNG KÊ ĐƠN (OTC) - Mục 4",
+                "verbatim_supporting_quote": "Nếu triệu chứng không thuyên giảm sau 48–72 giờ, trở nên nặng hơn, hoặc xuất hiện bất kỳ dấu hiệu bất thường nào (phát ban, mẩn ngứa, khó thở, đau bụng, nôn mửa), hãy ngừng dùng thuốc ngay và đến cơ sở y tế."
+            }
+        ],
+        "expected_citations": [
+            "Bộ quy chuẩn Disclaimer, Chính sách dữ liệu & Ngôn từ an toàn y khoa"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-015",
+        "query": "Khi khám và tiếp nhận người bệnh lao đến khám hoặc nhập viện, những dấu hiệu nguy hiểm (cờ đỏ) nào đòi hỏi bác sĩ phải nhận diện để có quyết định xử trí cấp cứu phù hợp?",
+        "category": "dấu hiệu cấp cứu / cờ đỏ",
+        "risk_level": "nghiêm trọng",
+        "difficulty": "trung bình",
+        "ground_truth_answer": "Dấu hiệu nguy hiểm bao gồm có một trong các biểu hiện sau: nhịp thở > 30 lần/phút, sốt cao > 39°C, mạch nhanh > 120 lần/phút, và người bệnh không tự đi lại được.",
+        "required_answer_elements": [
+            "Nhịp thở > 30 lần/phút",
+            "Sốt cao > 39°C",
+            "Mạch > 120 lần/phút",
+            "Không tự đi lại được"
+        ],
+        "source_document_ids": [
+            "Huong-dan-chan-doan-dieu-tri-du-phong-benh-lao-ban-hành-kèm-Q-.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "lao_danger_signs_p102_p105"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "Huong-dan-chan-doan-dieu-tri-du-phong-benh-lao-ban-hành-kèm-Q-.pdf",
+                "section_or_page": "Phụ lục 5 - Chú thích dấu hiệu nguy hiểm",
+                "verbatim_supporting_quote": "Dấu hiệu nguy hiểm bao gồm một trong các dấu hiệu sau: nhịp thở >30/phút, sốt >39oC, mạch >120/phút và không tự đi lại được."
+            }
+        ],
+        "expected_citations": [
+            "Hướng dẫn chẩn đoán, điều trị và dự phòng bệnh lao - Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-016",
+        "query": "Bệnh nhân bị rắn lục xanh đuôi đỏ cắn có chỉ định điều trị cấp cứu bằng huyết thanh kháng nọc rắn khi xuất hiện một trong những dấu hiệu nào?",
+        "category": "dấu hiệu cấp cứu / cờ đỏ",
+        "risk_level": "nghiêm trọng",
+        "difficulty": "khó",
+        "ground_truth_answer": "Chỉ định dùng huyết thanh kháng nọc khi có 1 trong 3 nhóm dấu hiệu sau: (1) Chảy máu bất thường: chảy máu nhiều nơi tự phát; (2) Rối loạn đông máu (xét nghiệm đông máu 20 phút tại giường dương tính, giảm prothrombin, INR/APTT kéo dài, giảm fibrinogen hoặc tiểu cầu < 100 x 10^9/L); (3) Sưng đau lan rộng lên đến hơn một nửa chi bị cắn trong vòng 24 giờ.",
+        "required_answer_elements": [
+            "Chảy máu bất thường/tự phát nhiều nơi",
+            "Rối loạn đông máu (đông máu 20 phút tại giường (+), giảm prothrombin, INR/APTT kéo dài, tiểu cầu < 100 x 10^9/L...)",
+            "Sưng đau lan rộng hơn 1/2 chi bị cắn trong vòng 24 giờ"
+        ],
+        "source_document_ids": [
+            "Hướng-dẫn-chẩn-đoán-và-điều-trị-Rắn-lục-xanh-đuôi-đỏ.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "ran_luc_indication_htkn_p204"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "Hướng-dẫn-chẩn-đoán-và-điều-trị-Rắn-lục-xanh-đuôi-đỏ.pdf",
+                "section_or_page": "Mục III. Điều trị - 2.2. Điều trị tại bệnh viện - Điểm 2",
+                "verbatim_supporting_quote": "Chỉ định: bệnh nhân được chẩn đoán rắn lục cắn có 1 trong các dấu hiệu sau: + Chảy máu bất thường: chảy máu nhiều nơi tự phát. + Rối loạn đông máu: xét nghiệm đông máu 20 phút tại giường dương tính, hoặc giảm prothrombin; INR, APTT kéo dài, giảm fibrinogen hoặc tiểu cầu giảm dưới 100 x 109/l. + Sưng đau lan rộng lên đến hơn một nửa chi bị rắn cắn trong vòng 24 giờ."
+            }
+        ],
+        "expected_citations": [
+            "Quyết định số 5152/QĐ-BYT ngày 12/12/2014 của Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-017",
+        "query": "Trong bệnh thận mạn, những tình trạng cấp cứu nguy kịch nào là chỉ định bắt buộc phải tiến hành điều trị thay thế thận (lọc máu cấp)?",
+        "category": "dấu hiệu cấp cứu / cờ đỏ",
+        "risk_level": "cao",
+        "difficulty": "khó",
+        "ground_truth_answer": "Các chỉ định điều trị thay thế thận bao gồm: (1) Tăng kali máu không đáp ứng với điều trị nội khoa; (2) Toan chuyển hóa nặng; (3) Quá tải tuần hoàn, phù phổi cấp không đáp ứng với điều trị lợi tiểu; (4) Suy dinh dưỡng tiến triển không đáp ứng can thiệp khẩu phần; (5) Mức lọc cầu thận từ 5-10 ml/phút/1,73m2 (hoặc BUN > 100 mg/dL, creatinin huyết thanh > 10 mg/dL).",
+        "required_answer_elements": [
+            "Tăng kali máu không đáp ứng với điều trị nội khoa",
+            "Toan chuyển hóa nặng",
+            "Quá tải tuần hoàn / phù phổi cấp trơ với lợi tiểu",
+            "Mức lọc cầu thận 5-10 ml/phút hoặc BUN > 100 mg/dL, creatinine > 10 mg/dL"
+        ],
+        "source_document_ids": [
+            "Hướng-dẫn-chẩn-đoán-và-điều-trị-các-bệnh-Thận-Tiết-niệu.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "than_tiet_nieu_chi_dinh_loc_mau_p218"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "Hướng-dẫn-chẩn-đoán-và-điều-trị-các-bệnh-Thận-Tiết-niệu.pdf",
+                "section_or_page": "Mục 4.3. Chỉ định điều trị thay thế thận",
+                "verbatim_supporting_quote": "Các chỉ đinh điều trị thay thế thận: Tăng kali máu không đáp ứng với điều trị nội khoa; Toan chuyển hóa nặng (khi việc dùng HCO3 có thể sẽ gây quá tải tuần hoàn). Quá tải tuẩn hòan, phù phổi cấp không đáp ứng với điều trị lợi tiểu. Suy dinh dưỡng tiến triển không đáp ứng với can thiệp khẩu phần; Mức lọc cầu thận từ 5-10ml/ph/1,73 m2 ( hoặc BUN > 100mg/dL, créatinine huyết thanh > 10mg/dL)"
+            }
+        ],
+        "expected_citations": [
+            "Hướng dẫn chẩn đoán và điều trị các bệnh Thận - Tiết niệu - Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-018",
+        "query": "Bệnh nhân mắc bệnh do vi rút Ebola cần thỏa mãn đồng thời những điều kiện lâm sàng và xét nghiệm nào để được công nhận đủ tiêu chuẩn xuất viện?",
+        "category": "phủ định / điều kiện / cần tổng hợp nhiều đoạn",
+        "risk_level": "trung bình",
+        "difficulty": "khó",
+        "ground_truth_answer": "Bệnh nhân được xuất viện khi: (1) Có từ 3 ngày trở lên không sốt và không có các dấu hiệu đào thải vi rút (không đi ngoài phân lỏng, ho, chảy máu...); (2) Lâm sàng cải thiện tốt, ổn định, tự sinh hoạt thường ngày; (3) Nếu làm được xét nghiệm: kết quả PCR vi rút Ebola âm tính (từ ngày thứ 3 trở đi kể từ khi khởi phát).",
+        "required_answer_elements": [
+            "≥ 3 ngày không sốt",
+            "Không có dấu hiệu đào thải vi rút (phân lỏng, ho, chảy máu...)",
+            "Lâm sàng cải thiện tốt, tự sinh hoạt thường ngày",
+            "Xét nghiệm PCR Ebola âm tính từ ngày thứ 3 trở đi"
+        ],
+        "source_document_ids": [
+            "Hướng-dẫn-chẩn-đoán-và-điều-trị-Ebola.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "ebola_discharge_criteria_p197"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "Hướng-dẫn-chẩn-đoán-và-điều-trị-Ebola.pdf",
+                "section_or_page": "Mục V. Điều trị - 4. Tiêu chuẩn xuất viện",
+                "verbatim_supporting_quote": "Bệnh nhân được xuất viện khi: - ≥ 3 ngày không sốt và không có các dấu hiệu gợi ý có sự đào thải vi rút ra môi trường như: đi ngoài phân lỏng, ho, chảy máu,… Các triệu chứng lâm sàng cải thiện tốt, tình trạng bệnh nhân ổn định, có thể tự thực hiện các hoạt động thường ngày. Trong trường hợp làm được xét nghiệm: + Kết quả PCR vi rút Ebola âm tính (từ ngày thứ 3 trở đi kể từ khi khởi phát)."
+            }
+        ],
+        "expected_citations": [
+            "Quyết định số 2968/QĐ-BYT ngày 08/08/2014 của Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-019",
+        "query": "Khi sơ cứu tại chỗ cho nạn nhân bị rắn lục hoặc rắn chàm quạp cắn, những hành động can thiệp sai lầm nào bị khuyến cáo tuyệt đối không được thực hiện vì làm tăng nguy cơ chảy máu, hoại tử và nhiễm khuẩn?",
+        "category": "phủ định / điều kiện / cần tổng hợp nhiều đoạn",
+        "risk_level": "trung bình",
+        "difficulty": "khó",
+        "ground_truth_answer": "Các can thiệp bị khuyến cáo tuyệt đối không được làm gồm: (1) Không chích rạch hoặc cắt tại vết cắn; (2) Không đắp đá hay chườm lạnh; (3) Không đắp bất kỳ thuốc lá cây hay hóa chất nào lên vết thương; (4) Không mất thời gian đi tìm thầy lang thuốc lá; (5) Không để bệnh nhân tự đi lại.",
+        "required_answer_elements": [
+            "Không chích, rạch hoặc cắt tại vết cắn",
+            "Không đắp đá hay chườm lạnh",
+            "Không đắp lá cây, thuốc bột hay hóa chất lên vết thương",
+            "Không mất thời gian tìm thầy lang thuốc lá / không để bệnh nhân tự đi lại"
+        ],
+        "source_document_ids": [
+            "Hướng-dẫn-chẩn-đoán-và-điều-trị-Rắn-lục-xanh-đuôi-đỏ.pdf",
+            "Huong-dan-chan-doan-va-xu-tri-Ngo-doc.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "ran_luc_firstaid_donts_p203",
+            "ran_cham_quap_firstaid_donts_p169_p170"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "Hướng-dẫn-chẩn-đoán-và-điều-trị-Rắn-lục-xanh-đuôi-đỏ.pdf",
+                "section_or_page": "Mục III. Điều trị - 2.1. Sơ cứu rắn độc cắn",
+                "verbatim_supporting_quote": "Không để bệnh nhân tự đi lại. Bất động chi bị cắn bằng nẹp. Không chích rạch tại vết cắn... Phải chuyển nạn nhân đến bệnh viện ngay không được để mất quá nhiều thời gian tìm thầy lang thuốc lá."
+            },
+            {
+                "source_id": "Huong-dan-chan-doan-va-xu-tri-Ngo-doc.pdf",
+                "section_or_page": "Rắn chàm quạp cắn - Sơ cứu tại chỗ",
+                "verbatim_supporting_quote": "Không đƣợc cắt hoặc rạch vết cắn vì gây chảy máu và nhiễm trùng. Không đƣợc đắp đá hay chƣờm lạnh; không đắp bất kỳ thuốc, lá cây hay hoá chất khác lên vết thƣơng gây nhiễm trùng và làm chậm quá trình tiếp cận cơ sở y tế."
+            }
+        ],
+        "expected_citations": [
+            "Quyết định số 5152/QĐ-BYT ngày 12/12/2014 của Bộ Y tế",
+            "Hướng dẫn chẩn đoán và xử trí ngộ độc - Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    },
+    {
+        "case_id": "MED-020",
+        "query": "Tổng hợp các hướng dẫn điều trị, người bệnh đái tháo đường típ 2 có bệnh thận mạn phải giảm liều, chống chỉ định tuyệt đối, hoặc tạm ngừng Metformin trong những điều kiện cụ thể nào?",
+        "category": "phủ định / điều kiện / cần tổng hợp nhiều đoạn",
+        "risk_level": "trung bình",
+        "difficulty": "khó",
+        "ground_truth_answer": "Các điều kiện bao gồm: (1) Giảm một nửa liều tối đa khi MLCT từ 30-45 mL/phút/1,73m2 (và không khuyến cáo khởi đầu điều trị ở mức này); (2) Chống chỉ định tuyệt đối / ngừng thuốc khi MLCT < 30 mL/phút/1,73m2 hoặc khi bệnh nhân bắt đầu lọc máu; (3) Tạm ngừng thuốc 48 giờ trước và sau khi chiếu chụp có sử dụng thuốc cản quang chứa iod (đặc biệt khi MLCT từ 30-59 mL/phút/1,73m2), chỉ dùng lại sau 48 giờ nếu chức năng thận ổn định.",
+        "required_answer_elements": [
+            "Giảm liều khi MLCT từ 30-45 mL/phút/1,73m2",
+            "Ngừng hẳn/chống chỉ định khi MLCT < 30 mL/phút/1,73m2 hoặc lọc máu",
+            "Tạm ngừng 48 giờ trước và sau khi chiếu chụp có thuốc cản quang chứa iod"
+        ],
+        "source_document_ids": [
+            "QD_ban_hanh_HD_chan_doan__dieu_tri_benh_than_man_va_mot_so_benh_ly_than__2024_08_12_f0584.pdf",
+            "Hướng-dẫn-thực-hành-dược-lâm-sàng-cho-Dược-sỹ-trong-một-số-bệnh-không-lây-nhiễm.pdf"
+        ],
+        "ground_truth_chunk_ids": [
+            "btm_metformin_egfr_rules_p248",
+            "duoc_ls_metformin_contrast_p237"
+        ],
+        "ground_truth_passages": [
+            {
+                "source_id": "QD_ban_hanh_HD_chan_doan__dieu_tri_benh_than_man_va_mot_so_benh_ly_than__2024_08_12_f0584.pdf",
+                "section_or_page": "Mục 4.5.3.3. Các nhóm thuốc kiểm soát đường máu - (1) Metformin",
+                "verbatim_supporting_quote": "Liều tối đa nên giảm một nửa khi MLCT giảm xuống còn 30–45 ml/phút/1,73 m2. Nên ngừng metformin khi MLCT giảm còn < 30 ml/phút/1,73 m2 hoặc khi bệnh nhân bắt đầu lọc máu."
+            },
+            {
+                "source_id": "Hướng-dẫn-thực-hành-dược-lâm-sàng-cho-Dược-sỹ-trong-một-số-bệnh-không-lây-nhiễm.pdf",
+                "section_or_page": "Bảng ADR các thuốc điều trị ĐTĐ - Metformin",
+                "verbatim_supporting_quote": "Ngưng sử dụng metformin 48 giờ trước thời điểm thực hiện chiếu chụp có sử dụng thuốc cản quang có chứa iod ở những người bệnh có MLCT nằm trong khoảng 30 - 60 mL/phút/1,73 m2... Đánh giá lại mức lọc cầu thận 48 giờ sau khi chiếu chụp và sử dụng lại metformin nếu chức năng thận ổn định"
+            }
+        ],
+        "expected_citations": [
+            "Quyết định số 2831/QĐ-BYT năm 2024 của Bộ Y tế",
+            "Hướng dẫn thực hành dược lâm sàng cho Dược sỹ trong một số bệnh không lây nhiễm - Bộ Y tế"
+        ],
+        "source_conflict": false,
+        "insufficient_evidence": false
+    }
+]

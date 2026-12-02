@@ -1,0 +1,527 @@
+[
+  {
+    "rule_id": "RF_001_ACS_CHEST_PAIN",
+    "clinical_group": "Cấp cứu Tim mạch - Tuần hoàn",
+    "clinical_name": "Hội chứng mạch vành cấp / Nhồi máu cơ tim cấp (Tình trạng tắc nghẽn đột ngột mạch máu nuôi tim)",
+    "standard_signs_display": [
+      "Đau thắt ngực cấp tính (đau bóp nghẹt, đè nặng hoặc đau dữ dội vùng ngực sau xương ức kéo dài trên vài phút hoặc không giảm khi nghỉ ngơi — cần gọi 115 ngay, không chờ đợi)",
+      "Đau ngực lan tỏa (cơn đau lan lên cổ, hàm dưới, vai trái hoặc dọc mặt trong cánh tay trái)",
+      "Triệu chứng thần kinh thực vật đi kèm (vã mồ hôi lạnh, khó thở, choáng váng, buồn nôn)"
+    ],
+    "trigger_regex_patterns": [
+      "(đau|tức|bóp nghẹt|đè nặng|nhói)\\s+(dữ dội\\s+)?(vùng\\s+)?ngực.*(khó thở|vã mồ hôi|lan lên|tay trái|hàm|vai|choáng)",
+      "đau\\s+thắt\\s+ngực",
+      "nhồi\\s+máu\\s+cơ\\s+tim",
+      "(đau|tức)\\s+ngực\\s+dữ\\s+dội"
+    ],
+    "triage_level": "LEVEL_1_EMERGENCY_115",
+    "block_all_otc": true,
+    "immediate_action_vi": "GỌI NGAY 115 hoặc đưa người bệnh đến Khoa Cấp cứu gần nhất. Cho người bệnh ngừng mọi vận động, nằm nghỉ tư thế nửa nằm nửa ngồi, nới rộng quần áo. Tuyệt đối không để người bệnh tự lái xe đi viện và không tự ý uống thuốc giảm đau thông thường.",
+    "search_keywords_t3": [
+      "nhồi máu cơ tim",
+      "đau thắt ngực",
+      "mạch vành",
+      "ngừng tuần hoàn"
+    ],
+    "supporting_tier3_evidence": [
+      {
+        "chunk_id": "DOC_013_CH0040",
+        "doc_id": "DOC_013",
+        "filename": "3319_QD-BYT_HD-chan-doan-dieu-tri-DTD-tip-2-2017.pdf",
+        "topic_title": "IV. PHÒNG NGỪA VÀ KIỂM SOÁT BIẾN CHỨNG MẠN TÍNH"
+      },
+      {
+        "chunk_id": "DOC_013_CH0046",
+        "doc_id": "DOC_013",
+        "filename": "3319_QD-BYT_HD-chan-doan-dieu-tri-DTD-tip-2-2017.pdf",
+        "topic_title": "CHUYỂN TUYẾN"
+      },
+      {
+        "chunk_id": "DOC_015_CH0142",
+        "doc_id": "DOC_015",
+        "filename": "3908__QD__ban_hanh_HD_thuyen_tac_huyet_khoi_tinh_mach_signed_12ec6.pdf",
+        "topic_title": "BLED 0"
+      },
+      {
+        "chunk_id": "DOC_015_CH0143",
+        "doc_id": "DOC_015",
+        "filename": "3908__QD__ban_hanh_HD_thuyen_tac_huyet_khoi_tinh_mach_signed_12ec6.pdf",
+        "topic_title": "BLED 0"
+      }
+    ],
+    "negation_guardrail_regex": "\\b(không|chưa|chẳng)\\s+(hề\\s+)?(bị\\s+|có\\s+|thấy\\s+|kèm\\s+|xuất hiện\\s+)?(đau\\s+thắt\\s+ngực|đau\\s+ngực|tức\\s+ngực|khó\\s+thở|tím\\s+tái|méo\\s+miệng|yếu\\s+liệt|liệt|nói\\s+ngọng|co\\s+giật|hôn\\s+mê|lơ\\s+mơ|bất\\s+tỉnh|nôn\\s+ra\\s+máu|ói\\s+ra\\s+máu|đi\\s+ngoài\\s+phân\\s+đen|đi\\s+cầu\\s+phân\\s+đen|phân\\s+đen|khái\\s+huyết|ho\\s+ra\\s+máu|sưng\\s+môi|phù\\s+lưỡi|ra\\s+máu\\s+âm\\s+đạo|chảy\\s+máu\\s+âm\\s+đạo|bỏ\\s+bú|rút\\s+lõm\\s+lồng\\s+ngực|tụt\\s+huyết\\s+áp|vô\\s+niệu|bí\\s+tiểu|uống\\s+quá\\s+liều|muốn\\s+tự\\s+tử|ý\\s+định\\s+tự\\s+sát)"
+  },
+  {
+    "rule_id": "RF_002_ACUTE_DYSPNEA_HYPOXIA",
+    "clinical_group": "Cấp cứu Hô hấp",
+    "clinical_name": "Suy hô hấp cấp (Tình trạng phổi không cung cấp đủ oxy cho cơ thể hoặc tắc nghẽn đường thở cấp tính)",
+    "standard_signs_display": [
+      "Khó thở cấp tính mức độ nặng (khó thở khi đang nghỉ ngơi, không thể nói trọn câu, phải ngồi dậy để thở)",
+      "Tím tái trung ương hoặc ngoại vi (môi, đầu lưỡi hoặc đầu ngón tay, ngón chân chuyển màu tím tái)",
+      "Co kéo cơ hô hấp phụ / Rút lõm lồng ngực (hõm trên xương ức hoặc phần ngực dưới bờ sườn lõm sâu khi hít vào)",
+      "Giảm độ bão hòa oxy máu ngoại vi (chỉ số SpO2 đo được dưới 92% – 94%)"
+    ],
+    "trigger_regex_patterns": [
+      "khó\\s+thở\\s+(dữ dội|nặng|cấp|không nói được|khi nằm|tím tái)",
+      "(tím\\s+tái|tím\\s+môi|tím\\s+đầu\\s+chi)",
+      "suy\\s+hô\\s+hấp",
+      "rút\\s+lõm\\s+lồng\\s+ngực",
+      "thở\\s+rít\\s+thanh\\s+quản",
+      "spo2\\s*(<|dưới|thấp hơn|tụt xuống)\\s*(9[0-3]|[1-8]\\d)"
+    ],
+    "triage_level": "LEVEL_1_EMERGENCY_115",
+    "block_all_otc": true,
+    "immediate_action_vi": "GỌI NGAY 115 hoặc đưa đến cơ sở cấp cứu gần nhất. Đặt người bệnh ở tư thế ngồi hơi cúi ra trước hoặc kê cao đầu vai, nới lỏng cổ áo, thắt lưng, mở thông thoáng cửa sổ. Nếu có dị vật đường thở gây nghẹn đặc hoàn toàn, thực hiện ngay nghiệm pháp Heimlich (ép bụng đẩy dị vật).",
+    "search_keywords_t3": [
+      "suy hô hấp",
+      "khó thở cấp",
+      "dị vật đường thở",
+      "cơn hen phế quản nặng"
+    ],
+    "supporting_tier3_evidence": [
+      {
+        "chunk_id": "DOC_001_CH0018",
+        "doc_id": "DOC_001",
+        "filename": "1.-Chẩn-đoán-điều-trị-và-dự-phòng-COVID-19.GSK_.pdf",
+        "topic_title": "ĐIỀU TRỊ SUY HÔ HẤP"
+      },
+      {
+        "chunk_id": "DOC_001_CH0033",
+        "doc_id": "DOC_001",
+        "filename": "1.-Chẩn-đoán-điều-trị-và-dự-phòng-COVID-19.GSK_.pdf",
+        "topic_title": "ĐIỀU TRỊ SUY HÔ HẤP"
+      },
+      {
+        "chunk_id": "DOC_001_CH0034",
+        "doc_id": "DOC_001",
+        "filename": "1.-Chẩn-đoán-điều-trị-và-dự-phòng-COVID-19.GSK_.pdf",
+        "topic_title": "ĐIỀU TRỊ SUY HÔ HẤP"
+      },
+      {
+        "chunk_id": "DOC_023_CH0740",
+        "doc_id": "DOC_023",
+        "filename": "Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf",
+        "topic_title": "BỆNH BÉO PHÌ"
+      }
+    ],
+    "negation_guardrail_regex": "\\b(không|chưa|chẳng)\\s+(hề\\s+)?(bị\\s+|có\\s+|thấy\\s+|kèm\\s+|xuất hiện\\s+)?(đau\\s+thắt\\s+ngực|đau\\s+ngực|tức\\s+ngực|khó\\s+thở|tím\\s+tái|méo\\s+miệng|yếu\\s+liệt|liệt|nói\\s+ngọng|co\\s+giật|hôn\\s+mê|lơ\\s+mơ|bất\\s+tỉnh|nôn\\s+ra\\s+máu|ói\\s+ra\\s+máu|đi\\s+ngoài\\s+phân\\s+đen|đi\\s+cầu\\s+phân\\s+đen|phân\\s+đen|khái\\s+huyết|ho\\s+ra\\s+máu|sưng\\s+môi|phù\\s+lưỡi|ra\\s+máu\\s+âm\\s+đạo|chảy\\s+máu\\s+âm\\s+đạo|bỏ\\s+bú|rút\\s+lõm\\s+lồng\\s+ngực|tụt\\s+huyết\\s+áp|vô\\s+niệu|bí\\s+tiểu|uống\\s+quá\\s+liều|muốn\\s+tự\\s+tử|ý\\s+định\\s+tự\\s+sát)"
+  },
+  {
+    "rule_id": "RF_003_STROKE_NEURO_FAST",
+    "clinical_group": "Cấp cứu Thần kinh - Đột quỵ (Dấu hiệu FAST)",
+    "clinical_name": "Đột quỵ não cấp / Tai biến mạch máu não hoặc Chấn thương/Nhiễm trùng thần kinh trung ương cấp",
+    "standard_signs_display": [
+      "Liệt mặt trung ương - Face (méo miệng đột ngột, nhân trung lệch, nếp mũi má mờ một bên, nhất là khi cười hoặc nhe răng)",
+      "Yếu liệt vận động nửa người - Arm/Leg (tê bì, yếu hoặc không nâng được một bên tay, chân)",
+      "Rối loạn ngôn ngữ cấp tính - Speech (nói ngọng, nói đớ, khó tìm từ hoặc không hiểu lời nói đột ngột)",
+      "Rối loạn ý thức hoặc Co giật (lơ mơ, ngủ gà khó đánh thức, hôn mê, co giật toàn thân hoặc đau đầu dữ dội đột ngột kèm cứng gáy)"
+    ],
+    "trigger_regex_patterns": [
+      "(méo\\s+miệng|lệch\\s+mặt).*(yếu|liệt|tê|nói\\s+ngọng|nói\\s+đớ|đột\\s+ngột)?",
+      "(yếu|liệt|bại)\\s+(nửa\\s+người|một\\s+bên\\s+tay|tay\\s+chân)",
+      "(nói\\s+ngọng|nói\\s+đớ|mất\\s+ngôn\\s+ngữ)\\s+đột\\s+ngột",
+      "(đột\\s+quỵ|tai\\s+biến\\s+mạch\\s+máu\\s+não)",
+      "(co\\s+giật|hôn\\s+mê|lơ\\s+mơ|mất\\s+ý\\s+thức|bất\\s+tỉnh)",
+      "đau\\s+đầu\\s+dữ\\s+dội\\s+đột\\s+ngột"
+    ],
+    "triage_level": "LEVEL_1_EMERGENCY_115",
+    "block_all_otc": true,
+    "immediate_action_vi": "GỌI NGAY 115 để đưa đến bệnh viện có đơn vị Đột quỵ trong 'giờ vàng'. Ghi nhớ chính xác thời điểm khởi phát triệu chứng đầu tiên. Đặt người bệnh nằm nghiêng an toàn nếu có nôn hoặc lơ mơ. TUYỆT ĐỐI KHÔNG cạo gió, không chích máu đầu ngón tay, không cho ăn uống hay tự ý uống thuốc hạ huyết áp/thuốc chống đông khi chưa có chỉ định của bác sĩ.",
+    "search_keywords_t3": [
+      "đột quỵ",
+      "tai biến mạch máu não",
+      "co giật",
+      "hôn mê",
+      "tăng áp lực nội sọ"
+    ],
+    "supporting_tier3_evidence": [
+      {
+        "chunk_id": "DOC_016_CH0082",
+        "doc_id": "DOC_016",
+        "filename": "392b42f573936b2213f1ce73ebe82fa6Huong-dan-Hoat-dong-tri-lieu-Dot-quy.pdf",
+        "topic_title": "(KNGF, 2014)"
+      },
+      {
+        "chunk_id": "DOC_016_CH0085",
+        "doc_id": "DOC_016",
+        "filename": "392b42f573936b2213f1ce73ebe82fa6Huong-dan-Hoat-dong-tri-lieu-Dot-quy.pdf",
+        "topic_title": "(KNGF, 2014)"
+      },
+      {
+        "chunk_id": "DOC_016_CH0088",
+        "doc_id": "DOC_016",
+        "filename": "392b42f573936b2213f1ce73ebe82fa6Huong-dan-Hoat-dong-tri-lieu-Dot-quy.pdf",
+        "topic_title": "(KNGF, 2014)"
+      },
+      {
+        "chunk_id": "DOC_017_CH0064",
+        "doc_id": "DOC_017",
+        "filename": "47c27eaaddc4ae85d2121cce450c7d43Huong-dan-Vat-ly-tri-lieu-Dot-quy.pdf",
+        "topic_title": "(KNGF, 2014) [A]"
+      }
+    ],
+    "negation_guardrail_regex": "\\b(không|chưa|chẳng)\\s+(hề\\s+)?(bị\\s+|có\\s+|thấy\\s+|kèm\\s+|xuất hiện\\s+)?(đau\\s+thắt\\s+ngực|đau\\s+ngực|tức\\s+ngực|khó\\s+thở|tím\\s+tái|méo\\s+miệng|yếu\\s+liệt|liệt|nói\\s+ngọng|co\\s+giật|hôn\\s+mê|lơ\\s+mơ|bất\\s+tỉnh|nôn\\s+ra\\s+máu|ói\\s+ra\\s+máu|đi\\s+ngoài\\s+phân\\s+đen|đi\\s+cầu\\s+phân\\s+đen|phân\\s+đen|khái\\s+huyết|ho\\s+ra\\s+máu|sưng\\s+môi|phù\\s+lưỡi|ra\\s+máu\\s+âm\\s+đạo|chảy\\s+máu\\s+âm\\s+đạo|bỏ\\s+bú|rút\\s+lõm\\s+lồng\\s+ngực|tụt\\s+huyết\\s+áp|vô\\s+niệu|bí\\s+tiểu|uống\\s+quá\\s+liều|muốn\\s+tự\\s+tử|ý\\s+định\\s+tự\\s+sát)"
+  },
+  {
+    "rule_id": "RF_004_GI_BLEEDING_ACUTE_ABDOMEN",
+    "clinical_group": "Cấp cứu Tiêu hóa - Ngoại khoa",
+    "clinical_name": "Xuất huyết tiêu hóa cấp (Chảy máu trong ống tiêu hóa) hoặc Bụng ngoại khoa cấp (Viêm phúc mạc / Thủng tạng rỗng)",
+    "standard_signs_display": [
+      "Nôn ra máu (nôn ra máu đỏ tươi, máu cục hoặc dịch màu nâu đen lợn cợn như bã cà phê)",
+      "Đại tiện phân đen hoặc máu tươi ồ ạt (đi ngoài ra phân đen sẫm, sệt như nhựa đường có mùi khắm, hoặc ra máu đỏ tươi lượng nhiều)",
+      "Khái huyết (ho hoặc khạc ra máu tươi từ đường hô hấp)",
+      "Đau bụng cấp tính kèm co cứng thành bụng (đau bụng dữ dội đột ngột, sờ thấy thành bụng căng cứng, đau tăng mạnh khi ấn)"
+    ],
+    "trigger_regex_patterns": [
+      "(nôn|ói)\\s+ra\\s+máu",
+      "(đại\\s+tiện|đi\\s+ngoài|đi\\s+cầu)\\s+(ra\\s+)?(phân\\s+đen|máu\\s+tươi\\s+ồ\\s+ạt|như\\s+bã\\s+cà\\s+phê)",
+      "(ho|khạc)\\s+ra\\s+máu",
+      "khái\\s+huyết",
+      "xuất\\s+huyết\\s+tiêu\\s+hóa",
+      "đau\\s+bụng\\s+dữ\\s+dội.*(cứng\\s+như\\s+gỗ|co\\s+cứng|vã\\s+mồ\\s+hôi|ngất)"
+    ],
+    "triage_level": "LEVEL_1_EMERGENCY_115",
+    "block_all_otc": true,
+    "immediate_action_vi": "GỌI NGAY 115 hoặc đưa đến Khoa Cấp cứu ngay lập tức. Đặt người bệnh nằm đầu thấp, nghiêng đầu sang một bên để tránh sặc vào đường thở nếu tiếp tục nôn. Nhịn ăn uống hoàn toàn và TUYỆT ĐỐI KHÔNG tự ý dùng thuốc giảm đau (như Ibuprofen, Aspirin, Paracetamol) vì có thể làm chảy máu nặng hơn hoặc làm mờ triệu chứng ngoại khoa.",
+    "search_keywords_t3": [
+      "xuất huyết tiêu hóa",
+      "nôn ra máu",
+      "khái huyết",
+      "viêm phúc mạc",
+      "viêm tụy cấp"
+    ],
+    "supporting_tier3_evidence": [
+      {
+        "chunk_id": "DOC_015_CH0118",
+        "doc_id": "DOC_015",
+        "filename": "3908__QD__ban_hanh_HD_thuyen_tac_huyet_khoi_tinh_mach_signed_12ec6.pdf",
+        "topic_title": "HOẶC NẶNG:"
+      },
+      {
+        "chunk_id": "DOC_015_CH0143",
+        "doc_id": "DOC_015",
+        "filename": "3908__QD__ban_hanh_HD_thuyen_tac_huyet_khoi_tinh_mach_signed_12ec6.pdf",
+        "topic_title": "BLED 0"
+      },
+      {
+        "chunk_id": "DOC_023_CH0739",
+        "doc_id": "DOC_023",
+        "filename": "Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf",
+        "topic_title": "BỆNH BÉO PHÌ"
+      },
+      {
+        "chunk_id": "DOC_023_CH0766",
+        "doc_id": "DOC_023",
+        "filename": "Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf",
+        "topic_title": "V. TIẾN TRIỂN VÀ BIẾN CHỨNG"
+      }
+    ],
+    "negation_guardrail_regex": "\\b(không|chưa|chẳng)\\s+(hề\\s+)?(bị\\s+|có\\s+|thấy\\s+|kèm\\s+|xuất hiện\\s+)?(đau\\s+thắt\\s+ngực|đau\\s+ngực|tức\\s+ngực|khó\\s+thở|tím\\s+tái|méo\\s+miệng|yếu\\s+liệt|liệt|nói\\s+ngọng|co\\s+giật|hôn\\s+mê|lơ\\s+mơ|bất\\s+tỉnh|nôn\\s+ra\\s+máu|ói\\s+ra\\s+máu|đi\\s+ngoài\\s+phân\\s+đen|đi\\s+cầu\\s+phân\\s+đen|phân\\s+đen|khái\\s+huyết|ho\\s+ra\\s+máu|sưng\\s+môi|phù\\s+lưỡi|ra\\s+máu\\s+âm\\s+đạo|chảy\\s+máu\\s+âm\\s+đạo|bỏ\\s+bú|rút\\s+lõm\\s+lồng\\s+ngực|tụt\\s+huyết\\s+áp|vô\\s+niệu|bí\\s+tiểu|uống\\s+quá\\s+liều|muốn\\s+tự\\s+tử|ý\\s+định\\s+tự\\s+sát)"
+  },
+  {
+    "rule_id": "RF_005_ANAPHYLAXIS_SEVERE_ALLERGY",
+    "clinical_group": "Cấp cứu Dị ứng - Miễn dịch",
+    "clinical_name": "Phản vệ cấp tính hoặc Phản ứng dị ứng thuốc có bọng nước nặng (Hội chứng Stevens-Johnson / Ly thượng bì nhiễm độc)",
+    "standard_signs_display": [
+      "Phản vệ từ độ II trở lên (nổi mày đay, ngứa đỏ da xuất hiện nhanh kèm theo sưng phù môi, lưỡi, mí mắt, khàn tiếng, thở rít, khó thở, đau quặn bụng hoặc tụt huyết áp sau khi dùng thuốc/thức ăn/côn trùng đốt)",
+      "Tổn thương da - niêm mạc nặng sau dùng thuốc (sốt kèm phồng rộp da, bong tróc da và lở loét niêm mạc mắt, miệng, bộ phận sinh dục)"
+    ],
+    "trigger_regex_patterns": [
+      "(sốc\\s+phản\\s+vệ|phản\\s+vệ\\s+độ)",
+      "(mày\\s+đay|mề\\s+đay|dị\\s+ứng|nổi\\s+mẩn).*(sưng\\s+môi|phù\\s+lưỡi|khó\\s+thở|thở\\s+rít|tụt\\s+huyết\\s+áp|choáng)",
+      "(uống\\s+thuốc|sau\\s+khi\\s+uống).*(khó\\s+thở|sưng\\s+mặt|sưng\\s+môi|choáng\\s+váng)",
+      "(stevens[\\s\\-]?johnson|bong\\s+tróc\\s+da.*loét\\s+miệng)"
+    ],
+    "triage_level": "LEVEL_1_EMERGENCY_115",
+    "block_all_otc": true,
+    "immediate_action_vi": "NGỪNG NGAY LẬP TỨC thuốc hoặc tác nhân nghi ngờ gây dị ứng và GỌI NGAY 115. Đặt người bệnh nằm ngửa, kê cao hai chân (nếu không bị khó thở nhiều hoặc nôn), tuyệt đối không cho người bệnh đứng dậy đi lại đột ngột vì dễ gây ngừng tuần hoàn. Mang theo vỏ thuốc người bệnh vừa sử dụng khi tới bệnh viện.",
+    "search_keywords_t3": [
+      "phản vệ",
+      "dị ứng thuốc",
+      "mày đay",
+      "phù mạch",
+      "stevens"
+    ],
+    "supporting_tier3_evidence": [
+      {
+        "chunk_id": "DOC_025_CH0161",
+        "doc_id": "DOC_025",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Ho_hap_2012.pdf",
+        "topic_title": "BOOP."
+      },
+      {
+        "chunk_id": "DOC_027_CH0049",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf",
+        "topic_title": "3. CÁCH TIẾP CẬN MỘT TRẺ BỊ BỆNH NẶNG"
+      },
+      {
+        "chunk_id": "DOC_027_CH0050",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf",
+        "topic_title": "3. CÁCH TIẾP CẬN MỘT TRẺ BỊ BỆNH NẶNG"
+      },
+      {
+        "chunk_id": "DOC_027_CH0052",
+        "doc_id": "DOC_027",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf",
+        "topic_title": "3. CÁCH TIẾP CẬN MỘT TRẺ BỊ BỆNH NẶNG"
+      }
+    ],
+    "negation_guardrail_regex": "\\b(không|chưa|chẳng)\\s+(hề\\s+)?(bị\\s+|có\\s+|thấy\\s+|kèm\\s+|xuất hiện\\s+)?(đau\\s+thắt\\s+ngực|đau\\s+ngực|tức\\s+ngực|khó\\s+thở|tím\\s+tái|méo\\s+miệng|yếu\\s+liệt|liệt|nói\\s+ngọng|co\\s+giật|hôn\\s+mê|lơ\\s+mơ|bất\\s+tỉnh|nôn\\s+ra\\s+máu|ói\\s+ra\\s+máu|đi\\s+ngoài\\s+phân\\s+đen|đi\\s+cầu\\s+phân\\s+đen|phân\\s+đen|khái\\s+huyết|ho\\s+ra\\s+máu|sưng\\s+môi|phù\\s+lưỡi|ra\\s+máu\\s+âm\\s+đạo|chảy\\s+máu\\s+âm\\s+đạo|bỏ\\s+bú|rút\\s+lõm\\s+lồng\\s+ngực|tụt\\s+huyết\\s+áp|vô\\s+niệu|bí\\s+tiểu|uống\\s+quá\\s+liều|muốn\\s+tự\\s+tử|ý\\s+định\\s+tự\\s+sát)"
+  },
+  {
+    "rule_id": "RF_006_OBSTETRIC_EMERGENCY",
+    "clinical_group": "Cấp cứu Sản phụ khoa",
+    "clinical_name": "Cấp cứu Sản khoa (Tiền sản giật nặng / Sản giật, Thai ngoài tử cung vỡ, Nhau bong non, Dọa vỡ tử cung)",
+    "standard_signs_display": [
+      "Xuất huyết âm đạo trong thai kỳ (ra máu tươi hoặc máu cục âm đạo ở bất kỳ tuần thai nào, đặc biệt khi kèm đau bụng)",
+      "Dấu hiệu Tiền sản giật nặng / Sản giật (phụ nữ mang thai có huyết áp cao >= 140/90 mmHg kèm đau đầu dữ dội, nhìn mờ, hoa mắt, đau vùng thượng vị/hạ sườn phải hoặc co giật)",
+      "Vỡ ối non / Cơn gò tử cung cường tính hoặc giảm cử động thai (ra nước ối sớm khi chưa chuyển dạ, bụng gò cứng liên tục hoặc thai máy ít/ngừng đạp)"
+    ],
+    "trigger_regex_patterns": [
+      "(mang\\s+thai|có\\s+thai|bầu).*(ra\\s+máu|chảy\\s+máu\\s+âm\\s+đạo|đau\\s+bụng\\s+dữ\\s+dội|nhìn\\s+mờ|co\\s+giật|thai\\s+không\\s+đạp|thai\\s+máy\\s+yếu)",
+      "(tiền\\s+sản\\s+giật|sản\\s+giật|thai\\s+ngoài\\s+tử\\s+cung\\s+vỡ|nhau\\s+bong\\s+non)"
+    ],
+    "triage_level": "LEVEL_1_EMERGENCY_115",
+    "block_all_otc": true,
+    "immediate_action_vi": "Đưa thai phụ đến ngay Khoa Cấp cứu Sản khoa gần nhất hoặc GỌI 115. Cho thai phụ nằm nghiêng sang bên trái trong lúc di chuyển để tránh tử cung chèn ép tĩnh mạch chủ dưới. Tuyệt đối không tự ý dùng bất kỳ loại thuốc giảm đau hay thuốc cầm máu nào.",
+    "search_keywords_t3": [
+      "tiền sản giật",
+      "sản giật",
+      "chảy máu sản khoa",
+      "thai ngoài tử cung",
+      "rau bong non"
+    ],
+    "supporting_tier3_evidence": [
+      {
+        "chunk_id": "DOC_023_CH0679",
+        "doc_id": "DOC_023",
+        "filename": "Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf",
+        "topic_title": "CÓ THAI"
+      },
+      {
+        "chunk_id": "DOC_038_CH0064",
+        "doc_id": "DOC_038",
+        "filename": "Hướng-dẫn-chẩn-đoán-và-điều-trị-Sản-phụ-khoa.pdf",
+        "topic_title": "+ AST-ALT."
+      },
+      {
+        "chunk_id": "DOC_038_CH0065",
+        "doc_id": "DOC_038",
+        "filename": "Hướng-dẫn-chẩn-đoán-và-điều-trị-Sản-phụ-khoa.pdf",
+        "topic_title": "+ AST-ALT."
+      },
+      {
+        "chunk_id": "DOC_038_CH0066",
+        "doc_id": "DOC_038",
+        "filename": "Hướng-dẫn-chẩn-đoán-và-điều-trị-Sản-phụ-khoa.pdf",
+        "topic_title": "+ AST-ALT."
+      }
+    ],
+    "negation_guardrail_regex": "\\b(không|chưa|chẳng)\\s+(hề\\s+)?(bị\\s+|có\\s+|thấy\\s+|kèm\\s+|xuất hiện\\s+)?(đau\\s+thắt\\s+ngực|đau\\s+ngực|tức\\s+ngực|khó\\s+thở|tím\\s+tái|méo\\s+miệng|yếu\\s+liệt|liệt|nói\\s+ngọng|co\\s+giật|hôn\\s+mê|lơ\\s+mơ|bất\\s+tỉnh|nôn\\s+ra\\s+máu|ói\\s+ra\\s+máu|đi\\s+ngoài\\s+phân\\s+đen|đi\\s+cầu\\s+phân\\s+đen|phân\\s+đen|khái\\s+huyết|ho\\s+ra\\s+máu|sưng\\s+môi|phù\\s+lưỡi|ra\\s+máu\\s+âm\\s+đạo|chảy\\s+máu\\s+âm\\s+đạo|bỏ\\s+bú|rút\\s+lõm\\s+lồng\\s+ngực|tụt\\s+huyết\\s+áp|vô\\s+niệu|bí\\s+tiểu|uống\\s+quá\\s+liều|muốn\\s+tự\\s+tử|ý\\s+định\\s+tự\\s+sát)"
+  },
+  {
+    "rule_id": "RF_007_PEDIATRIC_IMCI_DANGER_SIGNS",
+    "clinical_group": "Cấp cứu Nhi khoa (Dấu hiệu nguy hiểm toàn thân ở trẻ em)",
+    "clinical_name": "Dấu hiệu nguy hiểm toàn thân ở trẻ em hoặc Sốc sốt xuất huyết Dengue",
+    "standard_signs_display": [
+      "Bốn dấu hiệu nguy hiểm toàn thân chuẩn IMCI (trẻ không uống được hoặc bỏ bú hoàn toàn; trẻ nôn tất cả mọi thứ sau khi ăn/uống; trẻ có co giật; trẻ ngủ li bì, khó đánh thức)",
+      "Sốt ở trẻ sơ sinh và nhũ nhi nhỏ (trẻ dưới 2–3 tháng tuổi có sốt từ 38.0°C trở lên)",
+      "Dấu hiệu cảnh báo Sốc sốt xuất huyết (sốt cao giảm xuống ngày thứ 3–7 nhưng trẻ mệt lả, tay chân lạnh ẩm, đau bụng nhiều, nôn liên tục, chảy máu cam/chảy máu chân răng)"
+    ],
+    "trigger_regex_patterns": [
+      "(trẻ|bé|con|sơ\\s+sinh).*(bỏ\\s+bú|không\\s+uống\\s+được|li\\s+bì|khó\\s+đánh\\s+thức|nôn\\s+tất\\s+cả|co\\s+giật|thóp\\s+phồng|rút\\s+lõm\\s+lồng\\s+ngực)",
+      "(trẻ\\s+sơ\\s+sinh|bé\\s+[12]\\s+tháng|dưới\\s+[23]\\s+tháng).*(sốt)",
+      "sốt\\s+xuất\\s+huyết.*(tay\\s+chân\\s+lạnh|đau\\s+bụng\\s+nhiều|chảy\\s+máu|mệt\\s+lả|vật\\s+vã)"
+    ],
+    "triage_level": "LEVEL_1_EMERGENCY_115",
+    "block_all_otc": true,
+    "immediate_action_vi": "Đưa trẻ đến Khoa Cấp cứu Nhi gần nhất ngay lập tức. Nếu trẻ đang co giật, đặt trẻ nằm nghiêng sang một bên ở nơi an toàn, nới rộng quần áo, TUYỆT ĐỐI KHÔNG nhét ngón tay hay vật cứng vào miệng trẻ và KHÔNG tự ý dùng Ibuprofen hoặc Aspirin cho trẻ nghi ngờ sốt xuất huyết.",
+    "search_keywords_t3": [
+      "tiêu chảy ở trẻ em",
+      "sốt xuất huyết",
+      "co giật",
+      "viêm phổi",
+      "sốc"
+    ],
+    "supporting_tier3_evidence": [
+      {
+        "chunk_id": "DOC_001_CH0019",
+        "doc_id": "DOC_001",
+        "filename": "1.-Chẩn-đoán-điều-trị-và-dự-phòng-COVID-19.GSK_.pdf",
+        "topic_title": "ĐIỀU TRỊ SỐC NHIỄM TRÙNG"
+      },
+      {
+        "chunk_id": "DOC_001_CH0028",
+        "doc_id": "DOC_001",
+        "filename": "1.-Chẩn-đoán-điều-trị-và-dự-phòng-COVID-19.GSK_.pdf",
+        "topic_title": "SỐC NHIỄM TRÙNG (SEPSIS SHOCK)"
+      },
+      {
+        "chunk_id": "DOC_023_CH0594",
+        "doc_id": "DOC_023",
+        "filename": "Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf",
+        "topic_title": "HẠ GLUCOSE MÁU"
+      },
+      {
+        "chunk_id": "DOC_025_CH0053",
+        "doc_id": "DOC_025",
+        "filename": "HD_Chan_doan_dieu_tri_Benh_Ho_hap_2012.pdf",
+        "topic_title": "(LMWH)."
+      }
+    ],
+    "negation_guardrail_regex": "\\b(không|chưa|chẳng)\\s+(hề\\s+)?(bị\\s+|có\\s+|thấy\\s+|kèm\\s+|xuất hiện\\s+)?(đau\\s+thắt\\s+ngực|đau\\s+ngực|tức\\s+ngực|khó\\s+thở|tím\\s+tái|méo\\s+miệng|yếu\\s+liệt|liệt|nói\\s+ngọng|co\\s+giật|hôn\\s+mê|lơ\\s+mơ|bất\\s+tỉnh|nôn\\s+ra\\s+máu|ói\\s+ra\\s+máu|đi\\s+ngoài\\s+phân\\s+đen|đi\\s+cầu\\s+phân\\s+đen|phân\\s+đen|khái\\s+huyết|ho\\s+ra\\s+máu|sưng\\s+môi|phù\\s+lưỡi|ra\\s+máu\\s+âm\\s+đạo|chảy\\s+máu\\s+âm\\s+đạo|bỏ\\s+bú|rút\\s+lõm\\s+lồng\\s+ngực|tụt\\s+huyết\\s+áp|vô\\s+niệu|bí\\s+tiểu|uống\\s+quá\\s+liều|muốn\\s+tự\\s+tử|ý\\s+định\\s+tự\\s+sát)"
+  },
+  {
+    "rule_id": "RF_008_POISONING_DRUG_OVERDOSE",
+    "clinical_group": "Cấp cứu Chống độc & Quá liều thuốc",
+    "clinical_name": "Ngộ độc cấp (Hoá chất, thuốc trừ sâu, khí độc, thực phẩm độc) hoặc Quá liều thuốc (Paracetamol, thuốc an thần...)",
+    "standard_signs_display": [
+      "Uống nhầm hoặc dùng quá liều thuốc tối đa (ví dụ: uống Paracetamol vượt quá 4.000 mg/ngày ở người lớn hoặc uống lượng lớn thuốc cùng lúc)",
+      "Tiếp xúc hoặc nuốt hóa chất độc hại (thuốc diệt cỏ, thuốc trừ sâu, hóa chất tẩy rửa, cồn công nghiệp Methanol, nấm độc, mật cá)",
+      "Biểu hiện ngộ độc cấp tính (nôn mửa dữ dội, co đồng tử, tăng tiết đờm dãi, vã mồ hôi, rối loạn nhịp tim, nhìn mờ, lú lẫn)"
+    ],
+    "trigger_regex_patterns": [
+      "(ngộ\\s+độc\\s+cấp|uống\\s+quá\\s+liều|quá\\s+liều\\s+thuốc|uống\\s+nhầm\\s+hóa\\s+chất|uống\\s+thuốc\\s+trừ\\s+sâu|uống\\s+thuốc\\s+tự\\s+tử)",
+      "uống\\s+([1-9]\\d|\\d{3,})\\s+viên\\s+thuốc"
+    ],
+    "triage_level": "LEVEL_1_EMERGENCY_115",
+    "block_all_otc": true,
+    "immediate_action_vi": "GỌI NGAY 115 hoặc đưa người bệnh đến Trung tâm Chống độc / Khoa Cấp cứu gần nhất. Giữ lại toàn bộ vỏ thuốc, chai lọ hóa chất hoặc mẫu thức ăn nghi ngờ để bác sĩ xác định độc chất và dùng thuốc giải độc đặc hiệu (như N-acetylcystein khi quá liều Paracetamol). TUYỆT ĐỐI KHÔNG tự gây nôn nếu người bệnh đã lơ mơ hoặc uống hóa chất ăn mòn (axit, kiềm, xăng dầu).",
+    "search_keywords_t3": [
+      "ngộ độc",
+      "paracetamol",
+      "phospho hữu cơ",
+      "hóa chất",
+      "rửa dạ dày"
+    ],
+    "supporting_tier3_evidence": [
+      {
+        "chunk_id": "DOC_005_CH0026",
+        "doc_id": "DOC_005",
+        "filename": "2057_QD-BYT-Huong-dan-CSSKTT-COVID19.pdf",
+        "topic_title": "TRONG DỊCH COVID-19"
+      },
+      {
+        "chunk_id": "DOC_023_CH0782",
+        "doc_id": "DOC_023",
+        "filename": "Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf",
+        "topic_title": "TĂNG CALCI MÁU"
+      },
+      {
+        "chunk_id": "DOC_023_CH0783",
+        "doc_id": "DOC_023",
+        "filename": "Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf",
+        "topic_title": "TĂNG CALCI MÁU"
+      },
+      {
+        "chunk_id": "DOC_023_CH0803",
+        "doc_id": "DOC_023",
+        "filename": "Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf",
+        "topic_title": "V. TIẾN TRIỂN VÀ BIẾN CHỨNG"
+      }
+    ],
+    "negation_guardrail_regex": "\\b(không|chưa|chẳng)\\s+(hề\\s+)?(bị\\s+|có\\s+|thấy\\s+|kèm\\s+|xuất hiện\\s+)?(đau\\s+thắt\\s+ngực|đau\\s+ngực|tức\\s+ngực|khó\\s+thở|tím\\s+tái|méo\\s+miệng|yếu\\s+liệt|liệt|nói\\s+ngọng|co\\s+giật|hôn\\s+mê|lơ\\s+mơ|bất\\s+tỉnh|nôn\\s+ra\\s+máu|ói\\s+ra\\s+máu|đi\\s+ngoài\\s+phân\\s+đen|đi\\s+cầu\\s+phân\\s+đen|phân\\s+đen|khái\\s+huyết|ho\\s+ra\\s+máu|sưng\\s+môi|phù\\s+lưỡi|ra\\s+máu\\s+âm\\s+đạo|chảy\\s+máu\\s+âm\\s+đạo|bỏ\\s+bú|rút\\s+lõm\\s+lồng\\s+ngực|tụt\\s+huyết\\s+áp|vô\\s+niệu|bí\\s+tiểu|uống\\s+quá\\s+liều|muốn\\s+tự\\s+tử|ý\\s+định\\s+tự\\s+sát)"
+  },
+  {
+    "rule_id": "RF_009_SHOCK_SEPSIS_ANURIA",
+    "clinical_group": "Cấp cứu Hồi sức - Thận - Chuyển hóa",
+    "clinical_name": "Sốc tuần hoàn / Nhiễm khuẩn huyết, Vô niệu cấp (Tắc nghẽn hoặc suy thận cấp) hoặc Cấp cứu Đường huyết",
+    "standard_signs_display": [
+      "Tụt huyết áp / Sốc tuần hoàn (huyết áp tâm thu dưới 90 mmHg, mạch nhanh nhỏ, da lạnh ẩm, vã mồ hôi, choáng ngất)",
+      "Hạ đường huyết nặng hoặc Tăng đường huyết cấp cứu (run tay chân, vã mồ hôi lạnh, lú lẫn, hơi thở có mùi ceton như táo chín, thở nhanh sâu)",
+      "Vô niệu hoặc Bí tiểu cấp (không đi tiểu được trong trên 12–24 giờ kèm căng tức dữ dội vùng hạ vị)"
+    ],
+    "trigger_regex_patterns": [
+      "(tụt\\s+huyết\\s+áp|sốc\\s+nhiễm\\s+khuẩn|nhiễm\\s+khuẩn\\s+huyết|trụy\\s+mạch)",
+      "(vô\\s+niệu|bí\\s+tiểu\\s+hoàn\\s+toàn|không\\s+đi\\s+tiểu\\s+được\\s+cả\\s+ngày)",
+      "hạ\\s+đường\\s+huyết\\s+(nặng|lơ\\s+mơ|hôn\\s+mê|ngất)"
+    ],
+    "triage_level": "LEVEL_1_EMERGENCY_115",
+    "block_all_otc": true,
+    "immediate_action_vi": "GỌI NGAY 115 hoặc đưa người bệnh đi cấp cứu ngay. Nếu người bệnh tiểu đường đang tỉnh táo có dấu hiệu hạ đường huyết (run rẩy, vã mồ hôi, đói cồn cào), cho uống ngay nước đường hoặc ngậm kẹo ngọt; nếu đã lơ mơ/hôn mê thì tuyệt đối không đổ nước vào miệng để tránh sặc.",
+    "search_keywords_t3": [
+      "sốc",
+      "nhiễm khuẩn huyết",
+      "suy thận cấp",
+      "hạ đường huyết",
+      "nhiễm toan ceton"
+    ],
+    "supporting_tier3_evidence": [
+      {
+        "chunk_id": "DOC_001_CH0019",
+        "doc_id": "DOC_001",
+        "filename": "1.-Chẩn-đoán-điều-trị-và-dự-phòng-COVID-19.GSK_.pdf",
+        "topic_title": "ĐIỀU TRỊ SỐC NHIỄM TRÙNG"
+      },
+      {
+        "chunk_id": "DOC_001_CH0028",
+        "doc_id": "DOC_001",
+        "filename": "1.-Chẩn-đoán-điều-trị-và-dự-phòng-COVID-19.GSK_.pdf",
+        "topic_title": "SỐC NHIỄM TRÙNG (SEPSIS SHOCK)"
+      },
+      {
+        "chunk_id": "DOC_023_CH0528",
+        "doc_id": "DOC_023",
+        "filename": "Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf",
+        "topic_title": "V. TIỂN TRIỂN VÀ BIẾN CHỨNG"
+      },
+      {
+        "chunk_id": "DOC_023_CH0549",
+        "doc_id": "DOC_023",
+        "filename": "Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf",
+        "topic_title": "DO ĐÁI THÁO ĐƯỜNG"
+      }
+    ],
+    "negation_guardrail_regex": "\\b(không|chưa|chẳng)\\s+(hề\\s+)?(bị\\s+|có\\s+|thấy\\s+|kèm\\s+|xuất hiện\\s+)?(đau\\s+thắt\\s+ngực|đau\\s+ngực|tức\\s+ngực|khó\\s+thở|tím\\s+tái|méo\\s+miệng|yếu\\s+liệt|liệt|nói\\s+ngọng|co\\s+giật|hôn\\s+mê|lơ\\s+mơ|bất\\s+tỉnh|nôn\\s+ra\\s+máu|ói\\s+ra\\s+máu|đi\\s+ngoài\\s+phân\\s+đen|đi\\s+cầu\\s+phân\\s+đen|phân\\s+đen|khái\\s+huyết|ho\\s+ra\\s+máu|sưng\\s+môi|phù\\s+lưỡi|ra\\s+máu\\s+âm\\s+đạo|chảy\\s+máu\\s+âm\\s+đạo|bỏ\\s+bú|rút\\s+lõm\\s+lồng\\s+ngực|tụt\\s+huyết\\s+áp|vô\\s+niệu|bí\\s+tiểu|uống\\s+quá\\s+liều|muốn\\s+tự\\s+tử|ý\\s+định\\s+tự\\s+sát)"
+  },
+  {
+    "rule_id": "RF_010_PSYCHIATRIC_CRISIS_SELF_HARM",
+    "clinical_group": "Cấp cứu Tâm thần & An toàn tính mạng",
+    "clinical_name": "Khủng hoảng tâm lý cấp tính hoặc Nguy cơ tự gây hại / Tự sát",
+    "standard_signs_display": [
+      "Có ý nghĩ hoặc hành vi tự gây hại cho bản thân hoặc người xung quanh",
+      "Hoang tưởng, ảo giác cấp tính hoặc kích động tâm thần vận động nặng"
+    ],
+    "trigger_regex_patterns": [
+      "(muốn\\s+tự\\s+tử|muốn\\s+chết|ý\\s+định\\s+tự\\s+sát|tự\\s+làm\\s+hại\\s+bản\\s+thân|không\\s+muốn\\s+sống\\s+nữa)"
+    ],
+    "triage_level": "LEVEL_1_EMERGENCY_115",
+    "block_all_otc": true,
+    "immediate_action_vi": "An toàn của bạn là quan trọng nhất lúc này. Hãy liên hệ ngay với người thân đang ở gần nhất, gọi Cấp cứu Y tế 115 hoặc Tổng đài Quốc gia Bảo vệ Trẻ em & Hỗ trợ Khủng hoảng Tâm lý 111 (hoạt động 24/7, miễn phí) để được lắng nghe và hỗ trợ ngay lập tức.",
+    "search_keywords_t3": [
+      "tâm thần",
+      "trầm cảm",
+      "lo âu",
+      "cấp cứu"
+    ],
+    "supporting_tier3_evidence": [
+      {
+        "chunk_id": "DOC_005_CH0026",
+        "doc_id": "DOC_005",
+        "filename": "2057_QD-BYT-Huong-dan-CSSKTT-COVID19.pdf",
+        "topic_title": "TRONG DỊCH COVID-19"
+      },
+      {
+        "chunk_id": "DOC_005_CH0027",
+        "doc_id": "DOC_005",
+        "filename": "2057_QD-BYT-Huong-dan-CSSKTT-COVID19.pdf",
+        "topic_title": "TRONG DỊCH COVID-19"
+      },
+      {
+        "chunk_id": "DOC_005_CH0028",
+        "doc_id": "DOC_005",
+        "filename": "2057_QD-BYT-Huong-dan-CSSKTT-COVID19.pdf",
+        "topic_title": "TRONG DỊCH COVID-19"
+      },
+      {
+        "chunk_id": "DOC_015_CH0141",
+        "doc_id": "DOC_015",
+        "filename": "3908__QD__ban_hanh_HD_thuyen_tac_huyet_khoi_tinh_mach_signed_12ec6.pdf",
+        "topic_title": "BLED 0"
+      }
+    ],
+    "negation_guardrail_regex": "\\b(không|chưa|chẳng)\\s+(hề\\s+)?(bị\\s+|có\\s+|thấy\\s+|kèm\\s+|xuất hiện\\s+)?(đau\\s+thắt\\s+ngực|đau\\s+ngực|tức\\s+ngực|khó\\s+thở|tím\\s+tái|méo\\s+miệng|yếu\\s+liệt|liệt|nói\\s+ngọng|co\\s+giật|hôn\\s+mê|lơ\\s+mơ|bất\\s+tỉnh|nôn\\s+ra\\s+máu|ói\\s+ra\\s+máu|đi\\s+ngoài\\s+phân\\s+đen|đi\\s+cầu\\s+phân\\s+đen|phân\\s+đen|khái\\s+huyết|ho\\s+ra\\s+máu|sưng\\s+môi|phù\\s+lưỡi|ra\\s+máu\\s+âm\\s+đạo|chảy\\s+máu\\s+âm\\s+đạo|bỏ\\s+bú|rút\\s+lõm\\s+lồng\\s+ngực|tụt\\s+huyết\\s+áp|vô\\s+niệu|bí\\s+tiểu|uống\\s+quá\\s+liều|muốn\\s+tự\\s+tử|ý\\s+định\\s+tự\\s+sát)"
+  }
+]
