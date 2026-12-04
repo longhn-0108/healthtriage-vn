@@ -3,6 +3,7 @@ from typing import List, Dict, Any, Optional
 
 from src.config import (
     DEFAULT_EMBEDDING_KEY,
+    EMBEDDING_MODELS_CONFIG,
     RERANKER_MODEL_NAME,
     DEFAULT_TOP_K,
     DEFAULT_CANDIDATE_POOL,
@@ -45,9 +46,12 @@ class MedicalHybridRetriever:
         self.faiss_index = self.vector_store.faiss_index
         self.bm25 = self.vector_store.bm25
 
+        resolved_custom_path = custom_embedding_model_path or (
+            None if model_key in EMBEDDING_MODELS_CONFIG else manifest_model
+        )
         self.emb_manager = EmbeddingModelManager(
             model_key=model_key,
-            custom_model_path=custom_embedding_model_path or manifest_model,
+            custom_model_path=resolved_custom_path,
             device=device,
         )
         # Đồng bộ query_prefix từ manifest nếu có

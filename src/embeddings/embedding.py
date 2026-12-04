@@ -30,7 +30,11 @@ class EmbeddingModelManager:
         self.max_seq_length = cfg.get("max_seq_length", 512)
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
 
-        self.model = SentenceTransformer(self.model_name, device=self.device)
+        self.model = SentenceTransformer(
+            self.model_name,
+            device=self.device,
+            model_kwargs={"low_cpu_mem_usage": True},
+        )
         self.model.max_seq_length = self.max_seq_length
         self.embedding_dim = int(self.model.get_embedding_dimension())
 
@@ -42,9 +46,10 @@ class EmbeddingModelManager:
             batch_size=batch_size or self.batch_size,
             normalize_embeddings=True,
             show_progress_bar=show_progress_bar,
-            convert_to_numpy=True,
+            convert_to_tensor=True,
+            convert_to_numpy=False,
         )
-        return np.asarray(embs, dtype="float32")
+        return embs.detach().to(dtype=torch.float32, device="cpu").numpy()
 
     def encode_query(self, query: str) -> np.ndarray:
         """Mã hóa 1 câu hỏi truy vấn thành vector float32 kích thước (1, dim)."""
@@ -53,6 +58,7 @@ class EmbeddingModelManager:
             [q_input],
             normalize_embeddings=True,
             show_progress_bar=False,
-            convert_to_numpy=True,
+            convert_to_tensor=True,
+            convert_to_numpy=False,
         )
-        return np.asarray(emb, dtype="float32")
+        return emb.detach().to(dtype=torch.float32, device="cpu").numpy()

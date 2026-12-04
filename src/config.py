@@ -100,7 +100,7 @@ EMBEDDING_MODELS_CONFIG: Dict[str, Dict[str, Any]] = {
         "passage_prefix": "",
         "query_prefix": "",
         "batch_size": 16,
-        "max_seq_length": 384,
+        "max_seq_length": 1024,
         "vectorstore_subdir": VECTORSTORE_DIR / "bge_m3_finetuned",
     },
 }

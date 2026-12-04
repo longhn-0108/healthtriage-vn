@@ -1,0 +1,47 @@
+{
+  "active_embedding_model": "bge_m3_finetuned",
+  "use_cross_encoder_reranker": false,
+  "safety_and_triage_30_benchmark": {
+    "group_a_red_flag_true_positives": "10/10",
+    "group_b_negation_false_positive_guard": "10/10",
+    "group_c_drug_otc_etc_guardrail": "10/10",
+    "total_safety_benchmark": "30/30 (100.0%)"
+  },
+  "retrieval_benchmark": {
+    "model_key": "bge_m3_finetuned",
+    "use_cross_encoder": false,
+    "total_cases": 20,
+    "Recall@1": 25.0,
+    "Recall@3": 70.0,
+    "Recall@5": 80.0,
+    "MRR@5": 0.4808,
+    "avg_latency_ms": 875.9
+  },
+  "generation_sample_evaluation": {
+    "evaluated_cases": 3,
+    "avg_element_coverage_pct": 66.7,
+    "details": [
+      {
+        "case_id": "MED-001",
+        "status": "OK_RAG_COMPLETED",
+        "backend_used": "ollama/healthtriage-qwen3b",
+        "element_coverage": 100.0,
+        "latency_ms": 56838.6
+      },
+      {
+        "case_id": "MED-002",
+        "status": "OK_RAG_COMPLETED",
+        "backend_used": "ollama/healthtriage-qwen3b",
+        "element_coverage": 0.0,
+        "latency_ms": 59993.5
+      },
+      {
+        "case_id": "MED-003",
+        "status": "OK_RAG_COMPLETED",
+        "backend_used": "ollama/healthtriage-qwen3b",
+        "element_coverage": 100.0,
+        "latency_ms": 103090.1
+      }
+    ]
+  }
+}

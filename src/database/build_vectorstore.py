@@ -32,6 +32,14 @@ def build_vectorstore_for_model(model_key: str = DEFAULT_EMBEDDING_KEY) -> None:
     print(f"  + Nguồn Model : {cfg['model_name']}")
     print(f"  + Thư mục lưu : {store.store_dir}")
 
+    # Tải model TRƯỚC khi đọc JSON lớn để tránh phân mảnh bộ nhớ ảo trên Windows (os error 1455)
+    import gc
+    gc.collect()
+    t0 = time.perf_counter()
+    emb_manager = EmbeddingModelManager(model_key=model_key)
+    load_sec = time.perf_counter() - t0
+    print(f"  + Đã tải model ({emb_manager.embedding_dim} chiều) trong {load_sec:.1f}s. Đang nạp chunks...")
+
     with open(TIER3_CHUNKS_JSON, "r", encoding="utf-8") as f:
         raw_chunks = json.load(f)
 
@@ -57,11 +65,9 @@ def build_vectorstore_for_model(model_key: str = DEFAULT_EMBEDDING_KEY) -> None:
             "mentioned_otc_drugs": c["safety_metadata"]["mentioned_otc_drugs"],
             "mentioned_etc_drugs": c["safety_metadata"]["mentioned_etc_drugs"],
         })
-
-    t0 = time.perf_counter()
-    emb_manager = EmbeddingModelManager(model_key=model_key)
-    load_sec = time.perf_counter() - t0
-    print(f"  + Đã tải model ({emb_manager.embedding_dim} chiều) trong {load_sec:.1f}s. Đang chạy Encode {len(texts_to_encode):,} chunks...")
+    del raw_chunks
+    gc.collect()
+    print(f"  + Đang chạy Encode {len(texts_to_encode):,} chunks...")
 
     t1 = time.perf_counter()
     embeddings = emb_manager.encode_passages(texts_to_encode, show_progress_bar=True)

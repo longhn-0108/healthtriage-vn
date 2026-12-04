@@ -102,11 +102,12 @@ class MedicalLLMGenerator:
                 "repeat_penalty": 1.05,
                 "repeat_last_n": 64,
                 "num_predict": self.max_new_tokens,
-                "num_ctx": 2048,
+                "num_ctx": 4096,
             },
         }
         resp = requests.post(f"{LLM_OLLAMA_BASE_URL}/api/chat", json=payload, timeout=120)
-        resp.raise_for_status()
+        if not resp.ok:
+            raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:300]}")
         data = resp.json()
         raw = data.get("message", {}).get("content", "").strip()
         return self._sanitize_cjk_leakage(self._clean_repetition_loop(raw))
@@ -124,13 +125,14 @@ class MedicalLLMGenerator:
                 "repeat_penalty": 1.05,
                 "repeat_last_n": 64,
                 "num_predict": self.max_new_tokens,
-                "num_ctx": 2048,
+                "num_ctx": 4096,
             },
         }
         line_buf = ""
         seen_lines = {}
         with requests.post(f"{LLM_OLLAMA_BASE_URL}/api/chat", json=payload, stream=True, timeout=120) as resp:
-            resp.raise_for_status()
+            if not resp.ok:
+                raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:300]}")
             for line in resp.iter_lines():
                 if not line:
                     continue
