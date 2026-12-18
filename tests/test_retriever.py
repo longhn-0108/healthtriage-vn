@@ -6,7 +6,10 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.generation.dose_verifier import verify_generated_doses
+from src.retrieval.clinical_safety import smart_extract_clinical_section
 from src.retrieval.query_processor import QueryProcessor
+from src.retrieval.reranker import compute_causal_relevance_score
 from src.retrieval.retriever import MedicalHybridRetriever
 
 
@@ -26,15 +29,77 @@ class TestQueryProcessorAndRetriever(unittest.TestCase):
         res = self.qp.check_red_flags("Mình bị đau đầu nhẹ do thiếu ngủ, không sốt, không co giật, không méo miệng.")
         self.assertFalse(res["is_emergency"])
 
-    def test_tier2_drug_otc_vs_etc(self):
-        d_otc = self.qp.detect_and_check_drugs("Cho hỏi liều dùng Paracetamol khi bị sốt nhẹ?")
+    def test_negex_scope_does_not_drop_affirmative_emergency(self):
+        res1 = self.qp.check_red_flags("Tôi không chỉ đau ngực mà còn khó thở dữ dội.")
+        self.assertTrue(res1["is_emergency"])
+        res2 = self.qp.check_red_flags("Mình không sốt, không ho nhưng đột ngột méo miệng và nói ngọng.")
+        self.assertTrue(res2["is_emergency"])
+
+    def test_tier2_drug_otc_vs_etc_and_brand_aliases(self):
+        d_otc = self.qp.detect_and_check_drugs("Cho hỏi liều dùng Panadol khi bị sốt nhẹ?")
         self.assertTrue(d_otc["has_otc_drug"])
         self.assertFalse(d_otc["has_etc_drug"])
 
-        d_etc = self.qp.detect_and_check_drugs("Tôi tự mua thuốc Dexamethason uống trị đau khớp được không?")
+        d_etc = self.qp.detect_and_check_drugs("Tôi tự mua thuốc Augmentin uống trị đau họng được không?")
         self.assertTrue(d_etc["has_etc_drug"])
 
+    def test_double_dosing_detection(self):
+        res = self.qp.detect_and_check_drugs("Tôi uống Panadol chung với Efferalgan cùng lúc có sao không?")
+        self.assertTrue(res["has_double_dosing"])
+        self.assertGreaterEqual(len(res["double_dosing_warnings"]), 1)
+
+    def test_profile_aware_nsaid_contraindication(self):
+        prof = {"age": 28, "gender": "Nữ", "pregnancy_status": "Đang mang thai 30 tuần"}
+        res = self.qp.detect_and_check_drugs("Đau đầu nhẹ uống Ibuprofen được không?", user_profile=prof)
+        self.assertGreaterEqual(len(res["profile_safety_warnings"]), 1)
+
+    def test_chitchat_gating_and_bodhi_clarification(self):
+        c1 = self.qp.process_query("Cảm ơn bạn nhiều!")
+        self.assertTrue(c1["is_chitchat"])
+        c2 = self.qp.process_query("Tôi bị đau bụng")
+        self.assertTrue(c2["opqrst_clarification"]["needs_clarification"])
+
+    def test_medcot_causal_relevance_scoring(self):
+        causal_txt = "Metformin chống chỉ định khi eGFR < 30 mL/phút vì gây ra nguy cơ toan acid lactic nặng; giảm liều khi eGFR 30-45."
+        plain_txt = "Hôm nay thời tiết mát mẻ và người bệnh nên nghỉ ngơi điều độ."
+        self.assertGreater(compute_causal_relevance_score(causal_txt), compute_causal_relevance_score(plain_txt))
+
+    def test_informational_definition_does_not_false_trigger_115(self):
+        for q in ("đau thắt ngực là gì", "đột quỵ là gì", "suy hô hấp có nghĩa là gì"):
+            self.assertFalse(self.qp.check_red_flags(q)["is_emergency"])
+
+    def test_clinical_safety_allergy_and_interaction(self):
+        qa_allergy = self.qp.process_query("Tôi bị dị ứng penicillin, uống amoxicillin được không?")
+        self.assertTrue(qa_allergy["clinical_safety"]["has_critical_warning"])
+        codes_a = [w["code"] for w in qa_allergy["clinical_safety"]["warnings"]]
+        self.assertTrue(any("ALLERGY_DIRECT_beta_lactam" in c for c in codes_a))
+
+        qa_inter = self.qp.process_query("Tôi uống ibuprofen với aspirin cùng lúc được không?")
+        self.assertTrue(qa_inter["clinical_safety"]["has_critical_warning"])
+        codes_i = [w["code"] for w in qa_inter["clinical_safety"]["warnings"]]
+        self.assertIn("INTERACTION_DUPLICATE_NSAID", codes_i)
+
+    def test_dose_verifier_unit_conversion_and_hallucination_flag(self):
+        chunks = [{"content": "Người lớn uống 500 mg mỗi 6 giờ, tổng liều tối đa không quá 4000 mg/ngày."}]
+        ok = verify_generated_doses("Tham khảo liều 500 mg, tối đa 4 g/ngày.", chunks, [])
+        self.assertTrue(ok["verified"])
+        bad = verify_generated_doses("Người lớn uống ngay 2500 mg mỗi lần.", chunks, [])
+        self.assertFalse(bad["verified"])
+        self.assertIn("2500 mg", bad["unverified_doses"])
+
+    def test_smart_extract_and_evidence_gate(self):
+        long_txt = ("Mô tả dược lực học dài. " * 20) + "Liều người lớn 500 mg mỗi 4–6 giờ, tối đa 4 g/ngày."
+        ext = smart_extract_clinical_section(long_txt, max_chars=220)
+        self.assertIn("tối đa 4 g/ngày", ext)
+        low_ev = MedicalHybridRetriever.evaluate_evidence_sufficiency(
+            [{"chunk_id": "C1", "dense_score": 0.2, "final_score": 0.22}],
+            {"drug_check": {"mentioned_drugs": []}},
+        )
+        self.assertFalse(low_ev["has_sufficient_evidence"])
+
     def test_hybrid_search_returns_relevant_chunks(self):
+        if not self.retriever.vector_store.exists():
+            self.skipTest("Chưa có vectorstore/e5_base (chạy: python src/database/build_vectorstore.py --model-key e5_base)")
         hits = self.retriever.search_hybrid(
             query="dấu hiệu cảnh báo sốt xuất huyết Dengue cần nhập viện",
             top_k=3,

@@ -1,11 +1,13 @@
 import json
 import os
 import sys
+import threading
 import time
+from collections import defaultdict
 from pathlib import Path
-from typing import Optional
+from typing import Any, Dict, List, Optional
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -23,7 +25,8 @@ from src.config import (
     TIER3_CHUNKS_JSON,
     VECTORSTORE_DIR,
 )
-from src.pipeline import HealthTriageRAGPipeline
+from src.pipeline import HealthTriageRAGPipeline, verify_numeric_grounding
+from src.retrieval.query_processor import BRAND_TO_GENERIC_ALIASES
 from app.storage import (
     get_overview_stats,
     get_user,
@@ -44,6 +47,9 @@ if STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 _pipeline_instance: Optional[HealthTriageRAGPipeline] = None
+_INDEX_LOCK = threading.Lock()
+_ADMIN_FAIL_LOG: Dict[str, List[float]] = defaultdict(list)
+_MAX_PDF_BYTES = 20 * 1024 * 1024  # 20 MB
 
 ROUTE_SCOPE_VI = {
     "ORAL_OR_EXTERNAL_OTC": "Thuốc không kê đơn (đường uống hoặc dùng ngoài)",
@@ -71,6 +77,13 @@ class ChatRequest(BaseModel):
     query: str
     top_k: int = 3
     user_id: Optional[str] = None
+    history: Optional[List[Dict[str, str]]] = None
+    only_patient_safe: bool = True
+
+
+class SoapSummaryRequest(BaseModel):
+    user_id: Optional[str] = None
+    history: List[Dict[str, str]] = []
 
 
 class UserProfileRequest(BaseModel):
@@ -181,12 +194,31 @@ def api_chat(req: ChatRequest):
 
 @app.post("/api/chat/stream")
 def api_chat_stream(req: ChatRequest):
-    """Streaming SSE endpoint: giữ nguyên top_k=3 để không đánh đổi độ chính xác của LLM."""
+    """Streaming SSE endpoint (HealthTriage AI v2): Profile-first, Gating, Double-Dosing, Multi-turn H_patient, Patient-Safe."""
     pipeline = get_pipeline()
     t0 = time.perf_counter()
 
     def event_gen():
-        q_analysis = pipeline.query_processor.process_query(req.query)
+        # Nạp hồ sơ sức khỏe TRƯỚC khi chạy Guardrails & Retrieval (tránh phạt oan Sản/Nhi & kích hoạt chặn NSAIDs)
+        user_prof = get_user(req.user_id) if req.user_id else None
+        q_analysis = pipeline.query_processor.process_query(req.query, user_profile=user_prof)
+
+        # Tầng 0: Rule-based Gating (MRD-RAG) cho câu chào hỏi / cảm ơn ngắn
+        if q_analysis.get("is_chitchat"):
+            init_payload = {
+                "type": "meta",
+                "status": "STREAMING",
+                "query_analysis": {"drug_check": {"mentioned_drugs": [], "double_dosing_warnings": [], "profile_safety_warnings": []}},
+                "retrieved_chunks": [],
+            }
+            yield f"data: {json.dumps(init_payload, ensure_ascii=False)}\n\n"
+            reply = pipeline.prompt_builder.format_chitchat_response(req.query)
+            yield f"data: {json.dumps({'type': 'token', 'token': reply}, ensure_ascii=False)}\n\n"
+            lat_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+            log_id = log_chat_turn(req.user_id, req.query, reply, route="CHITCHAT_GATED", citations=[], latency_ms=lat_ms)
+            yield f"data: {json.dumps({'type': 'done', 'backend_used': 'Gating nhanh (0ms)', 'latency_ms': lat_ms, 'log_id': log_id}, ensure_ascii=False)}\n\n"
+            return
+
         if q_analysis["red_flag_check"]["is_emergency"]:
             rf = q_analysis["red_flag_check"]
             ans_em = pipeline.prompt_builder.format_emergency_115_response(rf)
@@ -206,8 +238,8 @@ def api_chat_stream(req: ChatRequest):
             return
 
         import re
-        search_q = q_analysis.get("normalized_query", req.query)
-        q_low = search_q.lower()
+        norm_q = q_analysis.get("normalized_query", req.query)
+        q_low = norm_q.lower()
         has_time_or_trend = bool(re.search(
             r"(hiện nay|hiện tại|mới nhất|gần đây|năm nay|tháng này|tuần này|bây giờ|đang bùng phát|mới có|bán chạy|thông dụng nhất|phổ biến nhất|xu hướng|hot nhất)",
             q_low,
@@ -220,7 +252,7 @@ def api_chat_stream(req: ChatRequest):
             init_payload = {
                 "type": "meta",
                 "status": "STREAMING",
-                "query_analysis": {"drug_check": {"mentioned_drugs": []}},
+                "query_analysis": {"drug_check": {"mentioned_drugs": [], "double_dosing_warnings": [], "profile_safety_warnings": []}},
                 "retrieved_chunks": [],
             }
             yield f"data: {json.dumps(init_payload, ensure_ascii=False)}\n\n"
@@ -246,12 +278,18 @@ def api_chat_stream(req: ChatRequest):
             yield f"data: {json.dumps(done_payload, ensure_ascii=False)}\n\n"
             return
 
-        retrieved_chunks = pipeline.retriever.search_hybrid(
-            query=search_q,
-            top_k=req.top_k,
-            enable_rerank=True,
-            use_cross_encoder=False,
-        )
+        # Tầng 2: Hybrid Retrieval (MRD-RAG Multi-turn H_patient + Colloquial Expansion + Profile-Aware + Patient-Safe)
+        base_search_q = q_analysis.get("retrieval_query") or norm_q
+        search_q = pipeline.build_multiturn_retrieval_query(base_search_q, chat_history=req.history)
+        with _INDEX_LOCK:
+            retrieved_chunks = pipeline.retriever.search_hybrid(
+                query=search_q,
+                top_k=req.top_k,
+                enable_rerank=True,
+                use_cross_encoder=False,
+                only_patient_safe=req.only_patient_safe,
+                user_profile=user_prof,
+            )
         # Bổ sung nhãn tiếng Việt cho thuốc tìm thấy (ẩn enum thô)
         for d in q_analysis.get("drug_check", {}).get("mentioned_drugs", []):
             d["route_scope_vi"] = ROUTE_SCOPE_VI.get(d.get("otc_route_scope", ""), "Theo hướng dẫn dược sĩ/bác sĩ")
@@ -264,8 +302,7 @@ def api_chat_stream(req: ChatRequest):
         }
         yield f"data: {json.dumps(init_payload, ensure_ascii=False)}\n\n"
 
-        # Nếu người dùng đã điền hồ sơ sức khỏe (tuổi, giới tính, thai kỳ, bệnh nền), đính kèm ngữ cảnh gọn cho LLM
-        user_prof = get_user(req.user_id) if req.user_id else None
+        # Ghép ngữ cảnh hồ sơ gọn vào câu hỏi cho LLM
         effective_query = req.query
         if user_prof and not user_prof.get("skipped_profile"):
             p_bits = []
@@ -280,7 +317,12 @@ def api_chat_stream(req: ChatRequest):
             if p_bits:
                 effective_query = f"{req.query} [Hồ sơ người hỏi: {', '.join(p_bits)}]"
 
-        messages = pipeline.prompt_builder.build_rag_messages(effective_query, q_analysis, retrieved_chunks)
+        messages = pipeline.prompt_builder.build_rag_messages(
+            effective_query,
+            q_analysis,
+            retrieved_chunks,
+            chat_history=req.history,
+        )
         full_answer_parts = []
         if pipeline.generator._is_ollama_available():
             try:
@@ -299,11 +341,14 @@ def api_chat_stream(req: ChatRequest):
             yield f"data: {json.dumps({'type': 'token', 'token': fb}, ensure_ascii=False)}\n\n"
             backend_used = "Tra cứu tài liệu gốc"
 
+        full_ans = "".join(full_answer_parts).strip()
+        grounding = verify_numeric_grounding(full_ans, retrieved_chunks, q_analysis)
+
         lat_ms = round((time.perf_counter() - t0) * 1000.0, 1)
         log_id = log_chat_turn(
             req.user_id,
             req.query,
-            "".join(full_answer_parts).strip(),
+            full_ans,
             route="NORMAL_RAG",
             citations=retrieved_chunks,
             latency_ms=lat_ms,
@@ -313,10 +358,90 @@ def api_chat_stream(req: ChatRequest):
             "backend_used": backend_used,
             "latency_ms": lat_ms,
             "log_id": log_id,
+            "numeric_grounding": grounding,
         }
         yield f"data: {json.dumps(done_payload, ensure_ascii=False)}\n\n"
 
     return StreamingResponse(event_gen(), media_type="text/event-stream")
+
+
+@app.post("/api/session/soap")
+def api_session_soap(req: SoapSummaryRequest):
+    """Xuất Phiếu Tóm tắt Bệnh sử chuẩn SOAP (RAGMed & Proposal GĐ2) hỗ trợ người bệnh mang đi khám bác sĩ/dược sĩ."""
+    pipeline = get_pipeline()
+    user_prof = get_user(req.user_id) if req.user_id else None
+    user_msgs = [h.get("content", "").strip() for h in req.history if h.get("role") == "user" and h.get("content", "").strip()]
+    if not user_msgs:
+        raise HTTPException(status_code=400, detail="Chưa có nội dung hội thoại để lập phiếu tóm tắt SOAP.")
+
+    combined_narrative = " ; ".join(user_msgs)
+    q_analysis = pipeline.query_processor.process_query(combined_narrative, user_profile=user_prof)
+    triage = q_analysis.get("triage_scenario", {})
+    drug_check = q_analysis.get("drug_check", {})
+
+    # S — Subjective
+    subj_lines = [f"- Lượt {i}: {m}" for i, m in enumerate(user_msgs, 1)]
+    subjective = "\n".join(subj_lines)
+
+    # O — Objective (Hồ sơ & thuốc đã đề cập)
+    obj_bits = []
+    if user_prof and not user_prof.get("skipped_profile"):
+        if user_prof.get("full_name"):
+            obj_bits.append(f"Họ tên: {user_prof['full_name']}")
+        if user_prof.get("age"):
+            obj_bits.append(f"Tuổi: {user_prof['age']}")
+        if user_prof.get("gender"):
+            obj_bits.append(f"Giới tính: {user_prof['gender']}")
+        if user_prof.get("pregnancy_status") and user_prof["pregnancy_status"] != "Không":
+            obj_bits.append(f"Thai kỳ/Cho con bú: {user_prof['pregnancy_status']}")
+        if user_prof.get("underlying_conditions"):
+            obj_bits.append(f"Bệnh nền/Dị ứng: {user_prof['underlying_conditions']}")
+    if not obj_bits:
+        obj_bits.append("Người bệnh chưa cung cấp hồ sơ nhân khẩu học/bệnh nền.")
+
+    mentioned_drugs = drug_check.get("mentioned_drugs", [])
+    if mentioned_drugs:
+        d_list = ", ".join(f"{d['drug_name_vi']} ({d['prescription_status']})" for d in mentioned_drugs)
+        obj_bits.append(f"Thuốc/hoạt chất đã trao đổi: {d_list}")
+    objective = "\n".join(f"- {b}" for b in obj_bits)
+
+    # A — Assessment (Phân tầng nguy cơ & cảnh báo an toàn — KHÔNG chẩn đoán xác định)
+    assess_bits = [
+        f"Nhóm triệu chứng ghi nhận: {triage.get('clinical_symptom_name') or 'Tra cứu y tế tổng quát'}",
+    ]
+    if q_analysis["red_flag_check"]["is_emergency"]:
+        assess_bits.append(f"🚨 PHÁT HIỆN CỜ ĐỎ CẤP CỨU (Mức 1 — 115): {q_analysis['red_flag_check'].get('clinical_name', '')}")
+    for dd in drug_check.get("double_dosing_warnings", []):
+        assess_bits.append(f"🔴 {dd['warning_vi']}")
+    for pw in drug_check.get("profile_safety_warnings", []):
+        assess_bits.append(pw)
+    if drug_check.get("has_etc_drug"):
+        assess_bits.append("⚠️ Có đề cập thuốc kê đơn (ETC) — cần bác sĩ đánh giá trực tiếp trước khi dùng.")
+    assessment = "\n".join(f"- {b}" for b in assess_bits)
+
+    # P — Plan
+    specs = ", ".join(triage.get("referral_specialties", [])[:3]) or "Nội tổng quát"
+    plan_bits = [
+        f"Chuyên khoa đề xuất thăm khám: {specs}",
+        "Mốc theo dõi an toàn: Đi khám ngay nếu triệu chứng không thuyên giảm sau 48–72 giờ hoặc diễn tiến nặng hơn.",
+        "Gọi 115 ngay nếu xuất hiện dấu hiệu cờ đỏ (đau thắt ngực, khó thở, méo miệng/yếu liệt, nôn ra máu, co giật, lơ mơ).",
+    ]
+    plan = "\n".join(f"- {b}" for b in plan_bits)
+
+    soap_markdown = (
+        "### 📋 PHIẾU TÓM TẮT BỆNH SỬ SƠ BỘ (CHUẨN SOAP)\n"
+        "*Tài liệu hỗ trợ người bệnh trao đổi nhanh với Bác sĩ / Dược sĩ — không phải chẩn đoán y khoa.*\n\n"
+        f"**S — Subjective (Triệu chứng & lời khai người bệnh):**\n{subjective}\n\n"
+        f"**O — Objective (Hồ sơ sức khỏe & thuốc liên quan):**\n{objective}\n\n"
+        f"**A — Assessment (Định hướng phân tầng & cảnh báo an toàn):**\n{assessment}\n\n"
+        f"**P — Plan (Hướng xử trí & chuyên khoa đề xuất):**\n{plan}"
+    )
+    return {
+        "soap_markdown": soap_markdown,
+        "has_emergency": q_analysis["red_flag_check"]["is_emergency"],
+        "has_double_dosing": drug_check.get("has_double_dosing", False),
+        "specialties": triage.get("referral_specialties", []),
+    }
 
 
 @app.get("/api/triage/groups")
@@ -329,55 +454,7 @@ def api_emergency_rules():
     return get_pipeline().query_processor.tier5_red_flags
 
 
-# Ánh xạ biệt dược phổ biến tại Việt Nam -> hoạt chất chuẩn trong Dược thư Quốc gia
-BRAND_TO_GENERIC_ALIASES = {
-    "panadol": "paracetamol",
-    "hapacol": "paracetamol",
-    "efferalgan": "paracetamol",
-    "tylenol": "paracetamol",
-    "pamin": "paracetamol",
-    "decolgen": "paracetamol",
-    "tiffy": "paracetamol",
-    "smecta": "diosmectit",
-    "oresol": "oresol",
-    "hydrite": "oresol",
-    "phosphalugel": "nhôm phosphat",
-    "gaviscon": "alginat",
-    "maalox": "nhôm hydroxyd",
-    "yumangel": "almagat",
-    "clarityne": "loratadin",
-    "telfast": "fexofenadin",
-    "aerius": "desloratadin",
-    "zyrtec": "cetirizin",
-    "chlorpheniramin": "clorpheniramin",
-    "augmentin": "amoxicilin",
-    "clamoxyl": "amoxicilin",
-    "zinnat": "cefuroxim",
-    "klacid": "clarithromycin",
-    "zithromax": "azithromycin",
-    "flagyl": "metronidazol",
-    "biseptol": "co-trimoxazol",
-    "voltaren": "diclofenac",
-    "mobic": "meloxicam",
-    "advil": "ibuprofen",
-    "brufen": "ibuprofen",
-    "nurofen": "ibuprofen",
-    "nexium": "esomeprazol",
-    "losec": "omeprazol",
-    "motilium": "domperidon",
-    "imodium": "loperamid",
-    "glucophage": "metformin",
-    "amlor": "amlodipin",
-    "concor": "bisoprolol",
-    "lipitor": "atorvastatin",
-    "crestor": "rosuvastatin",
-    "nizoral": "ketoconazol",
-    "canesten": "clotrimazol",
-    "ventolin": "salbutamol",
-    "acemuc": "acetylcystein",
-    "bisolvon": "bromhexin",
-    "mucosolvan": "ambroxol",
-}
+# BRAND_TO_GENERIC_ALIASES được import dùng chung từ src.retrieval.query_processor
 
 
 @app.get("/api/drugs")
@@ -444,20 +521,29 @@ def api_drugs(
 
 
 @app.post("/api/admin/auth")
-def api_admin_auth(req: AdminLoginRequest):
+def api_admin_auth(req: AdminLoginRequest, request: Request):
+    client_ip = request.client.host if request.client else "local"
+    now = time.time()
+    recent_fails = [ts for ts in _ADMIN_FAIL_LOG[client_ip] if now - ts < 300]
+    _ADMIN_FAIL_LOG[client_ip] = recent_fails
+    if len(recent_fails) >= 10:
+        raise HTTPException(status_code=429, detail="Quá nhiều lần nhập sai. Vui lòng thử lại sau 5 phút.")
     if req.passcode == ADMIN_PASSCODE:
+        _ADMIN_FAIL_LOG[client_ip].clear()
         return {"authenticated": True}
+    _ADMIN_FAIL_LOG[client_ip].append(now)
     raise HTTPException(status_code=401, detail="Mật khẩu quản trị không đúng.")
 
 
-def _require_admin(passcode: str) -> None:
-    if passcode != ADMIN_PASSCODE:
+def _require_admin(passcode: str = "", header_passcode: Optional[str] = None) -> None:
+    token = (header_passcode or passcode or "").strip()
+    if token != ADMIN_PASSCODE:
         raise HTTPException(status_code=401, detail="Yêu cầu đăng nhập quản trị.")
 
 
 @app.get("/api/admin/metrics")
-def api_admin_metrics(passcode: str = ""):
-    _require_admin(passcode)
+def api_admin_metrics(passcode: str = "", x_admin_passcode: Optional[str] = Header(default=None)):
+    _require_admin(passcode, x_admin_passcode)
     init_db()
     pipeline = get_pipeline()
     golden = []
@@ -465,10 +551,15 @@ def api_admin_metrics(passcode: str = ""):
         with open(BENCHMARK_MODEL_JSON, "r", encoding="utf-8") as f:
             golden = json.load(f)
     ft_metrics = {}
-    ft_path = MODELS_DIR / "embeddings" / "e5_base_finetuned" / "finetune_metrics_summary.json"
-    if ft_path.exists():
-        with open(ft_path, "r", encoding="utf-8") as f:
-            ft_metrics = json.load(f)
+    for cand in (
+        MODELS_DIR / "embeddings" / DEFAULT_EMBEDDING_KEY / "finetune_metrics_summary.json",
+        MODELS_DIR / "embeddings" / "bge_m3_finetuned" / "finetune_metrics_summary.json",
+        MODELS_DIR / "embeddings" / "e5_base_finetuned" / "finetune_metrics_summary.json",
+    ):
+        if cand.exists():
+            with open(cand, "r", encoding="utf-8") as f:
+                ft_metrics = json.load(f)
+            break
     return {
         "total_chunks": len(pipeline.retriever.metadata),
         "total_drugs": len(pipeline.query_processor.tier2_monographs),
@@ -479,8 +570,8 @@ def api_admin_metrics(passcode: str = ""):
 
 
 @app.get("/api/admin/users")
-def api_admin_users(passcode: str = "", q: str = "", limit: int = 100):
-    _require_admin(passcode)
+def api_admin_users(passcode: str = "", q: str = "", limit: int = 100, x_admin_passcode: Optional[str] = Header(default=None)):
+    _require_admin(passcode, x_admin_passcode)
     init_db()
     return list_users_with_stats(q=q, limit=limit)
 
@@ -493,15 +584,16 @@ def api_admin_chats(
     feedback: str = "ALL",
     user_id: str = "",
     limit: int = 100,
+    x_admin_passcode: Optional[str] = Header(default=None),
 ):
-    _require_admin(passcode)
+    _require_admin(passcode, x_admin_passcode)
     init_db()
     return list_chat_logs(q=q, route=route, feedback=feedback, user_id=user_id, limit=limit)
 
 
 @app.get("/api/admin/docs")
-def api_admin_docs(passcode: str = "", q: str = ""):
-    _require_admin(passcode)
+def api_admin_docs(passcode: str = "", q: str = "", x_admin_passcode: Optional[str] = Header(default=None)):
+    _require_admin(passcode, x_admin_passcode)
     pipeline = get_pipeline()
     q_low = q.strip().lower()
     grouped = {}
@@ -554,6 +646,7 @@ def api_admin_update_doc(doc_id: str, req: AdminDocUpdateRequest):
         VECTORSTORE_DIR / "e5_base" / "chunks_metadata.json",
         VECTORSTORE_DIR / "e5_base_finetuned" / "chunks_metadata.json",
         VECTORSTORE_DIR / "bge_m3" / "chunks_metadata.json",
+        VECTORSTORE_DIR / "bge_m3_finetuned" / "chunks_metadata.json",
     ]
     for p in json_targets:
         if not p.exists():
@@ -627,12 +720,17 @@ def _append_chunks_incremental(
     new_embs = pipeline.retriever.emb_manager.encode_passages(texts_to_encode, show_progress_bar=False)
     new_embs = np.asarray(new_embs, dtype=np.float32)
 
-    # Cập nhật trực tiếp FAISS index & metadata trên RAM + lưu ra đĩa
-    pipeline.retriever.faiss_index.add(new_embs)
-    pipeline.retriever.metadata.extend(new_records)
-    store = pipeline.retriever.vector_store
-    faiss.write_index(pipeline.retriever.faiss_index, str(store.faiss_path))
-    store.metadata_path.write_text(json.dumps(pipeline.retriever.metadata, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Cập nhật trực tiếp FAISS index, metadata & rebuild BM25 trên RAM + lưu ra đĩa (có khóa đồng bộ)
+    with _INDEX_LOCK:
+        pipeline.retriever.faiss_index.add(new_embs)
+        pipeline.retriever.metadata.extend(new_records)
+        store = pipeline.retriever.vector_store
+        with open(store.faiss_path, "wb") as _ff:
+            _ff.write(faiss.serialize_index(pipeline.retriever.faiss_index).tobytes())
+        store.meta_path.write_text(json.dumps(pipeline.retriever.metadata, ensure_ascii=False, indent=2), encoding="utf-8")
+        store.metadata = pipeline.retriever.metadata
+        store.build_and_save_bm25()
+        pipeline.retriever.bm25 = store.bm25
 
     # Đồng bộ vào tier3_clinical_knowledge_chunks.json để giữ nhất quán
     if TIER3_CHUNKS_JSON.exists():
@@ -688,6 +786,11 @@ def api_admin_upload_pdf(req: AdminDocUploadPdfRequest):
     if not safe_fn.lower().endswith(".pdf"):
         safe_fn += ".pdf"
     pdf_bytes = base64.b64decode(req.pdf_base64)
+    if len(pdf_bytes) > _MAX_PDF_BYTES:
+        raise HTTPException(status_code=413, detail="File PDF vượt quá giới hạn 20 MB.")
+    if not pdf_bytes.startswith(b"%PDF-"):
+        raise HTTPException(status_code=400, detail="File tải lên không đúng định dạng PDF hợp lệ.")
+    DOCS_PDF_DIR.mkdir(parents=True, exist_ok=True)
     out_path = DOCS_PDF_DIR / safe_fn
     out_path.write_bytes(pdf_bytes)
 

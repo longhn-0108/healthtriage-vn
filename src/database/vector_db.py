@@ -69,13 +69,23 @@ class LocalVectorStore:
                 self.manifest = json.load(f)
         with open(self.meta_path, "r", encoding="utf-8") as f:
             self.metadata = json.load(f)
-        self.faiss_index = faiss.read_index(str(self.faiss_path))
+        with open(self.faiss_path, "rb") as f:
+            buf = np.frombuffer(f.read(), dtype=np.uint8)
+        self.faiss_index = faiss.deserialize_index(buf)
 
         if not self.bm25_path.exists():
             self.build_and_save_bm25()
         else:
             with open(self.bm25_path, "rb") as f:
                 self.bm25 = pickle.load(f)
+            # Tự kiểm tra đồng bộ số lượng chunk giữa BM25 và metadata/FAISS (chống silent index misalignment)
+            bm25_size = getattr(self.bm25, "corpus_size", -1)
+            if bm25_size != len(self.metadata):
+                print(
+                    f"[VectorStore] Cảnh báo lệch chỉ mục BM25 ({bm25_size}) != metadata ({len(self.metadata)}). "
+                    "Đang tự động rebuild bm25_index.pkl..."
+                )
+                self.build_and_save_bm25()
 
     def build_and_save_bm25(self) -> Path:
         t0 = time.perf_counter()
@@ -107,7 +117,8 @@ class LocalVectorStore:
         dim = embeddings.shape[1]
         self.faiss_index = faiss.IndexFlatIP(dim)
         self.faiss_index.add(embeddings)
-        faiss.write_index(self.faiss_index, str(self.faiss_path))
+        with open(self.faiss_path, "wb") as f:
+            f.write(faiss.serialize_index(self.faiss_index).tobytes())
 
         self.metadata = metadata_records
         with open(self.meta_path, "w", encoding="utf-8") as f:

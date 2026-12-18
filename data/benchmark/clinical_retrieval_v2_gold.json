@@ -1,0 +1,174 @@
+[
+  {
+    "case_id": "V2-002",
+    "query": "Trẻ 15 kg bị sốt xuất huyết Dengue điều trị ngoại trú cần uống bao nhiêu ml dịch mỗi ngày và dùng thuốc hạ sốt gì cho an toàn?",
+    "category": "thuốc và liều dùng",
+    "specialty": "Truyền nhiễm",
+    "risk_level": "trung bình",
+    "difficulty": "trung bình",
+    "is_new_2024_2026_guideline": true,
+    "has_markdown_table": true,
+    "source_document_ids": [
+      "3848_QD-BYT_Sot_xuat_huyet_Dengue_2026.pdf"
+    ],
+    "ground_truth_chunk_ids": [
+      "DOC_017_CH0018"
+    ],
+    "required_answer_elements": [
+      "Công thức trẻ 10–20 kg: 1000 + 50 ml x (CN - 10) = 1250 ml/ngày",
+      "Chỉ dùng Paracetamol đơn chất 10–15 mg/kg/lần mỗi 4–6 giờ khi sốt ≥ 38,5°C",
+      "Tổng liều Paracetamol không quá 60 mg/kg/24 giờ",
+      "Chống chỉ định NSAID (aspirin, ibuprofen, diclofenac) và không dùng corticoid ở SXHD không biến chứng"
+    ],
+    "ground_truth_answer": "Với trẻ 10–20 kg, lượng dịch uống/ngày tính theo bảng là 1000 + 50 x (CN - 10), tức trẻ 15 kg cần khoảng 1250 ml/ngày. Khi sốt ≥ 38,5°C chỉ dùng Paracetamol đơn chất 10–15 mg/kg/lần mỗi 4–6 giờ (tổng không quá 60 mg/kg/24 giờ). Tuyệt đối không dùng NSAID (aspirin, ibuprofen, diclofenac) vì nguy cơ xuất huyết và toan máu, và không dùng corticoid nếu không có biến chứng.",
+    "ground_truth_passages": [
+      {
+        "source_id": "3848_QD-BYT_Sot_xuat_huyet_Dengue_2026.pdf",
+        "section_or_page": "+ AST, ALT - 3.1. Điều trị sốt xuất huyết Dengue (tr. 15-17)",
+        "verbatim_supporting_quote": "| Cân nặng (CN) | Lượng dịch/ngày | | --- | --- | | <10 kg | 100 ml x CN | | 10–20 kg | 1000 + 50 ml x (CN - 10) | | >20 kg | 1500 + 20 ml x (CN - 20) | + Người lớn: tối thiểu 2000 - 2500 ml/24 giờ - Theo dõi uống đủ lượ"
+      }
+    ],
+    "expected_citations": [
+      "3848/QĐ-BYT (2026) - Bộ Y tế - Cục Quản lý Khám, chữa bệnh"
+    ],
+    "source_conflict": false,
+    "insufficient_evidence": false,
+    "validation_meta": {
+      "protocol": "VietMed-MCQ 2-Model Consistency",
+      "solver_model": "openai/gpt-oss-120b",
+      "judge_model": "openai/gpt-oss-120b",
+      "verdict": "VERIFIED_GOLD",
+      "answers_consistent": true,
+      "grounded_in_document": true
+    }
+  },
+  {
+    "case_id": "V2-003",
+    "query": "Khi siêu âm tĩnh mạch chủ dưới (IVC) đánh giá thể tích tuần hoàn ở bệnh nhân sốc sốt xuất huyết Dengue, tiêu chuẩn nào cho thấy tình trạng quá tải dịch và cần xử trí ra sao?",
+    "category": "cấp cứu và hồi sức",
+    "specialty": "Truyền nhiễm",
+    "risk_level": "cao",
+    "difficulty": "khó",
+    "is_new_2024_2026_guideline": true,
+    "has_markdown_table": true,
+    "source_document_ids": [
+      "3848_QD-BYT_Sot_xuat_huyet_Dengue_2026.pdf"
+    ],
+    "ground_truth_chunk_ids": [
+      "DOC_017_CH0033"
+    ],
+    "required_answer_elements": [
+      "Người lớn: đường kính IVC to > 2,1 cm",
+      "Trẻ em: tỷ lệ đường kính IVC/động mạch chủ bụng > 1,2",
+      "Chỉ số xẹp IVC theo nhịp thở < 20% (IVC căng phồng cả 2 thì hô hấp)",
+      "Xử trí: ngưng dịch, xem xét thuốc tăng co bóp cơ tim và vận mạch hoặc lợi tiểu"
+    ],
+    "ground_truth_answer": "Theo bảng đánh giá IVC trong sốc SXHD, dư dịch/quá tải tuần hoàn được xác định khi đường kính IVC > 2,1 cm ở người lớn (tỷ lệ IVC/động mạch chủ bụng > 1,2 ở trẻ em) và chỉ số xẹp IVC < 20% (căng phồng cả 2 thì hô hấp). Hướng xử trí là ngưng truyền dịch và xem xét dùng thuốc tăng co bóp cơ tim, vận mạch hoặc thuốc lợi tiểu.",
+    "ground_truth_passages": [
+      {
+        "source_id": "3848_QD-BYT_Sot_xuat_huyet_Dengue_2026.pdf",
+        "section_or_page": "+ AST, ALT - 3.3. Điều trị sốc sốt xuất huyết Dengue (tr. 19-23)",
+        "verbatim_supporting_quote": "| Thể tích tuần nh hoàn a cH u D n | / 9 0 Người lớn: _ đường kính IVC | Trẻ em: Tỷ lệ đường kính IVC/động mạch chủ bụng | Chỉ số xẹp IVC theo nhịp thở | Hướng xử trí | | --- | --- | --- | --- | --- | | e y u 1. Bình g N"
+      }
+    ],
+    "expected_citations": [
+      "3848/QĐ-BYT (2026) - Bộ Y tế - Cục Quản lý Khám, chữa bệnh"
+    ],
+    "source_conflict": false,
+    "insufficient_evidence": false,
+    "validation_meta": {
+      "protocol": "VietMed-MCQ 2-Model Consistency",
+      "solver_model": "openai/gpt-oss-120b",
+      "judge_model": "openai/gpt-oss-120b",
+      "verdict": "VERIFIED_GOLD",
+      "answers_consistent": true,
+      "grounded_in_document": true
+    }
+  },
+  {
+    "case_id": "V2-004",
+    "query": "Phác đồ truyền N-acetylcystein (NAC) cho bệnh nhân nặng 30 kg bị tổn thương gan do sốt xuất huyết Dengue gồm mấy liều và pha thế nào?",
+    "category": "thuốc và liều dùng",
+    "specialty": "Truyền nhiễm",
+    "risk_level": "cao",
+    "difficulty": "khó",
+    "is_new_2024_2026_guideline": true,
+    "has_markdown_table": true,
+    "source_document_ids": [
+      "3848_QD-BYT_Sot_xuat_huyet_Dengue_2026.pdf"
+    ],
+    "ground_truth_chunk_ids": [
+      "DOC_017_CH0072"
+    ],
+    "required_answer_elements": [
+      "Nhóm cân nặng 21–40 kg chia 3 liều truyền tĩnh mạch",
+      "Liều bắt đầu: 150 mg/kg pha 100 ml dung dịch TTM trong 1 giờ",
+      "Liều thứ hai: 50 mg/kg pha 250 ml dung dịch TTM trong 4 giờ",
+      "Liều thứ ba: 100 mg/kg pha 500 ml dung dịch TTM trong 16 giờ"
+    ],
+    "ground_truth_answer": "Với bệnh nhân 21–40 kg bị tổn thương gan do SXHD, phác đồ truyền NAC gồm 3 liều: liều đầu 150 mg/kg pha 100 ml truyền tĩnh mạch trong 1 giờ; liều thứ hai 50 mg/kg pha 250 ml TTM trong 4 giờ; liều thứ ba 100 mg/kg pha 500 ml TTM trong 16 giờ (pha loãng bằng nước cất, natri clorid hoặc dung dịch phù hợp theo hướng dẫn).",
+    "ground_truth_passages": [
+      {
+        "source_id": "3848_QD-BYT_Sot_xuat_huyet_Dengue_2026.pdf",
+        "section_or_page": "+ ARDS. - 4.6. Tổn thương gan sốt xuất huyết Dengue (tr. 36-37)",
+        "verbatim_supporting_quote": "| Cân nặng | Liều bắt đầu 9 | Liều thứ hai | Liều thứ ba | | --- | --- | --- | --- | | 5-20 kg | :2 150 mg/kg pha dung :0 5 8 dịch pha loãng 3 0 6 2 ml/kg TTM trong 1 0 /2 giờ 2 /1 | 50 mg/kg pha dung dịch pha loãng 7 ml"
+      }
+    ],
+    "expected_citations": [
+      "3848/QĐ-BYT (2026) - Bộ Y tế - Cục Quản lý Khám, chữa bệnh"
+    ],
+    "source_conflict": false,
+    "insufficient_evidence": false,
+    "validation_meta": {
+      "protocol": "VietMed-MCQ 2-Model Consistency",
+      "solver_model": "openai/gpt-oss-120b",
+      "judge_model": "openai/gpt-oss-120b",
+      "verdict": "VERIFIED_GOLD",
+      "answers_consistent": true,
+      "grounded_in_document": true
+    }
+  },
+  {
+    "case_id": "V2-005",
+    "query": "Giai đoạn toàn phát của sốt xuất huyết Dengue có biểu hiện thoát huyết tương kéo dài bao lâu và gồm những triệu chứng lâm sàng nào?",
+    "category": "triệu chứng lâm sàng",
+    "specialty": "Truyền nhiễm",
+    "risk_level": "cao",
+    "difficulty": "dễ",
+    "is_new_2024_2026_guideline": true,
+    "has_markdown_table": false,
+    "source_document_ids": [
+      "3848_QD-BYT_Sot_xuat_huyet_Dengue_2026.pdf"
+    ],
+    "ground_truth_chunk_ids": [
+      "DOC_017_CH0009"
+    ],
+    "required_answer_elements": [
+      "Thoát huyết tương do tăng tính thấm thành mạch thường kéo dài 24–48 giờ",
+      "Tràn dịch màng phổi, mô kẽ (gây suy hô hấp), màng bụng, phù nề mi mắt",
+      "Đau bụng nhiều vùng gan, gan to > 2 cm dưới bờ sườn, nôn",
+      "Thoát huyết tương nhiều dẫn đến sốc: vật vã/li bì, lạnh đầu chi"
+    ],
+    "ground_truth_answer": "Trong giai đoạn toàn phát của SXHD, biểu hiện thoát huyết tương do tăng tính thấm thành mạch thường kéo dài 24–48 giờ, gây tràn dịch màng phổi, mô kẽ, màng bụng, phù nề mi mắt; kèm đau bụng nhiều vùng gan, gan to > 2 cm, nôn, vật vã hoặc li bì, và có thể tiến triển thành sốc nếu thoát huyết tương nhiều.",
+    "ground_truth_passages": [
+      {
+        "source_id": "3848_QD-BYT_Sot_xuat_huyet_Dengue_2026.pdf",
+        "section_or_page": "CHẨN ĐOÁN VÀ ĐIỀU TRỊ SỐT XUẤT HUYẾT DENGUE - 2.1. Chẩn đoán (tr. 12-13)",
+        "verbatim_supporting_quote": "2.1.1. Triệu chứng lâm sàng 2.1.1.1 Giai đoạn khởi phát - Sốt cao đột ngột, liên tục. - Nhức đầu, chán ăn, buồn nôn. - Da sung huyết. - Đau cơ, đau khớp, nhức hai hố mắt. - Nghiệm pháp dây thắt dương tính. - Thường có ch"
+      }
+    ],
+    "expected_citations": [
+      "3848/QĐ-BYT (2026) - Bộ Y tế - Cục Quản lý Khám, chữa bệnh"
+    ],
+    "source_conflict": false,
+    "insufficient_evidence": false,
+    "validation_meta": {
+      "protocol": "VietMed-MCQ 2-Model Consistency",
+      "solver_model": "openai/gpt-oss-120b",
+      "judge_model": "openai/gpt-oss-120b",
+      "verdict": "VERIFIED_GOLD",
+      "answers_consistent": true,
+      "grounded_in_document": true
+    }
+  }
+]

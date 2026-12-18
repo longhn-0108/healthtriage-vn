@@ -1,0 +1,65 @@
+[
+  {
+    "method": "1. BM25 Only",
+    "n": 20,
+    "Recall@1": 55.0,
+    "Recall@3": 70.0,
+    "Recall@5": 80.0,
+    "MRR@5": 0.65,
+    "misses": [
+      "MED-001",
+      "MED-005",
+      "MED-014",
+      "MED-015"
+    ]
+  },
+  {
+    "method": "2. Dense Only (bge_m3_ft)",
+    "n": 20,
+    "Recall@1": 30.0,
+    "Recall@3": 45.0,
+    "Recall@5": 45.0,
+    "MRR@5": 0.375,
+    "misses": [
+      "MED-001",
+      "MED-002",
+      "MED-005",
+      "MED-008",
+      "MED-010",
+      "MED-014",
+      "MED-015",
+      "MED-016",
+      "MED-017",
+      "MED-019",
+      "MED-020"
+    ]
+  },
+  {
+    "method": "3. Hybrid RRF (Dense+BM25)",
+    "n": 20,
+    "Recall@1": 50.0,
+    "Recall@3": 60.0,
+    "Recall@5": 75.0,
+    "MRR@5": 0.5742,
+    "misses": [
+      "MED-002",
+      "MED-008",
+      "MED-010",
+      "MED-014",
+      "MED-015"
+    ]
+  },
+  {
+    "method": "4. Hybrid + Cross-Encoder v2-m3",
+    "n": 20,
+    "Recall@1": 75.0,
+    "Recall@3": 80.0,
+    "Recall@5": 85.0,
+    "MRR@5": 0.7792,
+    "misses": [
+      "MED-008",
+      "MED-014",
+      "MED-015"
+    ]
+  }
+]

@@ -383,10 +383,18 @@ async function sendChatQuery(customText = null) {
 
   try {
     const savedProfile = getSavedUserProfile();
+    state.chatHistory = state.chatHistory || [];
+    const recentHistory = state.chatHistory.slice(-6);
     const resp = await fetch("/api/chat/stream", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query, top_k: 3, user_id: savedProfile?.user_id || null }),
+      body: JSON.stringify({
+        query,
+        top_k: 3,
+        user_id: savedProfile?.user_id || null,
+        history: recentHistory,
+        only_patient_safe: true,
+      }),
     });
 
     const reader = resp.body.getReader();
@@ -439,6 +447,23 @@ async function sendChatQuery(customText = null) {
           const bubble = document.createElement("div");
           bubble.className = "message-bubble";
 
+          // Hiển thị cảnh báo Quá liều kép (Double-Dosing) & Cảnh báo Hồ sơ lên hàng đầu
+          const ddWarnings = (evt.query_analysis && evt.query_analysis.drug_check && evt.query_analysis.drug_check.double_dosing_warnings) || [];
+          ddWarnings.forEach((dd) => {
+            const ddCard = document.createElement("div");
+            ddCard.className = "safety-warning danger";
+            ddCard.innerHTML = `<strong>🚨 ${escapeHtml(dd.warning_vi || "Cảnh báo quá liều kép (trùng hoạt chất)")}</strong>`;
+            bubble.appendChild(ddCard);
+          });
+
+          const profWarnings = (evt.query_analysis && evt.query_analysis.drug_check && evt.query_analysis.drug_check.profile_safety_warnings) || [];
+          profWarnings.forEach((pw) => {
+            const pwCard = document.createElement("div");
+            pwCard.className = "safety-warning danger";
+            pwCard.innerHTML = renderMarkdownSafe(pw);
+            bubble.appendChild(pwCard);
+          });
+
           // Chỉ hiển thị thẻ thuốc khi câu hỏi có nhắc tới thuốc
           const drugs = (evt.query_analysis && evt.query_analysis.drug_check && evt.query_analysis.drug_check.mentioned_drugs) || [];
           drugs.forEach((d) => {
@@ -476,6 +501,11 @@ async function sendChatQuery(customText = null) {
           chatArea.scrollTop = chatArea.scrollHeight;
         } else if (evt.type === "done" && streamLatencyEl) {
           currentLogId = evt.log_id || null;
+          state.chatHistory = state.chatHistory || [];
+          state.chatHistory.push({ role: "user", content: query });
+          if (accumulatedText) {
+            state.chatHistory.push({ role: "assistant", content: accumulatedText });
+          }
           streamLatencyEl.textContent = `Hoàn tất trong ${(evt.latency_ms / 1000).toFixed(1)}s`;
 
           // Chỉ hiển thị nguồn trích dẫn SAU KHI trả lời xong và có liên quan thực sự
@@ -542,6 +572,50 @@ chatInput.addEventListener("keydown", (e) => {
     sendChatQuery();
   }
 });
+
+// SOAP Summary Modal Handler
+const exportSoapBtn = document.getElementById("export-soap-btn");
+const soapModal = document.getElementById("soap-modal");
+const soapModalBody = document.getElementById("soap-modal-body");
+const closeSoapModal = document.getElementById("close-soap-modal");
+const copySoapBtn = document.getElementById("copy-soap-btn");
+let lastSoapText = "";
+
+if (exportSoapBtn && soapModal) {
+  exportSoapBtn.addEventListener("click", async () => {
+    const hist = state.chatHistory || [];
+    if (!hist.some((h) => h.role === "user")) {
+      alert("Hãy đặt ít nhất 1 câu hỏi triệu chứng trước khi xuất phiếu tóm tắt SOAP.");
+      return;
+    }
+    const savedProfile = getSavedUserProfile();
+    soapModalBody.innerHTML = `<p style="color:var(--text-secondary);">Đang tổng hợp phiếu SOAP...</p>`;
+    soapModal.classList.remove("hidden");
+    try {
+      const resp = await fetch("/api/session/soap", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: savedProfile?.user_id || null, history: hist }),
+      });
+      if (!resp.ok) throw new Error("Không thể tạo phiếu SOAP.");
+      const data = await resp.json();
+      lastSoapText = data.soap_markdown || "";
+      soapModalBody.innerHTML = renderMarkdownSafe(lastSoapText);
+    } catch (err) {
+      soapModalBody.innerHTML = `<div class="safety-warning danger">${escapeHtml(err.message)}</div>`;
+    }
+  });
+  if (closeSoapModal) closeSoapModal.addEventListener("click", () => soapModal.classList.add("hidden"));
+  if (copySoapBtn) {
+    copySoapBtn.addEventListener("click", () => {
+      if (lastSoapText) {
+        navigator.clipboard?.writeText(lastSoapText);
+        copySoapBtn.textContent = "✓ Đã sao chép";
+        setTimeout(() => (copySoapBtn.textContent = "Sao chép phiếu"), 1500);
+      }
+    });
+  }
+}
 document.querySelectorAll(".quick-chip").forEach((c) => {
   c.addEventListener("click", () => sendChatQuery(c.dataset.q));
 });

@@ -16,11 +16,18 @@ from src.embeddings.embedding import EmbeddingModelManager
 from src.database.vector_db import LocalVectorStore, tokenize_vi_medical
 from src.retrieval.reranker import CrossEncoderReranker
 
+# Tham số Hybrid RRF tối ưu cho kho 20.034 chunks (ưu tiên BM25 thuật ngữ y khoa + mở rộng candidate pool trước rerank)
+_USE_ENV_WEIGHTS = (DENSE_WEIGHT != 0.5 or BM25_WEIGHT != 0.5)
+OPTIMIZED_DENSE_WEIGHT = DENSE_WEIGHT if _USE_ENV_WEIGHTS else 0.35
+OPTIMIZED_BM25_WEIGHT = BM25_WEIGHT if _USE_ENV_WEIGHTS else 0.65
+OPTIMIZED_CANDIDATE_POOL = max(DEFAULT_CANDIDATE_POOL, 40)
+OPTIMIZED_RERANK_TOP_N = max(DEFAULT_RERANK_TOP_N, 12)
+
 
 class MedicalHybridRetriever:
     """
-    Bộ Tìm kiếm Lai (Hybrid Search: FAISS Dense + BM25 Sparse -> Weighted RRF -> CrossEncoderReranker).
-    Tương thích với cả `vectorstore/<model_key>` và đường dẫn trực tiếp `embedding_dir`.
+    Bộ Tìm kiếm Lai (Hybrid Search: FAISS Dense + BM25 Sparse -> Weighted RRF -> MedCoT-RAG Causal Reranker).
+    Hỗ trợ Profile-Aware Soft Demotion (không phạt nhầm Sản/Nhi khi hồ sơ người bệnh là thai phụ / trẻ em).
     """
 
     def __init__(
@@ -92,16 +99,17 @@ class MedicalHybridRetriever:
         self,
         query: str,
         top_k: int = DEFAULT_TOP_K,
-        candidate_pool: int = DEFAULT_CANDIDATE_POOL,
-        rerank_top_n: int = DEFAULT_RERANK_TOP_N,
-        dense_weight: float = DENSE_WEIGHT,
-        bm25_weight: float = BM25_WEIGHT,
+        candidate_pool: int = OPTIMIZED_CANDIDATE_POOL,
+        rerank_top_n: int = OPTIMIZED_RERANK_TOP_N,
+        dense_weight: float = OPTIMIZED_DENSE_WEIGHT,
+        bm25_weight: float = OPTIMIZED_BM25_WEIGHT,
         rrf_k: int = RRF_K,
         enable_rerank: bool = True,
         use_cross_encoder: bool = True,
         specialty_filter: Optional[str] = None,
         section_filter: Optional[str] = None,
         only_patient_safe: bool = False,
+        user_profile: Optional[Dict[str, Any]] = None,
     ) -> List[Dict[str, Any]]:
         import re
         clean_search_q = re.sub(r"bước\s*\d+(?:\s*/\s*\d+)?\s*[—–:-]?", " ", query, flags=re.IGNORECASE)
@@ -118,20 +126,25 @@ class MedicalHybridRetriever:
         dense_rank_map: Dict[int, int] = {}
         bm25_rank_map: Dict[int, int] = {}
 
-        # Bộ lọc ngữ cảnh chuyên khoa (Soft Demotion): tránh tài liệu Sản phụ khoa / Hậu sản / Tâm thần
-        # lạc vào các câu hỏi phổ thông như "cảm cúm, sốt, chăm sóc tại nhà" khi người dùng không nhắc tới.
+        # Bộ lọc ngữ cảnh chuyên khoa (Profile-Aware Soft Demotion)
         q_low = query.lower()
-        has_obgyn_ctx = any(k in q_low for k in (
+        prof = user_profile if (user_profile and not user_profile.get("skipped_profile")) else {}
+        prof_preg = (prof.get("pregnancy_status") or "").lower()
+        prof_age = prof.get("age")
+        prof_cond = (prof.get("underlying_conditions") or "").lower()
+        ctx_text = f"{q_low} {prof_preg} {prof_cond}"
+
+        has_obgyn_ctx = any(k in ctx_text for k in (
             "thai", "bầu", "sau sinh", "hậu sản", "sản phụ", "kinh nguyệt", "âm đạo", "âm hộ",
             "cho con bú", "tử cung", "buồng trứng", "tiền sản giật", "sảy thai", "phụ khoa",
         ))
-        has_psych_ctx = any(k in q_low for k in (
+        has_psych_ctx = any(k in ctx_text for k in (
             "tâm thần", "trầm cảm", "lo âu", "hoang tưởng", "ảo giác", "tự tử", "mất ngủ", "stress", "tâm lý",
         ))
-        has_derm_ctx = any(k in q_low for k in (
+        has_derm_ctx = any(k in ctx_text for k in (
             "da", "ngứa", "phát ban", "nổi mẩn", "mề đay", "mày đay", "mụn", "chàm", "nấm", "dị ứng", "vảy nến", "bỏng", "loét da",
         ))
-        has_peds_ctx = any(k in q_low for k in (
+        has_peds_ctx = (isinstance(prof_age, (int, float)) and prof_age < 12) or any(k in ctx_text for k in (
             "trẻ em", "trẻ nhỏ", "bé", "nhi", "sơ sinh", "tháng tuổi", "con tôi", "cháu nhỏ",
         ))
 
@@ -165,14 +178,17 @@ class MedicalHybridRetriever:
 
         prelim = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)[:max(rerank_top_n, top_k)]
         candidates = []
+        w_sum = (dense_weight + bm25_weight) if (dense_weight + bm25_weight) > 0 else 1.0
         for idx, rrf_sc in prelim:
             item = self.metadata[idx]
             d_score = dense_score_map.get(idx, 0.0)
             b_norm = (bm25_score_map.get(idx, 0.0) / max_bm25) if max_bm25 > 0 else 0.0
             candidates.append({
                 "chunk_id": item["chunk_id"],
+                "doc_id": item.get("doc_id", ""),
+                "filename": item.get("filename", ""),
                 "vector_index": idx,
-                "final_score": round(float(0.55 * d_score + 0.45 * b_norm), 4),
+                "final_score": round(float((dense_weight * d_score + bm25_weight * b_norm) / w_sum), 4),
                 "reranker_prob": None,
                 "rrf_score": round(float(rrf_sc), 5),
                 "dense_score": round(float(d_score), 4),
@@ -194,3 +210,22 @@ class MedicalHybridRetriever:
         if enable_rerank:
             return self.reranker.rerank(query, candidates, top_k=top_k, use_cross_encoder=use_cross_encoder)
         return candidates[:top_k]
+
+    @staticmethod
+    def evaluate_evidence_sufficiency(
+        chunks: List[Dict[str, Any]],
+        query_analysis: Optional[Dict[str, Any]] = None,
+        min_final_score: float = 0.35,
+        min_dense_score: float = 0.35,
+    ) -> Dict[str, Any]:
+        """Cổng Đủ Bằng Chứng (Evidence Gate): lọc bỏ các chunk điểm quá thấp để chống ảo giác."""
+        mentioned_drugs = ((query_analysis or {}).get("drug_check") or {}).get("mentioned_drugs", [])
+        filtered = [
+            c for c in (chunks or [])
+            if float(c.get("final_score", 0.0)) >= min_final_score or float(c.get("dense_score", 0.0)) >= min_dense_score
+        ]
+        has_sufficient = bool(filtered) or bool(mentioned_drugs)
+        return {
+            "has_sufficient_evidence": has_sufficient,
+            "filtered_chunks": filtered,
+        }

@@ -60,7 +60,7 @@ document.querySelectorAll(".nav-tab").forEach((btn) => {
 // 1. Overview & Fine-tune Metrics
 // ---------------------------------------------------------------------------
 async function loadOverview() {
-  const resp = await fetch(`/api/admin/metrics?passcode=${encodeURIComponent(adminPasscode)}`);
+  const resp = await fetch("/api/admin/metrics", { headers: { "X-Admin-Passcode": adminPasscode } });
   if (!resp.ok) return;
   const data = await resp.json();
   const ov = data.overview_stats || {};
@@ -144,8 +144,8 @@ async function loadChats() {
   const q = document.getElementById("chat-search-input").value.trim();
   const route = document.getElementById("chat-route-filter").value;
   const fb = document.getElementById("chat-fb-filter").value;
-  const url = `/api/admin/chats?passcode=${encodeURIComponent(adminPasscode)}&q=${encodeURIComponent(q)}&route=${encodeURIComponent(route)}&feedback=${encodeURIComponent(fb)}&user_id=${encodeURIComponent(activeUserFilter)}`;
-  const resp = await fetch(url);
+  const url = `/api/admin/chats?q=${encodeURIComponent(q)}&route=${encodeURIComponent(route)}&feedback=${encodeURIComponent(fb)}&user_id=${encodeURIComponent(activeUserFilter)}`;
+  const resp = await fetch(url, { headers: { "X-Admin-Passcode": adminPasscode } });
   if (!resp.ok) return;
   const logs = await resp.json();
 
@@ -220,7 +220,7 @@ document.getElementById("clear-user-filter-btn").addEventListener("click", () =>
 // ---------------------------------------------------------------------------
 async function loadUsers() {
   const q = document.getElementById("user-search-input").value.trim();
-  const resp = await fetch(`/api/admin/users?passcode=${encodeURIComponent(adminPasscode)}&q=${encodeURIComponent(q)}`);
+  const resp = await fetch(`/api/admin/users?q=${encodeURIComponent(q)}`, { headers: { "X-Admin-Passcode": adminPasscode } });
   if (!resp.ok) return;
   const users = await resp.json();
   const tbody = document.getElementById("admin-users-tbody");
@@ -260,7 +260,7 @@ document.getElementById("user-search-input").addEventListener("keydown", (e) => 
 // ---------------------------------------------------------------------------
 async function loadDocs() {
   const q = document.getElementById("doc-search-input").value.trim();
-  const resp = await fetch(`/api/admin/docs?passcode=${encodeURIComponent(adminPasscode)}&q=${encodeURIComponent(q)}`);
+  const resp = await fetch(`/api/admin/docs?q=${encodeURIComponent(q)}`, { headers: { "X-Admin-Passcode": adminPasscode } });
   if (!resp.ok) return;
   const docs = await resp.json();
   const tbody = document.getElementById("admin-docs-tbody");

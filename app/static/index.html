@@ -52,6 +52,20 @@
     </div>
   </div>
 
+  <!-- SOAP Clinical Summary Modal -->
+  <div id="soap-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div class="heading-h1">📋 Phiếu Tóm tắt Bệnh sử (SOAP)</div>
+        <div style="display:flex;gap:8px;">
+          <button id="copy-soap-btn" class="btn btn-primary btn-sm">Sao chép phiếu</button>
+          <button id="close-soap-modal" class="btn btn-ghost btn-sm">✕ Đóng</button>
+        </div>
+      </div>
+      <div id="soap-modal-body" class="md-body body-md" style="max-height:65vh;overflow-y:auto;margin-top:12px;"></div>
+    </div>
+  </div>
+
   <!-- Optional User Profile Intake Modal (Skip-able if in a hurry) -->
   <div id="user-profile-modal" class="modal-backdrop hidden">
     <div class="modal-card" style="max-width:480px;">
@@ -136,6 +150,7 @@
       <div class="chat-toolbar">
         <span class="body-sm" style="color:var(--text-secondary);">Mọi câu trả lời đều kèm trích dẫn tài liệu Bộ Y tế có thể bấm xem trực tiếp.</span>
         <div style="display:flex;gap:8px;align-items:center;">
+          <button id="export-soap-btn" class="btn btn-secondary btn-sm" title="Tổng hợp lịch sử trò chuyện thành phiếu SOAP để mang đi khám">📋 Xuất phiếu SOAP</button>
           <button id="open-profile-btn" class="btn btn-secondary btn-sm">👤 Hồ sơ</button>
           <button id="new-chat-btn" class="btn btn-secondary btn-sm">+ Cuộc trò chuyện mới</button>
         </div>

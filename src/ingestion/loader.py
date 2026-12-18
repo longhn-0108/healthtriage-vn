@@ -31,26 +31,26 @@ def classify_document_metadata(filename: str) -> Dict[str, Any]:
     spec_rules = [
         (["suy_tim", "tha.pdf", "tăng huyết áp", "tim mạch"], "Tim mạch"),
         (["thuyen_tac_huyet_khoi"], "Tim mạch - Mạch máu"),
-        (["copd", "ho_hap", "viem_phoi"], "Hô hấp"),
-        (["bệnh-lao"], "Hô hấp - Truyền nhiễm (Lao)"),
-        (["gan-nhiem-mo", "viem-gan"], "Tiêu hóa - Gan mật - Truyền nhiễm"),
-        (["dtd-tip-2", "tien-dai-thao-duong", "nội-tiết"], "Nội tiết - Chuyển hóa"),
-        (["thận-tiết-niệu"], "Thận - Tiết niệu"),
+        (["copd", "ho_hap", "viem_phoi", "hen-phế-quản"], "Hô hấp"),
+        (["bệnh-lao", "benh_lao"], "Hô hấp - Truyền nhiễm (Lao)"),
+        (["gan-nhiem-mo", "viem-gan", "viem_gan", "viêm-gan"], "Tiêu hóa - Gan mật - Truyền nhiễm"),
+        (["dtd-tip-2", "dai-thao-duong", "tien-dai-thao-duong", "nội-tiết"], "Nội tiết - Chuyển hóa"),
+        (["thận-tiết-niệu", "benh_than", "benh-than"], "Thận - Tiết niệu"),
         (["cơ-xương-khớp"], "Cơ xương khớp"),
-        (["dot-quy", "tuy-song", "bai-nao", "vat-ly-tri-lieu", "hoat-dong-tri-lieu", "ngon-ngu-tri-lieu"], "Thần kinh - Phục hồi chức năng"),
+        (["dot-quy", "tuy-song", "bai-nao", "vat-ly-tri-lieu", "hoat-dong-tri-lieu", "ngon-ngu-tri-lieu", "chan-thuong-so-nao", "nao-ung-thuy"], "Thần kinh - Phục hồi chức năng"),
         (["huyết-học", "u-lympho"], "Huyết học"),
-        (["ung-thu", "ut-tuyen-tien-liet"], "Ung bướu & Y học hạt nhân"),
-        (["covid-19", "sot-xuat-huyet", "sởi", "sốt-rét", "sán", "giun-lươn", "não-mô-cầu", "truyền-nhiễm", "hiv-aids"], "Truyền nhiễm"),
-        (["nhi-khoa", "tiêu-chảy-ở-trẻ-em"], "Nhi khoa"),
-        (["sản huế", "sức-khỏe-sinh-sản"], "Sản phụ khoa"),
+        (["ung-thu", "ut-tuyen-tien-liet", "yhhn"], "Ung bướu & Y học hạt nhân"),
+        (["covid-19", "sot-xuat-huyet", "sot_xuat_huyet", "dengue", "ebola", "mers-cov", "sởi", "sốt-rét", "sán", "giun-lươn", "não-mô-cầu", "truyen-nhiem", "truyền-nhiễm", "hiv-aids"], "Truyền nhiễm"),
+        (["nhi-khoa", "tre_em", "trẻ-em", "tay_chan_mieng", "suy_dinh_duong"], "Nhi khoa"),
+        (["sản huế", "sản-phụ-khoa", "sức-khỏe-sinh-sản"], "Sản phụ khoa"),
         (["cấp-cứu-cơ-bản", "hồi-sức-tích-cực"], "Hồi sức - Cấp cứu"),
-        (["ngo-doc"], "Chống độc & Cấp cứu"),
-        (["da-liễu", "viem-da-day-sung"], "Da liễu"),
-        (["dị-ứng-miễn-dịch"], "Dị ứng - Miễn dịch"),
-        (["tai-mũi-họng"], "Tai Mũi Họng"),
-        (["bệnh-mắt"], "Nhãn khoa (Mắt)"),
+        (["ngo-doc", "rắn-lục"], "Chống độc & Cấp cứu"),
+        (["da-lieu", "da-liễu", "viem-da-day-sung"], "Da liễu"),
+        (["di_ung", "dị-ứng-miễn-dịch"], "Dị ứng - Miễn dịch"),
+        (["tmh", "tai-mũi-họng"], "Tai Mũi Họng"),
+        (["benh_mat", "bệnh-mắt"], "Nhãn khoa (Mắt)"),
         (["rhm", "răng"], "Răng Hàm Mặt"),
-        (["khang-sinh", "dược-lâm-sàng"], "Dược lâm sàng & Sử dụng Kháng sinh"),
+        (["khang-sinh", "kháng-sinh", "dược-lâm-sàng"], "Dược lâm sàng & Sử dụng Kháng sinh"),
         (["cssktt"], "Tâm thần & Sức khỏe tâm thần"),
         (["triệu chứng học nội khoa tập 1"], "Đa khoa - Triệu chứng học (Cấp cứu, Hô hấp, Tim mạch, Cơ xương khớp, Thận)"),
         (["triệu chứng học nội khoa tập 2"], "Đa khoa - Triệu chứng học (Tiêu hóa, Huyết học, Nội tiết, Thần kinh, Lão khoa)"),
@@ -61,9 +61,27 @@ def classify_document_metadata(filename: str) -> Dict[str, Any]:
             break
 
     m_dec = re.match(r"^(\d{3,4})[_-]+(?:qd|qđ)", fn_low)
-    decision = f"{m_dec.group(1)}/QĐ-BYT" if m_dec else "BYT-HD/GT"
+    if not m_dec:
+        m_dec = re.search(r"quyet[-_]?dinh[-_]?(\d{3,4})[-_]?qd", fn_low)
+    if m_dec:
+        decision = f"{m_dec.group(1)}/QĐ-BYT"
+    elif "benh_than_man_va_mot_so_benh_ly_than__2024" in fn_low:
+        decision = "2388/QĐ-BYT"
+    elif "1857_huong_dan_suy_tim" in fn_low:
+        decision = "1857/QĐ-BYT"
+    elif "qd-1762" in fn_low:
+        decision = "1762/QĐ-BYT"
+    else:
+        decision = "BYT-HD/GT"
     m_yr = re.search(r"(20[012]\d)", filename)
-    year = int(m_yr.group(1)) if m_yr else 2020
+    if m_yr:
+        year = int(m_yr.group(1))
+    elif "viem_gan_vi_rut_b_-_final_2" in fn_low:
+        year = 2025
+    elif "5481" in fn_low:
+        year = 2020
+    else:
+        year = 2020
 
     return {
         "filename": filename,
@@ -98,7 +116,82 @@ def is_administrative_or_toc_page(page_text: str, page_idx: int, total_pages: in
     return False
 
 
-def extract_clean_lines_from_page(page: pymupdf.Page) -> List[Dict[str, Any]]:
+def extract_markdown_tables_from_page(page: pymupdf.Page) -> List[Dict[str, Any]]:
+    """Trích xuất các bảng y khoa (ngưỡng chẩn đoán, phân độ, liều lượng) sang Markdown chuẩn kèm bbox."""
+    tables_out: List[Dict[str, Any]] = []
+    try:
+        # Fast-path: trang không có đường kẻ vector (drawings) sẽ không có bảng kẻ ô -> bỏ qua find_tables()
+        drawings = page.get_drawings()
+        if not drawings or len(drawings) < 4 or len(drawings) > 2500:
+            return tables_out
+        finder = page.find_tables()
+        tabs = getattr(finder, "tables", None) or []
+    except Exception:
+        return tables_out
+
+    for tb in tabs:
+        try:
+            raw_rows = tb.extract() or []
+            bbox = tuple(tb.bbox) if getattr(tb, "bbox", None) else None
+        except Exception:
+            continue
+        if not raw_rows or len(raw_rows) < 2:
+            continue
+        cleaned_rows: List[List[str]] = []
+        max_cols = 0
+        for row in raw_rows:
+            if not row:
+                continue
+            cells = []
+            for cell in row:
+                c_txt = "" if cell is None else " ".join(str(cell).replace("|", "/").split())
+                cells.append(c_txt)
+            if any(cells):
+                cleaned_rows.append(cells)
+                max_cols = max(max_cols, len(cells))
+        if max_cols < 2 or len(cleaned_rows) < 2:
+            continue
+        # Bỏ qua bảng layout rác toàn ô trống
+        non_empty_cells = sum(1 for r in cleaned_rows for c in r if c)
+        if non_empty_cells < 4:
+            continue
+        # Chuẩn hóa số cột & dựng Markdown
+        md_lines = []
+        for idx, r in enumerate(cleaned_rows):
+            padded = r + [""] * (max_cols - len(r))
+            md_lines.append("| " + " | ".join(padded) + " |")
+            if idx == 0:
+                md_lines.append("| " + " | ".join(["---"] * max_cols) + " |")
+        md_text = "\n".join(md_lines)
+        if len(md_text) < 40:
+            continue
+        tables_out.append({
+            "text": md_text,
+            "bbox": bbox,
+            "y0": round(bbox[1], 1) if bbox else 0.0,
+            "is_table": True,
+            "is_bold": False,
+            "size": 10.0,
+        })
+    return tables_out
+
+
+def _bbox_overlaps(line_bbox: List[float], table_bboxes: List[tuple]) -> bool:
+    if not table_bboxes:
+        return False
+    lx0, ly0, lx1, ly1 = line_bbox
+    cx = (lx0 + lx1) * 0.5
+    cy = (ly0 + ly1) * 0.5
+    for tx0, ty0, tx1, ty1 in table_bboxes:
+        if (tx0 - 2 <= cx <= tx1 + 2) and (ty0 - 2 <= cy <= ty1 + 2):
+            return True
+    return False
+
+
+def extract_clean_lines_from_page(
+    page: pymupdf.Page,
+    exclude_bboxes: List[tuple] = None,
+) -> List[Dict[str, Any]]:
     """Trích xuất danh sách các dòng văn bản đã giải mã TCVN3/Unicode kèm thông tin in đậm & cỡ chữ."""
     d = page.get_text("dict")
     page_height = page.rect.height
@@ -108,6 +201,8 @@ def extract_clean_lines_from_page(page: pymupdf.Page) -> List[Dict[str, Any]]:
             continue
         for line in block.get("lines", []):
             bbox = line.get("bbox", [0, 0, 0, 0])
+            if exclude_bboxes and _bbox_overlaps(bbox, exclude_bboxes):
+                continue
             y0, y1 = bbox[1], bbox[3]
             spans = line.get("spans", [])
             if not spans:

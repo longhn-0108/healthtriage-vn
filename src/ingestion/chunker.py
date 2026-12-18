@@ -1,9 +1,14 @@
+import hashlib
 import os
 import re
 from typing import List, Dict, Any, Tuple, Optional
 import pymupdf
 
-from src.ingestion.loader import is_administrative_or_toc_page, extract_clean_lines_from_page
+from src.ingestion.loader import (
+    is_administrative_or_toc_page,
+    extract_clean_lines_from_page,
+    extract_markdown_tables_from_page,
+)
 
 # Danh sách từ khóa tiêu đề bài học thuần túy kỹ thuật nội viện/cận lâm sàng cần loại bỏ khỏi Giáo trình
 HOSPITAL_PROCEDURE_SKIP_TOPICS = [
@@ -36,9 +41,10 @@ RED_FLAG_KEYWORDS = [
 RED_FLAG_PATTERN = re.compile("(" + "|".join(re.escape(k) for k in RED_FLAG_KEYWORDS) + ")", re.I)
 
 REGIMEN_LEAK_RE = re.compile(
-    r"(\b\d+(?:[\.,]\d+)?\s*(?:mg/kg|mcg/kg|µg/kg|μg/kg|đơn vị/kg|ui/kg|iu/kg|mg/m2|ml/kg/giờ)\b|"
+    r"(\b\d+(?:[\.,]\d+)?\s*(?:mg/kg|mcg/kg|µg/kg|μg/kg|đơn vị/kg|ui/kg|iu/kg|mg/m2|ml/kg/giờ|mg/kg/giờ)\b|"
     r"\b(?:tiêm tĩnh mạch|truyền tĩnh mạch|tiêm bắp|tiêm dưới da|tiêm tủy sống|khí dung)\b.*?\b\d+\s*(?:mg|ml|ống|lọ|gam|g)\b|"
-    r"\b(?:liều khởi đầu|liều duy trì|liều tấn công|phác đồ kháng sinh|kháng sinh kinh nghiệm)\b)",
+    r"\b(?:liều khởi đầu|liều duy trì|liều tấn công|liều bolus|phác đồ kháng sinh|kháng sinh kinh nghiệm)\b|"
+    r"\b(?:đặt nội khí quản|thở máy|hóa trị|xạ trị|lọc máu liên tục|ecmo|truyền tĩnh mạch|tiêm tĩnh mạch)\b)",
     re.I,
 )
 
@@ -86,39 +92,115 @@ def is_new_topic_heading(line_info: Dict[str, Any], doc_type: str = "MOH_Clinica
     return False
 
 
-def split_into_semantic_chunks(paragraphs: List[str], min_chars: int = 400, max_chars: int = 1100) -> List[str]:
-    """Gom các đoạn văn thành các chunk có độ dài tối ưu (400-1100 ký tự), không cắt đứt câu."""
-    chunks = []
-    current = []
+ACADEMIC_REF_CHUNK_RE = re.compile(
+    r"(?:\b(?:et\s+al\.|World\s+Health\s+Organization|WHO\s*\(\d{4}\)|doi:\s*10\.|ISBN|Nhà\s+xuất\s+bản\s+Y\s+học)\b.*){2,}",
+    re.I | re.S,
+)
+
+
+def _extract_overlap_tail(text: str, overlap_chars: int = 120) -> str:
+    """Lấy phần đuôi sạch (tối đa ~overlap_chars ký tự, tại biên câu/từ) để nối overlap sang chunk kế tiếp."""
+    if overlap_chars <= 0 or not text or "|" in text[-min(len(text), 200):]:
+        return ""
+    sents = [s.strip() for s in re.split(r"(?<=[\.\?\!])\s+", text.strip()) if s.strip()]
+    if sents and 25 <= len(sents[-1]) <= overlap_chars + 40:
+        return sents[-1]
+    tail = text.strip()[-overlap_chars:]
+    space_idx = tail.find(" ")
+    if 0 < space_idx < len(tail) - 20:
+        tail = tail[space_idx + 1:].strip()
+    return tail if len(tail) >= 25 else ""
+
+
+def split_into_semantic_chunks(
+    paragraphs: List[str],
+    min_chars: int = 400,
+    max_chars: int = 1100,
+    overlap_chars: int = 120,
+) -> List[str]:
+    """Gom các đoạn văn (và bảng Markdown) thành chunk 400-1100 ký tự, có overlap sạch tại biên chunk."""
+    chunks: List[str] = []
+    current: List[str] = []
     current_len = 0
+
+    def _flush_with_overlap(joiner: str = "\n"):
+        nonlocal current, current_len
+        if not current:
+            return
+        chunk_str = joiner.join(current).strip()
+        if chunk_str:
+            chunks.append(chunk_str)
+        tail = _extract_overlap_tail(chunk_str, overlap_chars)
+        if tail:
+            current = [tail]
+            current_len = len(tail)
+        else:
+            current = []
+            current_len = 0
 
     for p in paragraphs:
         p = p.strip()
         if not p:
             continue
+        is_table = p.startswith("| ") and "\n| ---" in p
+        if is_table:
+            if current_len >= min_chars:
+                chunks.append("\n".join(current).strip())
+                current = []
+                current_len = 0
+            if len(p) <= int(max_chars * 1.5):
+                if current_len + len(p) + 1 <= int(max_chars * 1.5):
+                    current.append(p)
+                    current_len += len(p) + 1
+                else:
+                    if current:
+                        chunks.append("\n".join(current).strip())
+                    chunks.append(p)
+                    current = []
+                    current_len = 0
+            else:
+                # Chia bảng quá dài nhưng luôn giữ lại 2 dòng header Markdown
+                t_lines = p.splitlines()
+                header = t_lines[:2]
+                body = t_lines[2:]
+                buf = list(header)
+                buf_len = sum(len(x) + 1 for x in buf)
+                for row_line in body:
+                    if buf_len + len(row_line) + 1 > int(max_chars * 1.3) and len(buf) > 2:
+                        chunks.append("\n".join(buf))
+                        buf = list(header) + [row_line]
+                        buf_len = sum(len(x) + 1 for x in buf)
+                    else:
+                        buf.append(row_line)
+                        buf_len += len(row_line) + 1
+                if len(buf) > 2:
+                    chunks.append("\n".join(buf))
+            continue
+
         if len(p) > max_chars:
             sentences = re.split(r"(?<=[\.\?\!;])\s+", p)
             for sent in sentences:
+                sent = sent.strip()
+                if not sent:
+                    continue
                 if current_len + len(sent) + 1 > max_chars and current_len >= min_chars:
-                    chunks.append(" ".join(current))
-                    current = [sent]
-                    current_len = len(sent)
-                else:
-                    current.append(sent)
-                    current_len += len(sent) + 1
+                    _flush_with_overlap(" ")
+                current.append(sent)
+                current_len += len(sent) + 1
         else:
             if current_len + len(p) + 1 > max_chars and current_len >= min_chars:
-                chunks.append("\n".join(current))
-                current = [p]
-                current_len = len(p)
-            else:
-                current.append(p)
-                current_len += len(p) + 1
+                _flush_with_overlap("\n")
+            current.append(p)
+            current_len += len(p) + 1
+
     if current:
-        if chunks and current_len < 180:
-            chunks[-1] = chunks[-1] + "\n" + "\n".join(current)
-        else:
-            chunks.append("\n".join(current))
+        rem = "\n".join(current).strip()
+        if chunks and len(rem) < 180 and not rem.startswith("| "):
+            # Tránh nối trùng phần overlap
+            if not chunks[-1].endswith(rem):
+                chunks[-1] = chunks[-1] + "\n" + rem
+        elif rem:
+            chunks.append(rem)
     return chunks
 
 
@@ -171,14 +253,27 @@ def process_pdf_document(
         raw_page_text = page.get_text("text")
         if is_administrative_or_toc_page(raw_page_text, p_idx, total_pages):
             continue
-        lines = extract_clean_lines_from_page(page)
-        if not lines:
+        tables = extract_markdown_tables_from_page(page)
+        table_bboxes = [t["bbox"] for t in tables if t.get("bbox")]
+        lines = extract_clean_lines_from_page(page, exclude_bboxes=table_bboxes)
+        if not lines and not tables:
             continue
+        # Trộn lines và bảng theo tọa độ dọc y0 để giữ đúng mạch đọc của trang
+        page_items = sorted(lines + tables, key=lambda x: x.get("y0", 0.0))
         kept_pages_count += 1
         page_num = p_idx + 1
 
         para_acc = []
-        for l_info in lines:
+        for l_info in page_items:
+            if l_info.get("is_table"):
+                if skip_current_topic or in_references:
+                    continue
+                if para_acc:
+                    current_paragraphs.append(" ".join(para_acc))
+                    para_acc = []
+                sec_page_end = page_num
+                current_paragraphs.append(l_info["text"])
+                continue
             txt = l_info["text"]
             if REFERENCE_HEADING_RE.match(txt):
                 if para_acc:
@@ -246,11 +341,22 @@ def process_pdf_document(
     doc_chunks = []
     chunk_counter = 0
     unique_topics = set()
+    seen_hashes = set()
 
     for sec in sections_buffer:
         unique_topics.add(sec["topic_title"])
         sem_chunks = split_into_semantic_chunks(sec["paragraphs"])
         for ch_text in sem_chunks:
+            ch_clean = ch_text.strip()
+            if len(ch_clean) < 80:
+                continue
+            if ACADEMIC_REF_CHUNK_RE.search(ch_clean) and len(re.findall(r"\(\d{4}\)|\b19\d{2}\b|\b20[012]\d\b", ch_clean)) >= 4:
+                continue
+            norm_hash = hashlib.md5(re.sub(r"\s+", " ", ch_clean.lower()).encode("utf-8")).hexdigest()
+            if norm_hash in seen_hashes:
+                continue
+            seen_hashes.add(norm_hash)
+            ch_text = ch_clean
             chunk_counter += 1
             chunk_id = f"{doc_id}_CH{chunk_counter:04d}"
 

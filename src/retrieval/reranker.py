@@ -1,3 +1,5 @@
+import math
+import re
 from typing import List, Dict, Any, Optional
 import numpy as np
 import torch
@@ -6,11 +8,46 @@ from sentence_transformers import CrossEncoder
 from src.config import RERANKER_MODEL_NAME
 from src.database.vector_db import tokenize_vi_medical
 
+# Các mẫu ngôn ngữ nhân-quả & điều kiện lâm sàng (MedCoT-RAG Causal Relevance ψ(d))
+CAUSAL_CLINICAL_PATTERNS = [
+    (re.compile(r"\b(gây\s+ra|dẫn\s+đến|làm\s+tăng\s+nguy\s+cơ|làm\s+nặng\s+thêm|nguyên\s+nhân|cơ\s+chế)\b", re.I), 1.3),
+    (re.compile(r"\b(chống\s+chỉ\s+định|không\s+được\s+dùng|tránh\s+dùng|ngừng\s+thuốc|tạm\s+ngừng|thận\s+trọng)\b", re.I), 1.4),
+    (re.compile(r"\b(giảm\s+liều|liều\s+khởi\s+điểm|liều\s+tối\s+đa|liều\s+ban\s+đầu|liều\s+duy\s+trì|khoảng\s+cách)\b", re.I), 1.2),
+    (re.compile(r"\b(egfr|mlct|mg/kg|ml/phút|mmol/l|giờ|tương\s+tác|tác\s+dụng\s+phụ|độc\s+tính)\b", re.I), 1.1),
+    (re.compile(r"\b(chỉ\s+định\s+khi|tiêu\s+chuẩn|dấu\s+hiệu\s+nguy\s+hiểm|cấp\s+cứu|nhập\s+viện)\b", re.I), 1.2),
+]
+
+# Từ khóa trong query báo hiệu câu hỏi cần suy luận nhân-quả / điều kiện / chống chỉ định
+CAUSAL_QUERY_INTENT_REGEX = re.compile(
+    r"\b(vì\s+sao|tại\s+sao|cơ\s+chế|nguyên\s+nhân|chống\s+chỉ\s+định|tương\s+tác|tác\s+dụng\s+phụ|"
+    r"nguy\s+hiểm|điều\s+kiện|khi\s+nào|liều|ngừng|tránh\s+dùng|egfr|mlct|xuất\s+viện)\b",
+    re.I,
+)
+
+
+def compute_causal_relevance_score(text: str) -> float:
+    """
+    Tính điểm liên quan nhân-quả & cơ chế lâm sàng ψ(d) theo MedCoT-RAG (arXiv:2508.15849):
+      ψ(d) = min(1.0, sum(w_p * I(p in d)) / log(1 + word_count))
+    Chuẩn hóa theo độ dài để tránh thiên vị đoạn văn dài (verbosity bias).
+    """
+    if not text:
+        return 0.0
+    words = text.split()
+    norm = math.log(1.0 + max(len(words), 10))
+    raw_score = 0.0
+    for pat, weight in CAUSAL_CLINICAL_PATTERNS:
+        matches = pat.findall(text)
+        if matches:
+            raw_score += weight * min(len(matches), 3)
+    return min(1.0, raw_score / (norm * 1.4))
+
 
 class CrossEncoderReranker:
     """
-    Bộ Sắp xếp lại Kết quả (Vòng 2 Reranker) sử dụng Cross-Encoder `BAAI/bge-reranker-v2-m3`.
-    Hỗ trợ thêm chế độ Lexical/Clinical Feature Rerank nhanh khi tắt Cross-Encoder trên CPU.
+    Bộ Sắp xếp lại Kết quả (Vòng 2 Reranker):
+      - Hỗ trợ Cross-Encoder `BAAI/bge-reranker-v2-m3`.
+      - Chế độ CPU nhanh (<2ms): kết hợp Dense + BM25 + Header/Bigram Overlap + MedCoT-RAG Causal Score ψ(d).
     """
 
     def __init__(
@@ -45,6 +82,9 @@ class CrossEncoderReranker:
         if not candidates:
             return []
 
+        is_causal_q = bool(CAUSAL_QUERY_INTENT_REGEX.search(query or ""))
+        causal_w = 0.14 if is_causal_q else 0.06
+
         if use_cross_encoder and self.model_name:
             self._ensure_loaded()
             pairs = [
@@ -58,15 +98,19 @@ class CrossEncoderReranker:
             for c, prob in zip(candidates, probs):
                 ce_p = float(prob)
                 base_sc = 0.55 * c.get("dense_score", 0.0) + 0.45 * c.get("bm25_norm_score", 0.0)
+                psi = compute_causal_relevance_score(c.get("content", ""))
                 c["reranker_prob"] = round(ce_p, 4)
-                c["final_score"] = round(0.75 * ce_p + 0.25 * base_sc, 4)
+                c["causal_score"] = round(psi, 4)
+                c["final_score"] = round(0.70 * ce_p + (0.30 - causal_w) * base_sc + causal_w * psi, 4)
         else:
-            # Lexical & Clinical Header Feature Reranker (siêu nhẹ < 2ms trên CPU)
+            # Lexical + Clinical Header + MedCoT-RAG Causal Feature Reranker (< 2ms trên CPU)
             q_tokens = set(tokenize_vi_medical(query, include_bigrams=True))
             q_bigrams = {t for t in q_tokens if "_" in t}
             for c in candidates:
                 d_sc = c.get("dense_score", 0.0)
                 b_sc = c.get("bm25_norm_score", 0.0)
+                psi = compute_causal_relevance_score(c.get("content", ""))
+                c["causal_score"] = round(psi, 4)
                 if q_tokens:
                     hdr_tok = set(tokenize_vi_medical(
                         f"{c.get('document_title_vi', '')} {c.get('topic_title', '')} {c.get('section_title', '')}",
@@ -75,9 +119,16 @@ class CrossEncoderReranker:
                     cnt_tok = set(tokenize_vi_medical(c.get("content", ""), include_bigrams=True))
                     hdr_ov = len(q_tokens & hdr_tok) / len(q_tokens)
                     bg_ov = (len(q_bigrams & (hdr_tok | cnt_tok)) / len(q_bigrams)) if q_bigrams else 0.0
-                    c["final_score"] = round(0.40 * d_sc + 0.30 * b_sc + 0.18 * hdr_ov + 0.12 * bg_ov, 4)
+                    c["final_score"] = round(
+                        (0.38 - causal_w * 0.5) * d_sc
+                        + (0.28 - causal_w * 0.5) * b_sc
+                        + 0.20 * hdr_ov
+                        + 0.14 * bg_ov
+                        + causal_w * psi,
+                        4,
+                    )
                 else:
-                    c["final_score"] = round(0.55 * d_sc + 0.45 * b_sc, 4)
+                    c["final_score"] = round(0.50 * d_sc + 0.40 * b_sc + 0.10 * psi, 4)
 
         candidates.sort(key=lambda x: x["final_score"], reverse=True)
         return candidates[:top_k]
