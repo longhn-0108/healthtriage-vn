@@ -11,7 +11,41 @@ from src.config import (
     TIER4_OPQRST_BANK_JSON,
     TIER5_RED_FLAG_JSON,
 )
-from src.ingestion.cleaner import decode_and_normalize_span
+from src.ingestion.cleaner import decode_and_normalize_span, sanitize_medical_pua_text, fix_otilde_bug
+
+WATERMARK_SIG_RE = re.compile(
+    r"(?:\.kcb_|syt_[a-z0-9_]+_vt_|[a-z0-9._]+\.kcb_[A-Za-z ]+_\d{2}/\d{2}/20\d{2})",
+    re.I,
+)
+
+
+def strip_rotated_watermarks_in_memory(page: pymupdf.Page) -> int:
+    """Xóa chữ ký số / watermark xoay dọc (Cục KCB, Sở Y tế) trên trang in-memory TRƯỚC KHI tách bảng & text."""
+    removed = 0
+    try:
+        d = page.get_text("dict")
+        redacts = []
+        for block in d.get("blocks", []):
+            if block.get("type") != 0:
+                continue
+            for line in block.get("lines", []):
+                dx, dy = line.get("dir", (1.0, 0.0))
+                txt = "".join(s.get("text", "") for s in line.get("spans", [])).strip()
+                is_rotated = abs(dx - 1.0) > 0.15 or abs(dy) > 0.15
+                is_sig_stamp = bool(WATERMARK_SIG_RE.search(txt))
+                if (is_rotated and len(txt) >= 2) or is_sig_stamp:
+                    bbox = line.get("bbox")
+                    if bbox:
+                        redacts.append(pymupdf.Rect(bbox))
+        if redacts:
+            for r in redacts:
+                page.add_redact_annot(r, fill=None)
+            # Chỉ xóa text watermark, giữ nguyên nét vẽ đường kẻ bảng (graphics=0) và ảnh (images=0)
+            page.apply_redactions(images=0, graphics=0)
+            removed = len(redacts)
+    except Exception:
+        return 0
+    return removed
 
 
 def classify_document_metadata(filename: str) -> Dict[str, Any]:
@@ -145,6 +179,7 @@ def extract_markdown_tables_from_page(page: pymupdf.Page) -> List[Dict[str, Any]
             cells = []
             for cell in row:
                 c_txt = "" if cell is None else " ".join(str(cell).replace("|", "/").split())
+                c_txt = fix_otilde_bug(sanitize_medical_pua_text(c_txt))
                 cells.append(c_txt)
             if any(cells):
                 cleaned_rows.append(cells)
@@ -200,6 +235,9 @@ def extract_clean_lines_from_page(
         if block.get("type") != 0:
             continue
         for line in block.get("lines", []):
+            dx, dy = line.get("dir", (1.0, 0.0))
+            if abs(dx - 1.0) > 0.15 or abs(dy) > 0.15:
+                continue
             bbox = line.get("bbox", [0, 0, 0, 0])
             if exclude_bboxes and _bbox_overlaps(bbox, exclude_bboxes):
                 continue

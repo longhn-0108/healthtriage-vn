@@ -1,0 +1,77 @@
+{
+  "input_file": "clinical_retrieval_360_candidates.json",
+  "total_evaluated": 360,
+  "solver_model": "openai/gpt-oss-120b",
+  "judge_model": "qwen/qwen3.8-27b",
+  "elapsed_sec": 0.5,
+  "verdict_counts": {
+    "VERIFIED_GOLD": 339,
+    "MINOR_DIFF_REVIEW": 13,
+    "REJECT_OR_AMBIGUOUS": 8
+  },
+  "deduplicated_removed_count": 1,
+  "deduplicated_removed_ids": [
+    "V3-042"
+  ],
+  "final_gold_count": 338,
+  "by_specialty_breakdown": {
+    "1_Tim_mach_Than_kinh_Cap_cuu": {
+      "total": 48,
+      "VERIFIED_GOLD": 46,
+      "flagged": 2
+    },
+    "2_Duoc_lam_sang_An_toan_thuoc": {
+      "total": 48,
+      "VERIFIED_GOLD": 42,
+      "flagged": 6
+    },
+    "3_Ho_hap_va_Lao": {
+      "total": 42,
+      "VERIFIED_GOLD": 41,
+      "flagged": 1
+    },
+    "4_Truyen_nhiem_Di_ung_Mien_dich": {
+      "total": 42,
+      "VERIFIED_GOLD": 39,
+      "flagged": 3
+    },
+    "5_Noi_tiet_Than_Chuyen_hoa": {
+      "total": 42,
+      "VERIFIED_GOLD": 39,
+      "flagged": 3
+    },
+    "6_Nhi_khoa": {
+      "total": 42,
+      "VERIFIED_GOLD": 40,
+      "flagged": 2
+    },
+    "7_Tieu_hoa_Co_xuong_khop_Huyet_hoc": {
+      "total": 36,
+      "VERIFIED_GOLD": 36,
+      "flagged": 0
+    },
+    "8_San_phu_khoa": {
+      "total": 30,
+      "VERIFIED_GOLD": 28,
+      "flagged": 2
+    },
+    "9_Chuyen_khoa_le": {
+      "total": 30,
+      "VERIFIED_GOLD": 28,
+      "flagged": 2
+    }
+  },
+  "gold_pass_rate_pct": 94.17,
+  "cross_model_agreement_rate_pct": 96.94,
+  "document_grounding_rate_pct": 99.44,
+  "question_clarity_rate_pct": 99.72,
+  "token_usage_this_run": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0
+  },
+  "outputs": {
+    "gold_benchmark": "data/benchmark/clinical_retrieval_gold.json",
+    "flagged_csv": "data/benchmark/clinical_retrieval_flagged.csv"
+  }
+}

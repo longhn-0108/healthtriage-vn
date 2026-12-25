@@ -1,0 +1,18 @@
+[project]
+name = "healthtriage-vn"
+version = "2.0.0"
+description = "Safety-first Vietnamese medical triage and RAG assistant"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["data", "models", "vectorstore", "floorplan", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

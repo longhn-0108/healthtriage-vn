@@ -6,6 +6,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.config import DEFAULT_EMBEDDING_KEY
 from src.generation.dose_verifier import verify_generated_doses
 from src.retrieval.clinical_safety import smart_extract_clinical_section
 from src.retrieval.query_processor import QueryProcessor
@@ -17,7 +18,7 @@ class TestQueryProcessorAndRetriever(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.qp = QueryProcessor()
-        cls.retriever = MedicalHybridRetriever(model_key="e5_base", load_reranker_on_init=False)
+        cls.retriever = MedicalHybridRetriever(model_key=DEFAULT_EMBEDDING_KEY, load_reranker_on_init=False)
 
     def test_tier5_red_flag_true_positive(self):
         res = self.qp.check_red_flags("Bố tôi bị đau thắt ngực dữ dội lan lên tay trái và vã mồ hôi lạnh.")
@@ -99,7 +100,7 @@ class TestQueryProcessorAndRetriever(unittest.TestCase):
 
     def test_hybrid_search_returns_relevant_chunks(self):
         if not self.retriever.vector_store.exists():
-            self.skipTest("Chưa có vectorstore/e5_base (chạy: python src/database/build_vectorstore.py --model-key e5_base)")
+            self.skipTest(f"Chưa có vectorstore/{DEFAULT_EMBEDDING_KEY}")
         hits = self.retriever.search_hybrid(
             query="dấu hiệu cảnh báo sốt xuất huyết Dengue cần nhập viện",
             top_k=3,
@@ -109,6 +110,38 @@ class TestQueryProcessorAndRetriever(unittest.TestCase):
         self.assertEqual(len(hits), 3)
         top_text = (hits[0]["context_header"] + " " + hits[0]["content"]).lower()
         self.assertIn("sốt xuất huyết", top_text)
+
+
+    def test_ddinter_major_interactions(self):
+        out1 = self.qp.process_query("Tôi đang uống Nitroglycerin trị đau thắt ngực, uống thêm Sildenafil có sao không?")
+        codes1 = [w["code"] for w in out1["clinical_safety"]["warnings"]]
+        self.assertIn("DDINTER_NITRATE_PDE5", codes1)
+        self.assertEqual(out1["esi_triage"]["esi_level"], 2)
+
+        out2 = self.qp.process_query("Bố tôi đang uống Lipitor, bác sĩ kê thêm Clarithromycin có tương tác không?")
+        codes2 = [w["code"] for w in out2["clinical_safety"]["warnings"]]
+        self.assertIn("DDINTER_MACROLIDE_STATIN", codes2)
+        self.assertEqual(out2["esi_triage"]["esi_level"], 2)
+
+    def test_context_contradiction_detection(self):
+        out = self.qp.process_query(
+            "Tôi đang mang thai 10 tuần bị đau đầu nhẹ uống thuốc gì?",
+            user_profile={"age": 30, "gender": "Nam"},
+        )
+        codes = [c["code"] for c in out["contradictions"]]
+        self.assertIn("CONTRADICTION_GENDER_PREGNANCY", codes)
+
+    def test_esi_triage_levels_1_to_5(self):
+        e1 = self.qp.process_query("Bố tôi đau thắt ngực dữ dội kèm khó thở và vã mồ hôi lạnh.")
+        self.assertEqual(e1["esi_triage"]["esi_level"], 1)
+        e2 = self.qp.process_query("Tôi uống Panadol chung với Efferalgan có sao không?")
+        self.assertEqual(e2["esi_triage"]["esi_level"], 2)
+        e3 = self.qp.process_query("Ho có đờm 4 ngày, tự mua Augmentin uống được không?")
+        self.assertEqual(e3["esi_triage"]["esi_level"], 3)
+        e4 = self.qp.process_query("Đau đầu nhẹ do căng thẳng, uống Panadol cần lưu ý gì?")
+        self.assertEqual(e4["esi_triage"]["esi_level"], 4)
+        e5 = self.qp.process_query("Cảm ơn bạn nhiều nhé!")
+        self.assertEqual(e5["esi_triage"]["esi_level"], 5)
 
 
 if __name__ == "__main__":

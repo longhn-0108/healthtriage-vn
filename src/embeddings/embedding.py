@@ -9,7 +9,7 @@ from src.config import EMBEDDING_MODELS_CONFIG, DEFAULT_EMBEDDING_KEY
 class EmbeddingModelManager:
     """
     Quản lý mô hình tạo Vector Embedding theo đúng kiến trúc dự án:
-      - Baseline : intfloat/multilingual-e5-base (hoặc e5_base_finetuned)
+      - Baseline : intfloat/multilingual-e5-base (e5_base)
       - Candidate: BAAI/bge-m3
       - Phụ trợ  : intfloat/multilingual-e5-small
     Tự động xử lý prefix ("passage: " / "query: ") và chuẩn hóa L2.

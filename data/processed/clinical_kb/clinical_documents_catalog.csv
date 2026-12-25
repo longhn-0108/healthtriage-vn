@@ -1,66 +1,69 @@
 ﻿doc_id,filename,specialty,authority,publish_year,decision_number,total_pdf_pages,kept_clinical_pages,topics_extracted,skipped_hospital_procedure_topics,total_chunks
-DOC_001,1505_QD-BYT_Ebola_2026.pdf,Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2026,1505/QĐ-BYT,11,9,3,0,21
-DOC_002,162_QD-BYT_Benh_Lao_2024.pdf,Hô hấp - Truyền nhiễm (Lao),"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2024,162/QĐ-BYT,137,134,17,0,419
-DOC_003,1857_Huong_dan_suy_tim_signed_8e519ed3f9.pdf,Tim mạch,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,1857/QĐ-BYT,27,24,4,0,56
-DOC_004,1886_QD-BYT_Huong-dan-dieu-tri-quan-ly-BKLN-trong-dich-COVID19.pdf,Nội tổng quát & Đa khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,1886/QĐ-BYT,18,15,4,0,33
-DOC_005,1f80e317dbde9ceb3691920c502e95ffHuong-dan-Hoat-dong-tri-lieu-Nao-ung-thuy-va-Nut-dot-song.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,59,57,1,0,129
-DOC_006,2057_QD-BYT-Huong-dan-CSSKTT-COVID19.pdf,Tâm thần & Sức khỏe tâm thần,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,2057/QĐ-BYT,15,12,2,0,35
-DOC_007,21084b418fdec54573bcf1a9d4c27c50Huong-dan-cham-soc-y-te-Nao-ung-thuy-va-Nut-dot-song-1.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,72,69,2,0,146
-DOC_008,2147_QD-BYT_Viem_phoi_cong_dong_nguoi_lon_2026.pdf,Hô hấp,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2026,2147/QĐ-BYT,93,86,15,0,186
-DOC_009,2767__QD__HD_chan_doan_va_dieu_tri_COPD_2023final_signed_e5721.pdf,Hô hấp,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2023,2767/QĐ-BYT,87,80,25,0,194
-DOC_010,292_QD-BYT_Tay_chan_mieng_2024.pdf,Nhi khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2024,292/QĐ-BYT,24,3,1,0,1
-DOC_011,3087_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-tien-dai-thao-duong-1.pdf,Nội tiết - Chuyển hóa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,3087/QĐ-BYT,19,13,6,0,20
-DOC_012,3127_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-ung-thu-DD-1.pdf,Ung bướu & Y học hạt nhân,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,3127/QĐ-BYT,39,36,4,0,71
-DOC_013,3128_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-ung-thu-vu.pdf,Ung bướu & Y học hạt nhân,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,3128/QĐ-BYT,60,57,6,0,106
-DOC_014,3129_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-ung-thu-bieu-mo-te-bao-gan.pdf,Ung bướu & Y học hạt nhân,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,3129/QĐ-BYT,36,33,21,0,81
-DOC_015,3130_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-UT-tuyen-tien-liẹt.pdf,Nội tổng quát & Đa khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,3130/QĐ-BYT,36,33,11,0,64
-DOC_016,33d0fd2d911dd8ba0852275841cb8e9bHuong-dan-Hoat-dong-tri-lieu-Chan-thuong-so-nao.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,45,43,1,0,103
-DOC_017,3848_QD-BYT_Sot_xuat_huyet_Dengue_2026.pdf,Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2026,3848/QĐ-BYT,90,85,26,0,172
-DOC_018,3908__QD__ban_hanh_HD_thuyen_tac_huyet_khoi_tinh_mach_signed_12ec6.pdf,Tim mạch - Mạch máu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,3908/QĐ-BYT,81,74,20,0,151
-DOC_019,392b42f573936b2213f1ce73ebe82fa6Huong-dan-Hoat-dong-tri-lieu-Dot-quy.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,45,43,5,0,94
-DOC_020,47c27eaaddc4ae85d2121cce450c7d43Huong-dan-Vat-ly-tri-lieu-Dot-quy.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,41,39,9,0,91
-DOC_021,53644a5fd045718f539d333e24445092Huong-dan-chung-Chan-thuong-so-nao.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,54,52,7,0,121
-DOC_022,55c24896ca7a3101bc8b15b56912ededHuong-dan-Vat-ly-tri-lieu-Chan-thuong-so-nao.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,45,45,8,0,100
-DOC_023,811ad3c79673dbbb33296cb7184d4190Huong-dan-chung-Bai-nao.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,102,101,7,0,228
-DOC_024,8e34f4784af204a4b9c2d8131a48c515Huong-dan-chung-nut-dot-song-va-nao-ung-thuy-1.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,60,57,1,0,120
-DOC_025,BYT__QD_ban_hanh_HDCDT_viem_gan_vi_rut_B_-_final_2_signed_8c1b5.pdf,Tiêu hóa - Gan mật - Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2025,BYT-HD/GT,42,38,21,0,82
-DOC_026,Bản-cuối-20150728-HD-CĐĐT-RHM.pdf,Răng Hàm Mặt,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2015,BYT-HD/GT,208,207,66,0,461
-DOC_027,Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf,Nội tiết - Chuyển hóa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,275,269,73,0,838
-DOC_028,HD-DM-thuốc-điều-trị-tại-nhà-COVID.-2021.08.25.pdf,Nội tổng quát & Đa khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2021,BYT-HD/GT,4,1,1,0,7
-DOC_029,HD_Chan_doan_dieu_tri_Benh_Ho_hap_2012.pdf,Hô hấp,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2012,BYT-HD/GT,225,225,8,0,428
-DOC_030,HD_Chan_doan_dieu_tri_Benh_Mat_2015.pdf,Nhãn khoa (Mắt),"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2015,BYT-HD/GT,143,141,39,0,281
-DOC_031,HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf,Nhi khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2015,BYT-HD/GT,807,805,337,0,1648
-DOC_032,HD_Di_ung_Mien_dich_lam_sang_2026.pdf,Dị ứng - Miễn dịch,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2026,BYT-HD/GT,244,240,67,0,644
-DOC_033,HD_Suy_dinh_duong_cap_tinh_tre_em_0_59_thang_2026.pdf,Nhi khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2026,BYT-HD/GT,44,40,8,0,97
-DOC_034,HDĐT-Cơ-Xương-Khớp.pdf,Cơ xương khớp,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,218,212,87,0,603
-DOC_035,HDĐT-TMH.pdf,Tai Mũi Họng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,299,292,109,0,810
-DOC_036,Huong-dan-chan-doan-dieu-tri-Da-lieu.pdf,Da liễu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,330,328,95,0,668
-DOC_037,Huong-dan-chan-doan-va-xu-tri-Ngo-doc.pdf,Chống độc & Cấp cứu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,228,223,68,0,519
-DOC_038,Hướng-dẫn-chẩn-đoán-và-điều-trị-Hen-phế-quản-người-lớn-và-trẻ-_12-tuổi.pdf,Hô hấp,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,48,38,11,0,97
-DOC_039,Hướng-dẫn-chẩn-đoán-và-điều-trị-Rắn-lục-xanh-đuôi-đỏ.pdf,Chống độc & Cấp cứu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,5,5,2,0,14
-DOC_040,Hướng-dẫn-chẩn-đoán-và-điều-trị-Sản-phụ-khoa.pdf,Sản phụ khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,285,280,71,0,610
-DOC_041,Hướng-dẫn-chẩn-đoán-và-điều-trị-YHHN.pdf,Ung bướu & Y học hạt nhân,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,115,113,32,0,284
-DOC_042,Hướng-dẫn-chẩn-đoán-và-điều-trị-bệnh-viêm-gan-vi-rút-A.pdf,Tiêu hóa - Gan mật - Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,4,3,1,0,15
-DOC_043,Hướng-dẫn-chẩn-đoán-và-điều-trị-bệnh-viêm-gan-vi-rút-D.pdf,Tiêu hóa - Gan mật - Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,4,3,1,0,11
-DOC_044,Hướng-dẫn-chẩn-đoán-và-điều-trị-bệnh-viêm-gan-vi-rút-E.pdf,Tiêu hóa - Gan mật - Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,4,3,1,0,14
-DOC_045,Hướng-dẫn-chẩn-đoán-và-điều-trị-các-bệnh-Thận-Tiết-niệu.pdf,Thận - Tiết niệu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,202,199,68,0,373
-DOC_046,Hướng-dẫn-chẩn-đoán-và-điều-trị-một-số-bệnh-lý-Huyết-học.pdf,Huyết học,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,236,233,125,0,606
-DOC_047,Hướng-dẫn-chẩn-đoán-điều-trị-hồi-sức-tích-cực.pdf,Hồi sức - Cấp cứu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,217,214,48,0,553
-DOC_048,Hướng-dẫn-phòng-chống-MERS-CoV.pdf,Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,97,93,22,0,244
-DOC_049,Hướng-dẫn-sử-dụng-kháng-sinh-Cập-nhật-lần-cuối-khi-in-09.01.2015.pdf,Dược lâm sàng & Sử dụng Kháng sinh,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2015,BYT-HD/GT,277,266,105,0,638
-DOC_050,Hướng-dẫn-thực-hành-dược-lâm-sàng-cho-Dược-sỹ-trong-một-số-bệnh-không-lây-nhiễm.pdf,Dược lâm sàng & Sử dụng Kháng sinh,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,372,361,46,0,676
-DOC_051,Hướng-dẫn-xử-trí-tiêu-chảy-ở-trẻ-em.pdf,Nhi khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,53,50,15,0,121
-DOC_052,QD-ban-hanh-HD-benh-than-giai-doan-cuoi-final.signed.pdf,Thận - Tiết niệu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,14,11,9,0,26
-DOC_053,QD_ban_hanh_HD_chan_doan__dieu_tri_benh_than_man_va_mot_so_benh_ly_than__2024_08_12_f0584.pdf,Thận - Tiết niệu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2024,2388/QĐ-BYT,192,180,54,0,444
-DOC_054,Sản Huế.pdf,Sản phụ khoa,Trường Đại học Y Dược Huế - Bộ môn Phụ Sản,2020,BYT-HD/GT,415,411,246,6,1329
-DOC_055,Triệu chứng học nội khoa tập 1 YHN.pdf,"Đa khoa - Triệu chứng học (Cấp cứu, Hô hấp, Tim mạch, Cơ xương khớp, Thận)",Trường Đại học Y Hà Nội - Bộ môn Nội tổng hợp,2020,BYT-HD/GT,568,556,132,31,1521
-DOC_056,Triệu chứng học nội khoa tập 2 YHN.pdf,"Đa khoa - Triệu chứng học (Tiêu hóa, Huyết học, Nội tiết, Thần kinh, Lão khoa)",Trường Đại học Y Hà Nội - Bộ môn Nội tổng hợp,2020,BYT-HD/GT,500,489,191,25,1345
-DOC_057,Truyen-nhiem-1.pdf,Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,86,78,25,0,205
-DOC_058,b206d1c72982007dea1c6084b2f4600aHuong-dan-chung-Dot-quy.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2007,BYT-HD/GT,63,62,3,0,144
-DOC_059,bc36faa61127d3458392b6715a28a51fHuong-dan-Vat-ly-tri-lieu-Nao-ung-thuy-va-Nut-dot-song.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,64,62,2,0,101
-DOC_060,c2.-Tài-liệu-đào-tạo-Cấp-cứu-cơ-bản.pdf,Hồi sức - Cấp cứu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,148,143,21,0,292
-DOC_061,c4810db98f1a7bde8f8da08d9679c424Huong-dan-vat-ly-tri-lieu-Bai-nao.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,96,95,4,0,220
-DOC_062,d040522af4470e3bb5bbe8782ea8a300Huong-dan-cham-soc-dieu-duong-Nao-ung-thuy-va-Nut-dot-song-2.pdf,Thần kinh - Phục hồi chức năng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,52,50,4,0,79
-DOC_063,huong_dan_chan_doan_dieu_tri_tha.pdf,Tim mạch,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,19,18,8,0,34
-DOC_064,huongdanchandoan-dieu-tri-viem-da-day-sung.pdf,Da liễu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,5,5,5,0,18
-DOC_065,quyet-dinh-5481-qd-byt-huong-dan-chan-doan-va-dieu-tri-dai-thao-duong-tip-2_11120219.pdf,Nội tiết - Chuyển hóa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2021,5481/QĐ-BYT,77,69,19,0,192
+DOC_001,162_QD-BYT_Benh_Lao_2024.pdf,Hô hấp - Truyền nhiễm (Lao),"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2024,162/QĐ-BYT,137,134,17,0,418
+DOC_002,1857_Huong_dan_suy_tim_signed_8e519ed3f9.pdf,Tim mạch,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,1857/QĐ-BYT,27,25,8,0,52
+DOC_003,1886_QD-BYT_Huong-dan-dieu-tri-quan-ly-BKLN-trong-dich-COVID19.pdf,Nội tổng quát & Đa khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,1886/QĐ-BYT,18,15,4,0,33
+DOC_004,2057_QD-BYT-Huong-dan-CSSKTT-COVID19.pdf,Tâm thần & Sức khỏe tâm thần,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,2057/QĐ-BYT,15,12,2,0,35
+DOC_005,2058_QD-BYT_Roi_loan_tam_than_2020.pdf,Nội tổng quát & Đa khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,2058/QĐ-BYT,198,193,49,0,551
+DOC_006,2147_QD-BYT_Viem_phoi_cong_dong_nguoi_lon_2026.pdf,Hô hấp,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2026,2147/QĐ-BYT,93,86,15,0,186
+DOC_007,2767__QD__HD_chan_doan_va_dieu_tri_COPD_2023final_signed_e5721.pdf,Hô hấp,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2023,2767/QĐ-BYT,87,81,27,0,165
+DOC_008,3087_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-tien-dai-thao-duong-1.pdf,Nội tiết - Chuyển hóa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,3087/QĐ-BYT,19,13,6,0,20
+DOC_009,3848_QD-BYT_Sot_xuat_huyet_Dengue_2026.pdf,Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2026,3848/QĐ-BYT,90,84,23,0,141
+DOC_010,3908__QD__ban_hanh_HD_thuyen_tac_huyet_khoi_tinh_mach_signed_12ec6.pdf,Tim mạch - Mạch máu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,3908/QĐ-BYT,81,74,21,0,130
+DOC_011,BYT__QD_ban_hanh_HDCDT_viem_gan_vi_rut_B_-_final_2_signed_8c1b5.pdf,Tiêu hóa - Gan mật - Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2025,BYT-HD/GT,42,38,23,0,74
+DOC_012,Bản-cuối-20150728-HD-CĐĐT-RHM.pdf,Răng Hàm Mặt,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2015,BYT-HD/GT,208,207,66,0,461
+DOC_013,Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf,Nội tiết - Chuyển hóa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,275,269,73,0,838
+DOC_014,HD-DM-thuốc-điều-trị-tại-nhà-COVID.-2021.08.25.pdf,Nội tổng quát & Đa khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2021,BYT-HD/GT,4,2,2,0,6
+DOC_015,HD_Chan_doan_dieu_tri_Benh_Ho_hap_2012.pdf,Hô hấp,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2012,BYT-HD/GT,225,225,8,0,428
+DOC_016,HD_Chan_doan_dieu_tri_Benh_Mat_2015.pdf,Nhãn khoa (Mắt),"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2015,BYT-HD/GT,143,141,39,0,281
+DOC_017,HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf,Nhi khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2015,BYT-HD/GT,807,805,337,0,1648
+DOC_018,HD_Di_ung_Mien_dich_lam_sang_2026.pdf,Dị ứng - Miễn dịch,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2026,BYT-HD/GT,244,240,67,0,644
+DOC_019,HD_Suy_dinh_duong_cap_tinh_tre_em_0_59_thang_2026.pdf,Nhi khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2026,BYT-HD/GT,44,39,8,0,86
+DOC_020,HDĐT-Cơ-Xương-Khớp.pdf,Cơ xương khớp,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,218,212,87,0,603
+DOC_021,HDĐT-TMH.pdf,Tai Mũi Họng,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,299,292,109,0,810
+DOC_022,Huong-dan-chan-doan-dieu-tri-Da-lieu.pdf,Da liễu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,330,328,95,0,668
+DOC_023,Huong-dan-chan-doan-va-xu-tri-Ngo-doc.pdf,Chống độc & Cấp cứu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,228,223,68,0,518
+DOC_024,Hướng-dẫn-chẩn-đoán-và-điều-trị-Hen-phế-quản-người-lớn-và-trẻ-_12-tuổi.pdf,Hô hấp,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,48,38,11,0,97
+DOC_025,Hướng-dẫn-chẩn-đoán-và-điều-trị-Rắn-lục-xanh-đuôi-đỏ.pdf,Chống độc & Cấp cứu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,5,5,2,0,14
+DOC_026,Hướng-dẫn-chẩn-đoán-và-điều-trị-Sản-phụ-khoa.pdf,Sản phụ khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,285,280,71,0,610
+DOC_027,Hướng-dẫn-chẩn-đoán-và-điều-trị-bệnh-viêm-gan-vi-rút-A.pdf,Tiêu hóa - Gan mật - Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,4,3,1,0,15
+DOC_028,Hướng-dẫn-chẩn-đoán-và-điều-trị-bệnh-viêm-gan-vi-rút-D.pdf,Tiêu hóa - Gan mật - Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,4,3,1,0,11
+DOC_029,Hướng-dẫn-chẩn-đoán-và-điều-trị-bệnh-viêm-gan-vi-rút-E.pdf,Tiêu hóa - Gan mật - Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,4,3,1,0,14
+DOC_030,Hướng-dẫn-chẩn-đoán-và-điều-trị-các-bệnh-Thận-Tiết-niệu.pdf,Thận - Tiết niệu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,202,199,68,0,373
+DOC_031,Hướng-dẫn-chẩn-đoán-và-điều-trị-một-số-bệnh-lý-Huyết-học.pdf,Huyết học,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,236,232,125,0,606
+DOC_032,Hướng-dẫn-sử-dụng-kháng-sinh-Cập-nhật-lần-cuối-khi-in-09.01.2015.pdf,Dược lâm sàng & Sử dụng Kháng sinh,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2015,BYT-HD/GT,277,266,105,0,640
+DOC_033,Hướng-dẫn-thực-hành-dược-lâm-sàng-cho-Dược-sỹ-trong-một-số-bệnh-không-lây-nhiễm.pdf,Dược lâm sàng & Sử dụng Kháng sinh,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,372,359,42,0,672
+DOC_034,Hướng-dẫn-xử-trí-tiêu-chảy-ở-trẻ-em.pdf,Nhi khoa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,53,50,14,0,120
+DOC_035,QD_ban_hanh_HD_chan_doan__dieu_tri_benh_than_man_va_mot_so_benh_ly_than__2024_08_12_f0584.pdf,Thận - Tiết niệu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2024,2388/QĐ-BYT,192,179,58,0,382
+DOC_036,Sản Huế.pdf,Sản phụ khoa,Trường Đại học Y Dược Huế - Bộ môn Phụ Sản,2020,BYT-HD/GT,415,411,246,6,1329
+DOC_037,Triệu chứng học nội khoa tập 1 YHN.pdf,"Đa khoa - Triệu chứng học (Cấp cứu, Hô hấp, Tim mạch, Cơ xương khớp, Thận)",Trường Đại học Y Hà Nội - Bộ môn Nội tổng hợp,2020,BYT-HD/GT,568,556,132,31,1521
+DOC_038,Triệu chứng học nội khoa tập 2 YHN.pdf,"Đa khoa - Triệu chứng học (Tiêu hóa, Huyết học, Nội tiết, Thần kinh, Lão khoa)",Trường Đại học Y Hà Nội - Bộ môn Nội tổng hợp,2020,BYT-HD/GT,500,489,191,25,1345
+DOC_039,Truyen-nhiem-1.pdf,Truyền nhiễm,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,86,78,25,0,205
+DOC_040,c2.-Tài-liệu-đào-tạo-Cấp-cứu-cơ-bản.pdf,Hồi sức - Cấp cứu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,148,143,21,0,292
+DOC_041,huong_dan_chan_doan_dieu_tri_tha.pdf,Tim mạch,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,19,18,8,0,34
+DOC_042,huongdanchandoan-dieu-tri-viem-da-day-sung.pdf,Da liễu,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2020,BYT-HD/GT,5,5,5,0,18
+DOC_043,quyet-dinh-5481-qd-byt-huong-dan-chan-doan-va-dieu-tri-dai-thao-duong-tip-2_11120219.pdf,Nội tiết - Chuyển hóa,"Bộ Y tế - Cục Quản lý Khám, chữa bệnh",2021,5481/QĐ-BYT,77,69,19,0,192
+DOC_HOME_01,home_care_cam_lanh_cum_nhe.json,Hô hấp - Chăm sóc ban đầu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,3,3,1,0,3
+DOC_HOME_02,home_care_sot_nguoi_lon.json,Nội tổng quát - Chăm sóc ban đầu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,3,3,1,0,3
+DOC_HOME_03,home_care_tieu_chay_nguoi_lon.json,Tiêu hóa - Chăm sóc ban đầu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,3,3,1,0,3
+DOC_HOME_04,home_care_dau_da_day_gerd.json,Tiêu hóa - Chăm sóc ban đầu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,3,3,1,0,3
+DOC_HOME_05,home_care_tao_bon_ibs.json,Tiêu hóa - Chăm sóc ban đầu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_06,home_care_dau_dau_tien_dinh.json,Thần kinh - Chăm sóc ban đầu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,3,3,1,0,3
+DOC_HOME_07,home_care_mat_ngu_cang_thang.json,Tâm thần & Sức khỏe tâm thần,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_08,home_care_so_cuu_sinh_hoat.json,Hồi sức - Cấp cứu & Chăm sóc ban đầu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_09,home_care_sot_xuat_huyet_tai_nha.json,Truyền nhiễm - Chăm sóc ban đầu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,3,3,1,0,3
+DOC_HOME_10,home_care_tay_chan_mieng_tai_nha.json,Nhi khoa - Truyền nhiễm,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_11,home_care_viem_hong_amidan.json,Tai Mũi Họng - Chăm sóc ban đầu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_12,home_care_viem_mui_di_ung_xoang.json,Tai Mũi Họng - Dị ứng,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_13,home_care_ho_cap_phe_quan.json,Hô hấp - Chăm sóc ban đầu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_14,home_care_dau_lung_co_vai_gay.json,Cơ xương khớp - Chăm sóc ban đầu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_15,home_care_me_day_viem_da.json,Da liễu - Dị ứng,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_16,home_care_nhiem_trung_tiet_nieu.json,Thận - Tiết niệu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_17,home_care_dau_mat_do.json,Nhãn khoa - Chăm sóc ban đầu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_18,home_care_dau_bung_kinh.json,Sản phụ khoa - Chăm sóc ban đầu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_19,home_care_tang_huyet_ap_tai_nha.json,Tim mạch - Chăm sóc ban đầu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_20,home_care_dai_thao_duong_tai_nha.json,Nội tiết - Chuyển hóa,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_21,home_care_nhiet_mieng_dau_rang.json,Răng Hàm Mặt - Chăm sóc ban đầu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_22,home_care_sot_sau_tiem_chung_tre.json,Nhi khoa - Chăm sóc ban đầu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_23,home_care_chay_mau_cam.json,Tai Mũi Họng - Sơ cứu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_24,home_care_bong_gan_chan_thuong_nhe.json,Cơ xương khớp - Sơ cứu,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2
+DOC_HOME_25,home_care_ngo_doc_thuc_pham_non_oi.json,Tiêu hóa - Chống độc,BYT / VNAGE / WHO / NHS (Curated Home-Care),2026,HOME-CARE-GUIDE,2,2,1,0,2

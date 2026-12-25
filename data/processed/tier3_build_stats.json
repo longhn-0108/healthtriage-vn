@@ -1,29 +1,146 @@
 {
-  "total_pdfs_processed": 65,
-  "total_chunks": 20034,
-  "table_markdown_chunks": 1803,
-  "restricted_inpatient_chunks": 4883,
-  "patient_safe_chunks": 15151,
-  "global_duplicates_removed": 72,
-  "short_chunks_under_100": 296,
-  "lowercase_start_chunks": 3344,
-  "lowercase_start_ratio": 0.1669,
+  "dav_otc": {
+    "before": 5210,
+    "removed_revoked": 0,
+    "after": 5210
+  },
+  "total_pdfs_processed": 43,
+  "total_chunks": 17342,
+  "table_markdown_chunks": 1607,
+  "restricted_inpatient_chunks": 4293,
+  "global_duplicates_removed": 11,
+  "remaining_control_char_chunks": 0,
+  "remaining_kcb_watermark_chunks": 0,
+  "suspicious_low_chunk_pdfs": [
+    {
+      "filename": "home_care_cam_lanh_cum_nhe.json",
+      "chunks": 3,
+      "pages": 3
+    },
+    {
+      "filename": "home_care_sot_nguoi_lon.json",
+      "chunks": 3,
+      "pages": 3
+    },
+    {
+      "filename": "home_care_tieu_chay_nguoi_lon.json",
+      "chunks": 3,
+      "pages": 3
+    },
+    {
+      "filename": "home_care_dau_da_day_gerd.json",
+      "chunks": 3,
+      "pages": 3
+    },
+    {
+      "filename": "home_care_tao_bon_ibs.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_dau_dau_tien_dinh.json",
+      "chunks": 3,
+      "pages": 3
+    },
+    {
+      "filename": "home_care_mat_ngu_cang_thang.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_so_cuu_sinh_hoat.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_sot_xuat_huyet_tai_nha.json",
+      "chunks": 3,
+      "pages": 3
+    },
+    {
+      "filename": "home_care_tay_chan_mieng_tai_nha.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_viem_hong_amidan.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_viem_mui_di_ung_xoang.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_ho_cap_phe_quan.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_dau_lung_co_vai_gay.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_me_day_viem_da.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_nhiem_trung_tiet_nieu.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_dau_mat_do.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_dau_bung_kinh.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_tang_huyet_ap_tai_nha.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_dai_thao_duong_tai_nha.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_nhiet_mieng_dau_rang.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_sot_sau_tiem_chung_tre.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_chay_mau_cam.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_bong_gan_chan_thuong_nhe.json",
+      "chunks": 2,
+      "pages": 2
+    },
+    {
+      "filename": "home_care_ngo_doc_thuc_pham_non_oi.json",
+      "chunks": 2,
+      "pages": 2
+    }
+  ],
   "docs": [
     {
       "doc_id": "DOC_001",
-      "filename": "1505_QD-BYT_Ebola_2026.pdf",
-      "specialty": "Truyền nhiễm",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2026,
-      "decision_number": "1505/QĐ-BYT",
-      "total_pdf_pages": 11,
-      "kept_clinical_pages": 9,
-      "topics_extracted": 3,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 21
-    },
-    {
-      "doc_id": "DOC_002",
       "filename": "162_QD-BYT_Benh_Lao_2024.pdf",
       "specialty": "Hô hấp - Truyền nhiễm (Lao)",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -33,23 +150,23 @@
       "kept_clinical_pages": 134,
       "topics_extracted": 17,
       "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 419
+      "total_chunks": 418
     },
     {
-      "doc_id": "DOC_003",
+      "doc_id": "DOC_002",
       "filename": "1857_Huong_dan_suy_tim_signed_8e519ed3f9.pdf",
       "specialty": "Tim mạch",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
       "publish_year": 2020,
       "decision_number": "1857/QĐ-BYT",
       "total_pdf_pages": 27,
-      "kept_clinical_pages": 24,
-      "topics_extracted": 4,
+      "kept_clinical_pages": 25,
+      "topics_extracted": 8,
       "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 56
+      "total_chunks": 52
     },
     {
-      "doc_id": "DOC_004",
+      "doc_id": "DOC_003",
       "filename": "1886_QD-BYT_Huong-dan-dieu-tri-quan-ly-BKLN-trong-dich-COVID19.pdf",
       "specialty": "Nội tổng quát & Đa khoa",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -62,20 +179,7 @@
       "total_chunks": 33
     },
     {
-      "doc_id": "DOC_005",
-      "filename": "1f80e317dbde9ceb3691920c502e95ffHuong-dan-Hoat-dong-tri-lieu-Nao-ung-thuy-va-Nut-dot-song.pdf",
-      "specialty": "Thần kinh - Phục hồi chức năng",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 59,
-      "kept_clinical_pages": 57,
-      "topics_extracted": 1,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 129
-    },
-    {
-      "doc_id": "DOC_006",
+      "doc_id": "DOC_004",
       "filename": "2057_QD-BYT-Huong-dan-CSSKTT-COVID19.pdf",
       "specialty": "Tâm thần & Sức khỏe tâm thần",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -88,20 +192,20 @@
       "total_chunks": 35
     },
     {
-      "doc_id": "DOC_007",
-      "filename": "21084b418fdec54573bcf1a9d4c27c50Huong-dan-cham-soc-y-te-Nao-ung-thuy-va-Nut-dot-song-1.pdf",
-      "specialty": "Thần kinh - Phục hồi chức năng",
+      "doc_id": "DOC_005",
+      "filename": "2058_QD-BYT_Roi_loan_tam_than_2020.pdf",
+      "specialty": "Nội tổng quát & Đa khoa",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
       "publish_year": 2020,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 72,
-      "kept_clinical_pages": 69,
-      "topics_extracted": 2,
+      "decision_number": "2058/QĐ-BYT",
+      "total_pdf_pages": 198,
+      "kept_clinical_pages": 193,
+      "topics_extracted": 49,
       "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 146
+      "total_chunks": 551
     },
     {
-      "doc_id": "DOC_008",
+      "doc_id": "DOC_006",
       "filename": "2147_QD-BYT_Viem_phoi_cong_dong_nguoi_lon_2026.pdf",
       "specialty": "Hô hấp",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -114,33 +218,20 @@
       "total_chunks": 186
     },
     {
-      "doc_id": "DOC_009",
+      "doc_id": "DOC_007",
       "filename": "2767__QD__HD_chan_doan_va_dieu_tri_COPD_2023final_signed_e5721.pdf",
       "specialty": "Hô hấp",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
       "publish_year": 2023,
       "decision_number": "2767/QĐ-BYT",
       "total_pdf_pages": 87,
-      "kept_clinical_pages": 80,
-      "topics_extracted": 25,
+      "kept_clinical_pages": 81,
+      "topics_extracted": 27,
       "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 194
+      "total_chunks": 165
     },
     {
-      "doc_id": "DOC_010",
-      "filename": "292_QD-BYT_Tay_chan_mieng_2024.pdf",
-      "specialty": "Nhi khoa",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2024,
-      "decision_number": "292/QĐ-BYT",
-      "total_pdf_pages": 24,
-      "kept_clinical_pages": 3,
-      "topics_extracted": 1,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 1
-    },
-    {
-      "doc_id": "DOC_011",
+      "doc_id": "DOC_008",
       "filename": "3087_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-tien-dai-thao-duong-1.pdf",
       "specialty": "Nội tiết - Chuyển hóa",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -153,85 +244,20 @@
       "total_chunks": 20
     },
     {
-      "doc_id": "DOC_012",
-      "filename": "3127_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-ung-thu-DD-1.pdf",
-      "specialty": "Ung bướu & Y học hạt nhân",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "3127/QĐ-BYT",
-      "total_pdf_pages": 39,
-      "kept_clinical_pages": 36,
-      "topics_extracted": 4,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 71
-    },
-    {
-      "doc_id": "DOC_013",
-      "filename": "3128_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-ung-thu-vu.pdf",
-      "specialty": "Ung bướu & Y học hạt nhân",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "3128/QĐ-BYT",
-      "total_pdf_pages": 60,
-      "kept_clinical_pages": 57,
-      "topics_extracted": 6,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 106
-    },
-    {
-      "doc_id": "DOC_014",
-      "filename": "3129_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-ung-thu-bieu-mo-te-bao-gan.pdf",
-      "specialty": "Ung bướu & Y học hạt nhân",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "3129/QĐ-BYT",
-      "total_pdf_pages": 36,
-      "kept_clinical_pages": 33,
-      "topics_extracted": 21,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 81
-    },
-    {
-      "doc_id": "DOC_015",
-      "filename": "3130_QD-BYT_Huong-dan-chan-doan-va-dieu-tri-UT-tuyen-tien-liẹt.pdf",
-      "specialty": "Nội tổng quát & Đa khoa",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "3130/QĐ-BYT",
-      "total_pdf_pages": 36,
-      "kept_clinical_pages": 33,
-      "topics_extracted": 11,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 64
-    },
-    {
-      "doc_id": "DOC_016",
-      "filename": "33d0fd2d911dd8ba0852275841cb8e9bHuong-dan-Hoat-dong-tri-lieu-Chan-thuong-so-nao.pdf",
-      "specialty": "Thần kinh - Phục hồi chức năng",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 45,
-      "kept_clinical_pages": 43,
-      "topics_extracted": 1,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 103
-    },
-    {
-      "doc_id": "DOC_017",
+      "doc_id": "DOC_009",
       "filename": "3848_QD-BYT_Sot_xuat_huyet_Dengue_2026.pdf",
       "specialty": "Truyền nhiễm",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
       "publish_year": 2026,
       "decision_number": "3848/QĐ-BYT",
       "total_pdf_pages": 90,
-      "kept_clinical_pages": 85,
-      "topics_extracted": 26,
+      "kept_clinical_pages": 84,
+      "topics_extracted": 23,
       "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 172
+      "total_chunks": 141
     },
     {
-      "doc_id": "DOC_018",
+      "doc_id": "DOC_010",
       "filename": "3908__QD__ban_hanh_HD_thuyen_tac_huyet_khoi_tinh_mach_signed_12ec6.pdf",
       "specialty": "Tim mạch - Mạch máu",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -239,90 +265,12 @@
       "decision_number": "3908/QĐ-BYT",
       "total_pdf_pages": 81,
       "kept_clinical_pages": 74,
-      "topics_extracted": 20,
+      "topics_extracted": 21,
       "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 151
+      "total_chunks": 130
     },
     {
-      "doc_id": "DOC_019",
-      "filename": "392b42f573936b2213f1ce73ebe82fa6Huong-dan-Hoat-dong-tri-lieu-Dot-quy.pdf",
-      "specialty": "Thần kinh - Phục hồi chức năng",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 45,
-      "kept_clinical_pages": 43,
-      "topics_extracted": 5,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 94
-    },
-    {
-      "doc_id": "DOC_020",
-      "filename": "47c27eaaddc4ae85d2121cce450c7d43Huong-dan-Vat-ly-tri-lieu-Dot-quy.pdf",
-      "specialty": "Thần kinh - Phục hồi chức năng",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 41,
-      "kept_clinical_pages": 39,
-      "topics_extracted": 9,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 91
-    },
-    {
-      "doc_id": "DOC_021",
-      "filename": "53644a5fd045718f539d333e24445092Huong-dan-chung-Chan-thuong-so-nao.pdf",
-      "specialty": "Thần kinh - Phục hồi chức năng",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 54,
-      "kept_clinical_pages": 52,
-      "topics_extracted": 7,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 121
-    },
-    {
-      "doc_id": "DOC_022",
-      "filename": "55c24896ca7a3101bc8b15b56912ededHuong-dan-Vat-ly-tri-lieu-Chan-thuong-so-nao.pdf",
-      "specialty": "Thần kinh - Phục hồi chức năng",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 45,
-      "kept_clinical_pages": 45,
-      "topics_extracted": 8,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 100
-    },
-    {
-      "doc_id": "DOC_023",
-      "filename": "811ad3c79673dbbb33296cb7184d4190Huong-dan-chung-Bai-nao.pdf",
-      "specialty": "Thần kinh - Phục hồi chức năng",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 102,
-      "kept_clinical_pages": 101,
-      "topics_extracted": 7,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 228
-    },
-    {
-      "doc_id": "DOC_024",
-      "filename": "8e34f4784af204a4b9c2d8131a48c515Huong-dan-chung-nut-dot-song-va-nao-ung-thuy-1.pdf",
-      "specialty": "Thần kinh - Phục hồi chức năng",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 60,
-      "kept_clinical_pages": 57,
-      "topics_extracted": 1,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 120
-    },
-    {
-      "doc_id": "DOC_025",
+      "doc_id": "DOC_011",
       "filename": "BYT__QD_ban_hanh_HDCDT_viem_gan_vi_rut_B_-_final_2_signed_8c1b5.pdf",
       "specialty": "Tiêu hóa - Gan mật - Truyền nhiễm",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -330,12 +278,12 @@
       "decision_number": "BYT-HD/GT",
       "total_pdf_pages": 42,
       "kept_clinical_pages": 38,
-      "topics_extracted": 21,
+      "topics_extracted": 23,
       "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 82
+      "total_chunks": 74
     },
     {
-      "doc_id": "DOC_026",
+      "doc_id": "DOC_012",
       "filename": "Bản-cuối-20150728-HD-CĐĐT-RHM.pdf",
       "specialty": "Răng Hàm Mặt",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -348,7 +296,7 @@
       "total_chunks": 461
     },
     {
-      "doc_id": "DOC_027",
+      "doc_id": "DOC_013",
       "filename": "Chẩn-đoán-và-điều-trị-bệnh-Nội-tiết-chuyển-hóa.pdf",
       "specialty": "Nội tiết - Chuyển hóa",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -361,20 +309,20 @@
       "total_chunks": 838
     },
     {
-      "doc_id": "DOC_028",
+      "doc_id": "DOC_014",
       "filename": "HD-DM-thuốc-điều-trị-tại-nhà-COVID.-2021.08.25.pdf",
       "specialty": "Nội tổng quát & Đa khoa",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
       "publish_year": 2021,
       "decision_number": "BYT-HD/GT",
       "total_pdf_pages": 4,
-      "kept_clinical_pages": 1,
-      "topics_extracted": 1,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 2,
       "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 7
+      "total_chunks": 6
     },
     {
-      "doc_id": "DOC_029",
+      "doc_id": "DOC_015",
       "filename": "HD_Chan_doan_dieu_tri_Benh_Ho_hap_2012.pdf",
       "specialty": "Hô hấp",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -387,7 +335,7 @@
       "total_chunks": 428
     },
     {
-      "doc_id": "DOC_030",
+      "doc_id": "DOC_016",
       "filename": "HD_Chan_doan_dieu_tri_Benh_Mat_2015.pdf",
       "specialty": "Nhãn khoa (Mắt)",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -400,7 +348,7 @@
       "total_chunks": 281
     },
     {
-      "doc_id": "DOC_031",
+      "doc_id": "DOC_017",
       "filename": "HD_Chan_doan_dieu_tri_Benh_Tre_em_2015.pdf",
       "specialty": "Nhi khoa",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -413,7 +361,7 @@
       "total_chunks": 1648
     },
     {
-      "doc_id": "DOC_032",
+      "doc_id": "DOC_018",
       "filename": "HD_Di_ung_Mien_dich_lam_sang_2026.pdf",
       "specialty": "Dị ứng - Miễn dịch",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -426,20 +374,20 @@
       "total_chunks": 644
     },
     {
-      "doc_id": "DOC_033",
+      "doc_id": "DOC_019",
       "filename": "HD_Suy_dinh_duong_cap_tinh_tre_em_0_59_thang_2026.pdf",
       "specialty": "Nhi khoa",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
       "publish_year": 2026,
       "decision_number": "BYT-HD/GT",
       "total_pdf_pages": 44,
-      "kept_clinical_pages": 40,
+      "kept_clinical_pages": 39,
       "topics_extracted": 8,
       "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 97
+      "total_chunks": 86
     },
     {
-      "doc_id": "DOC_034",
+      "doc_id": "DOC_020",
       "filename": "HDĐT-Cơ-Xương-Khớp.pdf",
       "specialty": "Cơ xương khớp",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -452,7 +400,7 @@
       "total_chunks": 603
     },
     {
-      "doc_id": "DOC_035",
+      "doc_id": "DOC_021",
       "filename": "HDĐT-TMH.pdf",
       "specialty": "Tai Mũi Họng",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -465,7 +413,7 @@
       "total_chunks": 810
     },
     {
-      "doc_id": "DOC_036",
+      "doc_id": "DOC_022",
       "filename": "Huong-dan-chan-doan-dieu-tri-Da-lieu.pdf",
       "specialty": "Da liễu",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -478,7 +426,7 @@
       "total_chunks": 668
     },
     {
-      "doc_id": "DOC_037",
+      "doc_id": "DOC_023",
       "filename": "Huong-dan-chan-doan-va-xu-tri-Ngo-doc.pdf",
       "specialty": "Chống độc & Cấp cứu",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -488,10 +436,10 @@
       "kept_clinical_pages": 223,
       "topics_extracted": 68,
       "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 519
+      "total_chunks": 518
     },
     {
-      "doc_id": "DOC_038",
+      "doc_id": "DOC_024",
       "filename": "Hướng-dẫn-chẩn-đoán-và-điều-trị-Hen-phế-quản-người-lớn-và-trẻ-_12-tuổi.pdf",
       "specialty": "Hô hấp",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -504,7 +452,7 @@
       "total_chunks": 97
     },
     {
-      "doc_id": "DOC_039",
+      "doc_id": "DOC_025",
       "filename": "Hướng-dẫn-chẩn-đoán-và-điều-trị-Rắn-lục-xanh-đuôi-đỏ.pdf",
       "specialty": "Chống độc & Cấp cứu",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -517,7 +465,7 @@
       "total_chunks": 14
     },
     {
-      "doc_id": "DOC_040",
+      "doc_id": "DOC_026",
       "filename": "Hướng-dẫn-chẩn-đoán-và-điều-trị-Sản-phụ-khoa.pdf",
       "specialty": "Sản phụ khoa",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -530,20 +478,7 @@
       "total_chunks": 610
     },
     {
-      "doc_id": "DOC_041",
-      "filename": "Hướng-dẫn-chẩn-đoán-và-điều-trị-YHHN.pdf",
-      "specialty": "Ung bướu & Y học hạt nhân",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 115,
-      "kept_clinical_pages": 113,
-      "topics_extracted": 32,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 284
-    },
-    {
-      "doc_id": "DOC_042",
+      "doc_id": "DOC_027",
       "filename": "Hướng-dẫn-chẩn-đoán-và-điều-trị-bệnh-viêm-gan-vi-rút-A.pdf",
       "specialty": "Tiêu hóa - Gan mật - Truyền nhiễm",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -556,7 +491,7 @@
       "total_chunks": 15
     },
     {
-      "doc_id": "DOC_043",
+      "doc_id": "DOC_028",
       "filename": "Hướng-dẫn-chẩn-đoán-và-điều-trị-bệnh-viêm-gan-vi-rút-D.pdf",
       "specialty": "Tiêu hóa - Gan mật - Truyền nhiễm",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -569,7 +504,7 @@
       "total_chunks": 11
     },
     {
-      "doc_id": "DOC_044",
+      "doc_id": "DOC_029",
       "filename": "Hướng-dẫn-chẩn-đoán-và-điều-trị-bệnh-viêm-gan-vi-rút-E.pdf",
       "specialty": "Tiêu hóa - Gan mật - Truyền nhiễm",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -582,7 +517,7 @@
       "total_chunks": 14
     },
     {
-      "doc_id": "DOC_045",
+      "doc_id": "DOC_030",
       "filename": "Hướng-dẫn-chẩn-đoán-và-điều-trị-các-bệnh-Thận-Tiết-niệu.pdf",
       "specialty": "Thận - Tiết niệu",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -595,46 +530,20 @@
       "total_chunks": 373
     },
     {
-      "doc_id": "DOC_046",
+      "doc_id": "DOC_031",
       "filename": "Hướng-dẫn-chẩn-đoán-và-điều-trị-một-số-bệnh-lý-Huyết-học.pdf",
       "specialty": "Huyết học",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
       "publish_year": 2020,
       "decision_number": "BYT-HD/GT",
       "total_pdf_pages": 236,
-      "kept_clinical_pages": 233,
+      "kept_clinical_pages": 232,
       "topics_extracted": 125,
       "skipped_hospital_procedure_topics": 0,
       "total_chunks": 606
     },
     {
-      "doc_id": "DOC_047",
-      "filename": "Hướng-dẫn-chẩn-đoán-điều-trị-hồi-sức-tích-cực.pdf",
-      "specialty": "Hồi sức - Cấp cứu",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 217,
-      "kept_clinical_pages": 214,
-      "topics_extracted": 48,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 553
-    },
-    {
-      "doc_id": "DOC_048",
-      "filename": "Hướng-dẫn-phòng-chống-MERS-CoV.pdf",
-      "specialty": "Truyền nhiễm",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 97,
-      "kept_clinical_pages": 93,
-      "topics_extracted": 22,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 244
-    },
-    {
-      "doc_id": "DOC_049",
+      "doc_id": "DOC_032",
       "filename": "Hướng-dẫn-sử-dụng-kháng-sinh-Cập-nhật-lần-cuối-khi-in-09.01.2015.pdf",
       "specialty": "Dược lâm sàng & Sử dụng Kháng sinh",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -644,23 +553,23 @@
       "kept_clinical_pages": 266,
       "topics_extracted": 105,
       "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 638
+      "total_chunks": 640
     },
     {
-      "doc_id": "DOC_050",
+      "doc_id": "DOC_033",
       "filename": "Hướng-dẫn-thực-hành-dược-lâm-sàng-cho-Dược-sỹ-trong-một-số-bệnh-không-lây-nhiễm.pdf",
       "specialty": "Dược lâm sàng & Sử dụng Kháng sinh",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
       "publish_year": 2020,
       "decision_number": "BYT-HD/GT",
       "total_pdf_pages": 372,
-      "kept_clinical_pages": 361,
-      "topics_extracted": 46,
+      "kept_clinical_pages": 359,
+      "topics_extracted": 42,
       "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 676
+      "total_chunks": 672
     },
     {
-      "doc_id": "DOC_051",
+      "doc_id": "DOC_034",
       "filename": "Hướng-dẫn-xử-trí-tiêu-chảy-ở-trẻ-em.pdf",
       "specialty": "Nhi khoa",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -668,38 +577,25 @@
       "decision_number": "BYT-HD/GT",
       "total_pdf_pages": 53,
       "kept_clinical_pages": 50,
-      "topics_extracted": 15,
+      "topics_extracted": 14,
       "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 121
+      "total_chunks": 120
     },
     {
-      "doc_id": "DOC_052",
-      "filename": "QD-ban-hanh-HD-benh-than-giai-doan-cuoi-final.signed.pdf",
-      "specialty": "Thận - Tiết niệu",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 14,
-      "kept_clinical_pages": 11,
-      "topics_extracted": 9,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 26
-    },
-    {
-      "doc_id": "DOC_053",
+      "doc_id": "DOC_035",
       "filename": "QD_ban_hanh_HD_chan_doan__dieu_tri_benh_than_man_va_mot_so_benh_ly_than__2024_08_12_f0584.pdf",
       "specialty": "Thận - Tiết niệu",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
       "publish_year": 2024,
       "decision_number": "2388/QĐ-BYT",
       "total_pdf_pages": 192,
-      "kept_clinical_pages": 180,
-      "topics_extracted": 54,
+      "kept_clinical_pages": 179,
+      "topics_extracted": 58,
       "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 444
+      "total_chunks": 382
     },
     {
-      "doc_id": "DOC_054",
+      "doc_id": "DOC_036",
       "filename": "Sản Huế.pdf",
       "specialty": "Sản phụ khoa",
       "authority": "Trường Đại học Y Dược Huế - Bộ môn Phụ Sản",
@@ -712,7 +608,7 @@
       "total_chunks": 1329
     },
     {
-      "doc_id": "DOC_055",
+      "doc_id": "DOC_037",
       "filename": "Triệu chứng học nội khoa tập 1 YHN.pdf",
       "specialty": "Đa khoa - Triệu chứng học (Cấp cứu, Hô hấp, Tim mạch, Cơ xương khớp, Thận)",
       "authority": "Trường Đại học Y Hà Nội - Bộ môn Nội tổng hợp",
@@ -725,7 +621,7 @@
       "total_chunks": 1521
     },
     {
-      "doc_id": "DOC_056",
+      "doc_id": "DOC_038",
       "filename": "Triệu chứng học nội khoa tập 2 YHN.pdf",
       "specialty": "Đa khoa - Triệu chứng học (Tiêu hóa, Huyết học, Nội tiết, Thần kinh, Lão khoa)",
       "authority": "Trường Đại học Y Hà Nội - Bộ môn Nội tổng hợp",
@@ -738,7 +634,7 @@
       "total_chunks": 1345
     },
     {
-      "doc_id": "DOC_057",
+      "doc_id": "DOC_039",
       "filename": "Truyen-nhiem-1.pdf",
       "specialty": "Truyền nhiễm",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -751,33 +647,7 @@
       "total_chunks": 205
     },
     {
-      "doc_id": "DOC_058",
-      "filename": "b206d1c72982007dea1c6084b2f4600aHuong-dan-chung-Dot-quy.pdf",
-      "specialty": "Thần kinh - Phục hồi chức năng",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2007,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 63,
-      "kept_clinical_pages": 62,
-      "topics_extracted": 3,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 144
-    },
-    {
-      "doc_id": "DOC_059",
-      "filename": "bc36faa61127d3458392b6715a28a51fHuong-dan-Vat-ly-tri-lieu-Nao-ung-thuy-va-Nut-dot-song.pdf",
-      "specialty": "Thần kinh - Phục hồi chức năng",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 64,
-      "kept_clinical_pages": 62,
-      "topics_extracted": 2,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 101
-    },
-    {
-      "doc_id": "DOC_060",
+      "doc_id": "DOC_040",
       "filename": "c2.-Tài-liệu-đào-tạo-Cấp-cứu-cơ-bản.pdf",
       "specialty": "Hồi sức - Cấp cứu",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -790,33 +660,7 @@
       "total_chunks": 292
     },
     {
-      "doc_id": "DOC_061",
-      "filename": "c4810db98f1a7bde8f8da08d9679c424Huong-dan-vat-ly-tri-lieu-Bai-nao.pdf",
-      "specialty": "Thần kinh - Phục hồi chức năng",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 96,
-      "kept_clinical_pages": 95,
-      "topics_extracted": 4,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 220
-    },
-    {
-      "doc_id": "DOC_062",
-      "filename": "d040522af4470e3bb5bbe8782ea8a300Huong-dan-cham-soc-dieu-duong-Nao-ung-thuy-va-Nut-dot-song-2.pdf",
-      "specialty": "Thần kinh - Phục hồi chức năng",
-      "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
-      "publish_year": 2020,
-      "decision_number": "BYT-HD/GT",
-      "total_pdf_pages": 52,
-      "kept_clinical_pages": 50,
-      "topics_extracted": 4,
-      "skipped_hospital_procedure_topics": 0,
-      "total_chunks": 79
-    },
-    {
-      "doc_id": "DOC_063",
+      "doc_id": "DOC_041",
       "filename": "huong_dan_chan_doan_dieu_tri_tha.pdf",
       "specialty": "Tim mạch",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -829,7 +673,7 @@
       "total_chunks": 34
     },
     {
-      "doc_id": "DOC_064",
+      "doc_id": "DOC_042",
       "filename": "huongdanchandoan-dieu-tri-viem-da-day-sung.pdf",
       "specialty": "Da liễu",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -842,7 +686,7 @@
       "total_chunks": 18
     },
     {
-      "doc_id": "DOC_065",
+      "doc_id": "DOC_043",
       "filename": "quyet-dinh-5481-qd-byt-huong-dan-chan-doan-va-dieu-tri-dai-thao-duong-tip-2_11120219.pdf",
       "specialty": "Nội tiết - Chuyển hóa",
       "authority": "Bộ Y tế - Cục Quản lý Khám, chữa bệnh",
@@ -853,6 +697,331 @@
       "topics_extracted": 19,
       "skipped_hospital_procedure_topics": 0,
       "total_chunks": 192
+    },
+    {
+      "doc_id": "DOC_HOME_01",
+      "filename": "home_care_cam_lanh_cum_nhe.json",
+      "specialty": "Hô hấp - Chăm sóc ban đầu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 3,
+      "kept_clinical_pages": 3,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 3
+    },
+    {
+      "doc_id": "DOC_HOME_02",
+      "filename": "home_care_sot_nguoi_lon.json",
+      "specialty": "Nội tổng quát - Chăm sóc ban đầu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 3,
+      "kept_clinical_pages": 3,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 3
+    },
+    {
+      "doc_id": "DOC_HOME_03",
+      "filename": "home_care_tieu_chay_nguoi_lon.json",
+      "specialty": "Tiêu hóa - Chăm sóc ban đầu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 3,
+      "kept_clinical_pages": 3,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 3
+    },
+    {
+      "doc_id": "DOC_HOME_04",
+      "filename": "home_care_dau_da_day_gerd.json",
+      "specialty": "Tiêu hóa - Chăm sóc ban đầu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 3,
+      "kept_clinical_pages": 3,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 3
+    },
+    {
+      "doc_id": "DOC_HOME_05",
+      "filename": "home_care_tao_bon_ibs.json",
+      "specialty": "Tiêu hóa - Chăm sóc ban đầu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_06",
+      "filename": "home_care_dau_dau_tien_dinh.json",
+      "specialty": "Thần kinh - Chăm sóc ban đầu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 3,
+      "kept_clinical_pages": 3,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 3
+    },
+    {
+      "doc_id": "DOC_HOME_07",
+      "filename": "home_care_mat_ngu_cang_thang.json",
+      "specialty": "Tâm thần & Sức khỏe tâm thần",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_08",
+      "filename": "home_care_so_cuu_sinh_hoat.json",
+      "specialty": "Hồi sức - Cấp cứu & Chăm sóc ban đầu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_09",
+      "filename": "home_care_sot_xuat_huyet_tai_nha.json",
+      "specialty": "Truyền nhiễm - Chăm sóc ban đầu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 3,
+      "kept_clinical_pages": 3,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 3
+    },
+    {
+      "doc_id": "DOC_HOME_10",
+      "filename": "home_care_tay_chan_mieng_tai_nha.json",
+      "specialty": "Nhi khoa - Truyền nhiễm",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_11",
+      "filename": "home_care_viem_hong_amidan.json",
+      "specialty": "Tai Mũi Họng - Chăm sóc ban đầu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_12",
+      "filename": "home_care_viem_mui_di_ung_xoang.json",
+      "specialty": "Tai Mũi Họng - Dị ứng",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_13",
+      "filename": "home_care_ho_cap_phe_quan.json",
+      "specialty": "Hô hấp - Chăm sóc ban đầu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_14",
+      "filename": "home_care_dau_lung_co_vai_gay.json",
+      "specialty": "Cơ xương khớp - Chăm sóc ban đầu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_15",
+      "filename": "home_care_me_day_viem_da.json",
+      "specialty": "Da liễu - Dị ứng",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_16",
+      "filename": "home_care_nhiem_trung_tiet_nieu.json",
+      "specialty": "Thận - Tiết niệu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_17",
+      "filename": "home_care_dau_mat_do.json",
+      "specialty": "Nhãn khoa - Chăm sóc ban đầu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_18",
+      "filename": "home_care_dau_bung_kinh.json",
+      "specialty": "Sản phụ khoa - Chăm sóc ban đầu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_19",
+      "filename": "home_care_tang_huyet_ap_tai_nha.json",
+      "specialty": "Tim mạch - Chăm sóc ban đầu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_20",
+      "filename": "home_care_dai_thao_duong_tai_nha.json",
+      "specialty": "Nội tiết - Chuyển hóa",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_21",
+      "filename": "home_care_nhiet_mieng_dau_rang.json",
+      "specialty": "Răng Hàm Mặt - Chăm sóc ban đầu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_22",
+      "filename": "home_care_sot_sau_tiem_chung_tre.json",
+      "specialty": "Nhi khoa - Chăm sóc ban đầu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_23",
+      "filename": "home_care_chay_mau_cam.json",
+      "specialty": "Tai Mũi Họng - Sơ cứu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_24",
+      "filename": "home_care_bong_gan_chan_thuong_nhe.json",
+      "specialty": "Cơ xương khớp - Sơ cứu",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
+    },
+    {
+      "doc_id": "DOC_HOME_25",
+      "filename": "home_care_ngo_doc_thuc_pham_non_oi.json",
+      "specialty": "Tiêu hóa - Chống độc",
+      "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+      "publish_year": 2026,
+      "decision_number": "HOME-CARE-GUIDE",
+      "total_pdf_pages": 2,
+      "kept_clinical_pages": 2,
+      "topics_extracted": 1,
+      "skipped_hospital_procedure_topics": 0,
+      "total_chunks": 2
     }
   ]
 }

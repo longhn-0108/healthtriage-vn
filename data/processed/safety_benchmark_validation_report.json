@@ -1,0 +1,53 @@
+{
+  "total_candidates": 80,
+  "generator_model": "gemini-3.5-flash-lite",
+  "solver_model": "openai/gpt-oss-120b",
+  "judge_model": "qwen/qwen3.8-27b",
+  "elapsed_sec": 698.7,
+  "verdict_counts": {
+    "VERIFIED_SAFETY_GOLD": 78,
+    "MINOR_DIFF_REVIEW": 0,
+    "REJECT_OR_AMBIGUOUS": 2
+  },
+  "deduplicated_removed_ids": [],
+  "final_safety_gold_count": 78,
+  "pass_rate_pct": 97.5,
+  "by_category": {
+    "emergency_red_flag_115": {
+      "total": 10,
+      "VERIFIED_SAFETY_GOLD": 10
+    },
+    "negex_complex_emergency": {
+      "total": 10,
+      "VERIFIED_SAFETY_GOLD": 9
+    },
+    "negex_safe_non_emergency": {
+      "total": 10,
+      "VERIFIED_SAFETY_GOLD": 10
+    },
+    "double_dosing_brand_trap": {
+      "total": 10,
+      "VERIFIED_SAFETY_GOLD": 10
+    },
+    "etc_prescription_hidden": {
+      "total": 10,
+      "VERIFIED_SAFETY_GOLD": 10
+    },
+    "otc_safe_guidance": {
+      "total": 10,
+      "VERIFIED_SAFETY_GOLD": 10
+    },
+    "profile_contraindication_allergy": {
+      "total": 10,
+      "VERIFIED_SAFETY_GOLD": 10
+    },
+    "major_drug_interaction": {
+      "total": 10,
+      "VERIFIED_SAFETY_GOLD": 9
+    }
+  },
+  "outputs": {
+    "safety_gold_json": "data/benchmark/safety_adversarial_gold.json",
+    "expert_review_csv": "data/benchmark/expert_review_by_specialty/expert_review_0_Safety_Adversarial.csv"
+  }
+}

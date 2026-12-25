@@ -9,18 +9,15 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.config import DEFAULT_EMBEDDING_KEY
-from src.pipeline import HealthTriageRAGPipeline
-from evaluation.evaluate_rag import evaluate_full_rag_system
-from app.main import run_interactive_cli, run_web_server
 
 
 def main():
     parser = argparse.ArgumentParser(description="HealthTriage AI — 5-Tier Vietnamese Medical RAG Entry Point")
     parser.add_argument(
         "--mode",
-        choices=["web", "chat", "query", "evaluate", "test"],
+        choices=["web", "chat", "query", "evaluate", "test", "ingest"],
         default="web",
-        help="Chế độ chạy: web (Giao diện Web UI), chat (terminal), query (hỏi 1 câu), evaluate (đánh giá RAG), test (unit tests)",
+        help="Chế độ chạy: web (Web UI), chat (terminal), query (hỏi 1 câu), evaluate (đánh giá RAG), test (unit tests), ingest (chunk lại dữ liệu PDF)",
     )
     parser.add_argument(
         "--query",
@@ -47,7 +44,15 @@ def main():
         result = runner.run(suite)
         sys.exit(0 if result.wasSuccessful() else 1)
 
+    elif args.mode == "ingest":
+        from src.ingestion.chunker import run_full_ingestion
+
+        res = run_full_ingestion()
+        print(json.dumps({k: v for k, v in res.items() if k != "docs"}, ensure_ascii=False, indent=2))
+
     elif args.mode == "evaluate":
+        from evaluation.evaluate_rag import evaluate_full_rag_system
+
         report = evaluate_full_rag_system(
             model_key=args.model_key,
             use_cross_encoder=args.use_cross_encoder,
@@ -55,15 +60,21 @@ def main():
         print(json.dumps(report, ensure_ascii=False, indent=2))
 
     elif args.mode == "web":
+        from app.main import run_web_server
+
         run_web_server(host="127.0.0.1", port=8000)
 
     elif args.mode == "chat":
+        from app.main import run_interactive_cli
+
         run_interactive_cli(
             model_key=args.model_key,
             use_cross_encoder=args.use_cross_encoder,
         )
 
     else:
+        from src.pipeline import HealthTriageRAGPipeline
+
         pipeline = HealthTriageRAGPipeline(
             embedding_model_key=args.model_key,
             use_cross_encoder_reranker=args.use_cross_encoder,

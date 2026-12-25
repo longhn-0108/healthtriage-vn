@@ -867,7 +867,7 @@ async function loadAdminDashboard(passcode) {
     <div class="metric-card">
       <div class="label-sm">Kho Tri thức Phác đồ Bộ Y tế</div>
       <div class="metric-val">${data.total_chunks.toLocaleString()}</div>
-      <div class="body-sm" style="color:var(--text-secondary);">Đoạn văn từ 64 PDF Bộ Y tế &amp; Giáo trình</div>
+      <div class="body-sm" style="color:var(--text-secondary);">Đoạn văn từ 66 PDF Bộ Y tế &amp; 8 tài liệu Home Care</div>
     </div>
     <div class="metric-card">
       <div class="label-sm">Dược thư Quốc gia</div>

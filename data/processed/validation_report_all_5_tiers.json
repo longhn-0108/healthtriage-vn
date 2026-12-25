@@ -4,7 +4,7 @@
   "tiers_summary": {
     "Tier_1_DAV_OTC_Registry": {
       "path": "data/raw/dav_otc/dav_otc_registry.json",
-      "total_records": 5232,
+      "total_records": 5210,
       "unicode_nfc_compliance": "100.0%",
       "missing_critical_fields": 0,
       "circular_07_2017_mapped_keys": 2372
@@ -20,12 +20,14 @@
       "remaining_pua_or_garbled_chars": 0
     },
     "Tier_3_Clinical_Guidelines_And_Textbooks_KB": {
-      "path": "data/processed/clinical_kb/tier3_clinical_knowledge_chunks.json",
-      "total_digital_pdfs": 64,
-      "total_semantic_chunks": 18394,
-      "specialties_covered": 24,
-      "patient_safe_chunks": 14461,
-      "restricted_inpatient_regimen_chunks": 3933,
+      "path": "data/chunks/tier3_clinical_knowledge_chunks.json",
+      "total_digital_pdfs": 43,
+      "total_home_care_docs": 25,
+      "total_semantic_chunks": 17342,
+      "markdown_table_chunks": 1607,
+      "specialties_covered": 28,
+      "patient_safe_chunks": 13049,
+      "restricted_inpatient_chunks": 4293,
       "remaining_tcvn3_errors": 0,
       "remaining_latin_horn_errors": 0,
       "remaining_pua_symbol_errors": 0

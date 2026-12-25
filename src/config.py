@@ -48,8 +48,6 @@ TIER5_RED_FLAG_CSV = PROCESSED_DATA_DIR / "guardrails" / "tier5_red_flag_summary
 DISCLAIMERS_JSON = PROCESSED_DATA_DIR / "guardrails" / "disclaimer_and_policy_templates.json"
 SYSTEM_PROMPTS_JSON = PROCESSED_DATA_DIR / "guardrails" / "system_prompts_and_clinical_style.json"
 
-FINETUNE_EMB_TRAIN_JSONL = PROCESSED_DATA_DIR / "finetune_embedding" / "train_triplets.jsonl"
-FINETUNE_EMB_VAL_JSONL = PROCESSED_DATA_DIR / "finetune_embedding" / "val_triplets.jsonl"
 BENCHMARK_MODEL_JSON = BENCHMARK_DIR / "model.json"
 
 # Kho lưu trữ Vector & BM25 Local
@@ -64,29 +62,9 @@ MODELS_DIR = PROJECT_ROOT / "models"
 #    Reranker:
 #      └── BAAI/bge-reranker-v2-m3
 #    LLM generator:
-#      ├── Local demo      : Qwen/Qwen2.5-3B-Instruct (Ollama qwen2.5:3b hoặc HF local)
-#      └── Fine-tune target: Qwen/Qwen2.5-3B-Instruct bằng QLoRA
+#      └── Local / Prompt-Grounded: Qwen/Qwen2.5-7B-Instruct (Ollama qwen2.5:7b, không fine-tune QLoRA)
 # ==============================================================================
-FINETUNED_E5_BASE_DIR = MODELS_DIR / "embeddings" / "e5_base_finetuned"
-FINETUNED_BGE_M3_DIR = MODELS_DIR / "embeddings" / "bge_m3_finetuned"
-
 EMBEDDING_MODELS_CONFIG: Dict[str, Dict[str, Any]] = {
-    "e5_base": {
-        "model_name": "intfloat/multilingual-e5-base",
-        "passage_prefix": "passage: ",
-        "query_prefix": "query: ",
-        "batch_size": 32,
-        "max_seq_length": 512,
-        "vectorstore_subdir": VECTORSTORE_DIR / "e5_base",
-    },
-    "e5_base_finetuned": {
-        "model_name": str(FINETUNED_E5_BASE_DIR) if FINETUNED_E5_BASE_DIR.exists() else "intfloat/multilingual-e5-base",
-        "passage_prefix": "passage: ",
-        "query_prefix": "query: ",
-        "batch_size": 32,
-        "max_seq_length": 384,
-        "vectorstore_subdir": VECTORSTORE_DIR / "e5_base_finetuned",
-    },
     "bge_m3": {
         "model_name": "BAAI/bge-m3",
         "passage_prefix": "",
@@ -95,29 +73,29 @@ EMBEDDING_MODELS_CONFIG: Dict[str, Dict[str, Any]] = {
         "max_seq_length": 1024,
         "vectorstore_subdir": VECTORSTORE_DIR / "bge_m3",
     },
-    "bge_m3_finetuned": {
-        "model_name": str(FINETUNED_BGE_M3_DIR) if FINETUNED_BGE_M3_DIR.exists() else "BAAI/bge-m3",
-        "passage_prefix": "",
-        "query_prefix": "",
-        "batch_size": 16,
-        "max_seq_length": 1024,
-        "vectorstore_subdir": VECTORSTORE_DIR / "bge_m3_finetuned",
+    "e5_base": {
+        "model_name": "intfloat/multilingual-e5-base",
+        "passage_prefix": "passage: ",
+        "query_prefix": "query: ",
+        "batch_size": 32,
+        "max_seq_length": 512,
+        "vectorstore_subdir": VECTORSTORE_DIR / "e5_base",
     },
 }
 
-DEFAULT_EMBEDDING_KEY = os.getenv("EMBEDDING_MODEL_KEY", "e5_base")
-RERANKER_MODEL_NAME = os.getenv("RERANKER_MODEL_NAME", "BAAI/bge-reranker-v2-m3")
+# Cấu hình mặc định duy nhất của dự án (BAAI/bge-m3 gốc, đã chốt từ Phase 2)
+DEFAULT_EMBEDDING_KEY = "bge_m3"
+RERANKER_MODEL_NAME = "BAAI/bge-reranker-v2-m3"
 
-# Cấu hình LLM Generator (Qwen2.5-3B-Instruct)
-LLM_HF_MODEL_NAME = os.getenv("LLM_HF_MODEL_NAME", "Qwen/Qwen2.5-3B-Instruct")
-LLM_OLLAMA_MODEL_NAME = os.getenv("LLM_OLLAMA_MODEL_NAME", "qwen2.5:3b")
+# Cấu hình LLM Generator mặc định duy nhất (Qwen2.5-7B-Instruct — Prompt-Grounded, không fine-tune)
+LLM_HF_MODEL_NAME = "Qwen/Qwen2.5-7B-Instruct"
+LLM_OLLAMA_MODEL_NAME = "qwen2.5:7b"
 LLM_OLLAMA_BASE_URL = os.getenv("LLM_OLLAMA_BASE_URL", "http://localhost:11434")
-LLM_QLORA_ADAPTER_DIR = MODELS_DIR / "llm" / "qwen25_3b_qlora"
 
-# Tham số Hybrid Search & Reranking mặc định
-DEFAULT_TOP_K = int(os.getenv("RAG_TOP_K", "4"))
-DEFAULT_CANDIDATE_POOL = int(os.getenv("RAG_CANDIDATE_POOL", "30"))
+# Tham số Hybrid Search & Reranking mặc định (đồng bộ với SPEC.md)
+DEFAULT_TOP_K = int(os.getenv("RAG_TOP_K", "3"))
+DEFAULT_CANDIDATE_POOL = int(os.getenv("RAG_CANDIDATE_POOL", "40"))
 DEFAULT_RERANK_TOP_N = int(os.getenv("RAG_RERANK_TOP_N", "8"))
-DENSE_WEIGHT = float(os.getenv("RAG_DENSE_WEIGHT", "0.5"))
-BM25_WEIGHT = float(os.getenv("RAG_BM25_WEIGHT", "0.5"))
+DENSE_WEIGHT = float(os.getenv("RAG_DENSE_WEIGHT", "0.65"))
+BM25_WEIGHT = float(os.getenv("RAG_BM25_WEIGHT", "0.35"))
 RRF_K = int(os.getenv("RAG_RRF_K", "60"))

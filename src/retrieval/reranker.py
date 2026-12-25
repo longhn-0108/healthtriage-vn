@@ -27,8 +27,8 @@ CAUSAL_QUERY_INTENT_REGEX = re.compile(
 
 def compute_causal_relevance_score(text: str) -> float:
     """
-    Tính điểm liên quan nhân-quả & cơ chế lâm sàng ψ(d) theo MedCoT-RAG (arXiv:2508.15849):
-      ψ(d) = min(1.0, sum(w_p * I(p in d)) / log(1 + word_count))
+    Rule-based Clinical Keyword Weighting (lấy cảm hứng từ MedCoT-RAG, arXiv:2508.15849):
+      ψ(d) = min(1.0, sum(w_p * I(p in d)) / (1.4 * log(1 + word_count)))
     Chuẩn hóa theo độ dài để tránh thiên vị đoạn văn dài (verbosity bias).
     """
     if not text:
@@ -47,7 +47,7 @@ class CrossEncoderReranker:
     """
     Bộ Sắp xếp lại Kết quả (Vòng 2 Reranker):
       - Hỗ trợ Cross-Encoder `BAAI/bge-reranker-v2-m3`.
-      - Chế độ CPU nhanh (<2ms): kết hợp Dense + BM25 + Header/Bigram Overlap + MedCoT-RAG Causal Score ψ(d).
+      - Chế độ CPU nhanh (<2ms): kết hợp Dense + BM25 + Header/Bigram Overlap + Rule-based Clinical Keyword Weighting.
     """
 
     def __init__(
@@ -66,11 +66,20 @@ class CrossEncoderReranker:
 
     def _ensure_loaded(self) -> None:
         if self.model is None and self.model_name:
-            self.model = CrossEncoder(
-                self.model_name,
-                max_length=self.max_length,
-                device=self.device,
-            )
+            try:
+                self.model = CrossEncoder(
+                    self.model_name,
+                    max_length=self.max_length,
+                    device=self.device,
+                    model_kwargs={"low_cpu_mem_usage": True},
+                )
+            except OSError as exc:
+                print(
+                    f"[Cảnh báo Reranker] Không đủ RAM/Pagefile để nạp {self.model_name} ({exc}). "
+                    "Tự động chuyển sang CPU Lexical + Clinical Keyword Reranker."
+                )
+                self.model = None
+                self.model_name = None
 
     def rerank(
         self,
@@ -87,6 +96,7 @@ class CrossEncoderReranker:
 
         if use_cross_encoder and self.model_name:
             self._ensure_loaded()
+        if use_cross_encoder and self.model is not None:
             pairs = [
                 (query, f"{c.get('context_header', '')}\n{c.get('content', '')}")
                 for c in candidates

@@ -7,15 +7,14 @@ from src.config import (
     LLM_HF_MODEL_NAME,
     LLM_OLLAMA_MODEL_NAME,
     LLM_OLLAMA_BASE_URL,
-    LLM_QLORA_ADAPTER_DIR,
 )
 
 
 class MedicalLLMGenerator:
     """
     Bộ Sinh Câu Trả Lời Y Khoa hỗ trợ kiến trúc LLM của dự án:
-      1. Local Demo qua Ollama (`qwen2.5:3b`)
-      2. Local HuggingFace (`Qwen/Qwen2.5-3B-Instruct`) + tuỳ chọn nạp `QLoRA Adapter` đã Fine-tune
+      1. Local Demo qua Ollama (`qwen2.5:7b`, Prompt-Grounded)
+      2. Local HuggingFace (`Qwen/Qwen2.5-7B-Instruct`, Prompt-Grounded)
       3. Chế độ Evidence-Grounded Structured Fallback (khi chạy test nhanh không bật LLM server)
     """
 
@@ -31,9 +30,7 @@ class MedicalLLMGenerator:
         self.backend = backend
         self.ollama_model = ollama_model
         self.hf_model_name = hf_model_name
-        self.qlora_adapter_dir = qlora_adapter_dir or (
-            str(LLM_QLORA_ADAPTER_DIR) if LLM_QLORA_ADAPTER_DIR.exists() else None
-        )
+        self.qlora_adapter_dir = qlora_adapter_dir
         self.temperature = temperature
         self.max_new_tokens = max_new_tokens
 
@@ -102,7 +99,7 @@ class MedicalLLMGenerator:
                 "repeat_penalty": 1.05,
                 "repeat_last_n": 64,
                 "num_predict": self.max_new_tokens,
-                "num_ctx": 4096,
+                "num_ctx": 2048,
             },
         }
         resp = requests.post(f"{LLM_OLLAMA_BASE_URL}/api/chat", json=payload, timeout=120)
@@ -125,7 +122,7 @@ class MedicalLLMGenerator:
                 "repeat_penalty": 1.05,
                 "repeat_last_n": 64,
                 "num_predict": self.max_new_tokens,
-                "num_ctx": 4096,
+                "num_ctx": 2048,
             },
         }
         line_buf = ""

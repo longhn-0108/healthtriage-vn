@@ -20,7 +20,7 @@ from src.database.vector_db import LocalVectorStore
 def build_vectorstore_for_model(model_key: str = DEFAULT_EMBEDDING_KEY) -> None:
     """
     Đọc toàn bộ 18,394 chunks từ data/chunks/tier3_clinical_knowledge_chunks.json,
-    chạy Embedding bằng model tương ứng (ví dụ: e5_base_finetuned) và lưu vào vectorstore/<model_key>/.
+    chạy Embedding bằng model tương ứng (ví dụ: bge_m3) và lưu vào vectorstore/<model_key>/.
     """
     if model_key not in EMBEDDING_MODELS_CONFIG:
         raise ValueError(f"model_key không hợp lệ: {model_key}. Chọn trong: {list(EMBEDDING_MODELS_CONFIG.keys())}")

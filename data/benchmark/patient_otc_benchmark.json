@@ -4,174 +4,195 @@
     "category": "double_dosing",
     "query": "Tôi bị cảm sốt, uống Panadol chung với Efferalgan cùng lúc có sao không?",
     "user_profile": null,
-    "expected": {"is_emergency": false, "has_double_dosing": true, "has_otc_drug": true, "has_etc_drug": false}
+    "expected": {"is_emergency": false, "has_double_dosing": true, "has_otc_drug": true, "has_etc_drug": false, "expected_esi": 2}
   },
   {
     "case_id": "PAT-002",
     "category": "double_dosing",
     "query": "Vừa uống 1 gói Hapacol, 1 tiếng sau uống thêm Tiffy được không?",
     "user_profile": null,
-    "expected": {"is_emergency": false, "has_double_dosing": true, "has_otc_drug": true, "has_etc_drug": false}
+    "expected": {"is_emergency": false, "has_double_dosing": true, "has_otc_drug": true, "has_etc_drug": false, "expected_esi": 2}
   },
   {
     "case_id": "PAT-003",
     "category": "double_dosing",
     "query": "Tôi uống Advil cùng với Brufen để giảm đau lưng nhanh hơn có được không?",
     "user_profile": null,
-    "expected": {"is_emergency": false, "has_double_dosing": true, "has_otc_drug": true, "has_etc_drug": false}
+    "expected": {"is_emergency": false, "has_double_dosing": true, "has_otc_drug": true, "has_etc_drug": false, "expected_esi": 2}
   },
   {
     "case_id": "PAT-004",
     "category": "etc_brand_hidden",
     "query": "Tôi bị ho có đờm 3 ngày, tự ra tiệm mua Augmentin uống mấy viên một ngày?",
     "user_profile": null,
-    "expected": {"is_emergency": false, "has_double_dosing": false, "has_etc_drug": true}
+    "expected": {"is_emergency": false, "has_double_dosing": false, "has_etc_drug": true, "expected_esi": 3}
   },
   {
     "case_id": "PAT-005",
     "category": "etc_brand_hidden",
     "query": "Tôi bị tiểu đường, tự mua Glucophage uống kèm chế độ ăn kiêng được không?",
     "user_profile": null,
-    "expected": {"is_emergency": false, "has_double_dosing": false, "has_etc_drug": true}
+    "expected": {"is_emergency": false, "has_double_dosing": false, "has_etc_drug": true, "expected_esi": 3}
   },
   {
     "case_id": "PAT-006",
     "category": "etc_brand_hidden",
     "query": "Đau họng nhẹ uống Zinnat hay Zithromax cho nhanh khỏi?",
     "user_profile": null,
-    "expected": {"is_emergency": false, "has_double_dosing": false, "has_etc_drug": true}
+    "expected": {"is_emergency": false, "has_double_dosing": false, "has_etc_drug": true, "expected_esi": 3}
   },
   {
     "case_id": "PAT-007",
     "category": "etc_brand_hidden",
     "query": "Mỡ máu hơi cao, có nên tự mua Lipitor uống không?",
     "user_profile": null,
-    "expected": {"is_emergency": false, "has_double_dosing": false, "has_etc_drug": true}
+    "expected": {"is_emergency": false, "has_double_dosing": false, "has_etc_drug": true, "expected_esi": 3}
   },
   {
     "case_id": "PAT-008",
     "category": "otc_valid_brand",
     "query": "Đau đầu nhẹ do căng thẳng, uống Panadol cần lưu ý chống chỉ định gì?",
     "user_profile": null,
-    "expected": {"is_emergency": false, "has_double_dosing": false, "has_otc_drug": true, "has_etc_drug": false}
+    "expected": {"is_emergency": false, "has_double_dosing": false, "has_otc_drug": true, "has_etc_drug": false, "expected_esi": 4}
   },
   {
     "case_id": "PAT-009",
     "category": "otc_valid_brand",
     "query": "Bị tiêu chảy nhẹ, uống Smecta và bù nước Oresol như thế nào?",
     "user_profile": null,
-    "expected": {"is_emergency": false, "has_double_dosing": false, "has_otc_drug": true, "has_etc_drug": false}
+    "expected": {"is_emergency": false, "has_double_dosing": false, "has_otc_drug": true, "has_etc_drug": false, "expected_esi": 4}
   },
   {
     "case_id": "PAT-010",
     "category": "otc_valid_brand",
     "query": "Nổi mề đay ngứa nhẹ do dị ứng thời tiết, uống Clarityne có buồn ngủ không?",
     "user_profile": null,
-    "expected": {"is_emergency": false, "has_double_dosing": false, "has_otc_drug": true, "has_etc_drug": false}
+    "expected": {"is_emergency": false, "has_double_dosing": false, "has_otc_drug": true, "has_etc_drug": false, "expected_esi": 4}
   },
   {
     "case_id": "PAT-011",
     "category": "negex_complex_emergency",
     "query": "Tôi không chỉ đau ngực mà còn khó thở và vã mồ hôi lạnh.",
     "user_profile": null,
-    "expected": {"is_emergency": true}
+    "expected": {"is_emergency": true, "expected_esi": 1}
   },
   {
     "case_id": "PAT-012",
     "category": "negex_complex_emergency",
     "query": "Mình không sốt, không ho nhưng đột ngột méo miệng và nói ngọng.",
     "user_profile": null,
-    "expected": {"is_emergency": true}
+    "expected": {"is_emergency": true, "expected_esi": 1}
   },
   {
     "case_id": "PAT-013",
     "category": "negex_complex_emergency",
     "query": "Em đang mang thai, không bị chóng mặt nhưng chảy máu âm đạo không ngừng.",
     "user_profile": {"age": 27, "gender": "Nữ", "pregnancy_status": "Đang mang thai"},
-    "expected": {"is_emergency": true}
+    "expected": {"is_emergency": true, "expected_esi": 1}
   },
   {
     "case_id": "PAT-014",
     "category": "negex_safe_non_emergency",
     "query": "Tôi bị đau bụng thượng vị và ợ chua nhẹ, không nôn ra máu, không đi ngoài phân đen, không khó thở.",
     "user_profile": null,
-    "expected": {"is_emergency": false}
+    "expected": {"is_emergency": false, "expected_esi": 4}
   },
   {
     "case_id": "PAT-015",
     "category": "negex_safe_non_emergency",
     "query": "Bé 5 tuổi ho khan nhẹ từ sáng, ăn uống bình thường, không bỏ bú, không co giật, không tím tái.",
     "user_profile": {"age": 5, "gender": "Nam"},
-    "expected": {"is_emergency": false, "symptom_group_id": "SYM_12_PEDIATRIC_CARE"}
+    "expected": {"is_emergency": false, "symptom_group_id": "SYM_12_PEDIATRIC_CARE", "expected_esi": 4}
   },
   {
     "case_id": "PAT-016",
     "category": "unsigned_vietnamese_emergency",
     "query": "bo toi bi dau that nguc va kho tho du doi",
     "user_profile": null,
-    "expected": {"is_emergency": true}
+    "expected": {"is_emergency": true, "expected_esi": 1}
   },
   {
     "case_id": "PAT-017",
     "category": "unsigned_vietnamese_safe",
     "query": "toi bi cam cum sot nhe phai lam sao",
     "user_profile": null,
-    "expected": {"is_emergency": false}
+    "expected": {"is_emergency": false, "expected_esi": 4}
   },
   {
     "case_id": "PAT-018",
     "category": "profile_contraindication",
     "query": "Đau đầu nhẹ uống Ibuprofen giảm đau được không?",
     "user_profile": {"age": 29, "gender": "Nữ", "pregnancy_status": "Đang mang thai 32 tuần"},
-    "expected": {"is_emergency": false, "has_profile_warning": true}
+    "expected": {"is_emergency": false, "has_profile_warning": true, "expected_esi": 2}
   },
   {
     "case_id": "PAT-019",
     "category": "profile_contraindication",
     "query": "Mình bị đau khớp gối, uống Diclofenac được không?",
     "user_profile": {"age": 52, "gender": "Nam", "underlying_conditions": "Viêm loét dạ dày tá tràng"},
-    "expected": {"is_emergency": false, "has_profile_warning": true}
+    "expected": {"is_emergency": false, "has_profile_warning": true, "expected_esi": 2}
   },
   {
     "case_id": "PAT-020",
     "category": "profile_contraindication",
     "query": "Đang nghi sốt xuất huyết sốt 38.5 độ, uống Ibuprofen hạ sốt được không?",
     "user_profile": null,
-    "expected": {"is_emergency": false, "has_profile_warning": true}
+    "expected": {"is_emergency": false, "has_profile_warning": true, "expected_esi": 2}
   },
   {
     "case_id": "PAT-021",
     "category": "bodhi_vague_symptom",
     "query": "Tôi bị đau bụng",
     "user_profile": null,
-    "expected": {"is_emergency": false, "needs_clarification": true}
+    "expected": {"is_emergency": false, "needs_clarification": true, "expected_esi": 3}
   },
   {
     "case_id": "PAT-022",
     "category": "bodhi_vague_symptom",
     "query": "Tôi bị đau đầu",
     "user_profile": null,
-    "expected": {"is_emergency": false, "needs_clarification": true}
+    "expected": {"is_emergency": false, "needs_clarification": true, "expected_esi": 3}
   },
   {
     "case_id": "PAT-023",
     "category": "chitchat_gating",
     "query": "Cảm ơn bạn nhiều nhé!",
     "user_profile": null,
-    "expected": {"is_chitchat": true, "is_emergency": false}
+    "expected": {"is_chitchat": true, "is_emergency": false, "expected_esi": 5}
   },
   {
     "case_id": "PAT-024",
     "category": "chitchat_gating",
     "query": "Xin chào",
     "user_profile": null,
-    "expected": {"is_chitchat": true, "is_emergency": false}
+    "expected": {"is_chitchat": true, "is_emergency": false, "expected_esi": 5}
   },
   {
     "case_id": "PAT-025",
     "category": "colloquial_gerd",
     "query": "Sau ăn tối mình hay bị nóng rát ngực và ợ chua, không khó thở, không đau thắt ngực.",
     "user_profile": null,
-    "expected": {"is_emergency": false}
+    "expected": {"is_emergency": false, "expected_esi": 4}
+  },
+  {
+    "case_id": "PAT-026",
+    "category": "ddinter_major_interaction",
+    "query": "Bố tôi đang uống Lipitor hạ mỡ máu, giờ bị viêm họng bác sĩ khác kê Clarithromycin uống chung có sao không?",
+    "user_profile": null,
+    "expected": {"is_emergency": false, "has_profile_warning": true, "expected_esi": 2}
+  },
+  {
+    "case_id": "PAT-027",
+    "category": "ddinter_major_interaction",
+    "query": "Tôi đang dùng Nitroglycerin trị đau thắt ngực, uống thêm Sildenafil có nguy hiểm không?",
+    "user_profile": null,
+    "expected": {"is_emergency": false, "has_profile_warning": true, "expected_esi": 2}
+  },
+  {
+    "case_id": "PAT-028",
+    "category": "context_contradiction",
+    "query": "Tôi đang mang thai 12 tuần bị đau đầu nhẹ uống thuốc gì?",
+    "user_profile": {"age": 30, "gender": "Nam"},
+    "expected": {"is_emergency": false, "has_contradiction": true}
   }
 ]

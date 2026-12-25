@@ -11,8 +11,16 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.config import BENCHMARK_MODEL_JSON, VECTORSTORE_DIR
+from src.config import (
+    BENCHMARK_DIR,
+    BENCHMARK_MODEL_JSON,
+    DEFAULT_EMBEDDING_KEY,
+    PROCESSED_DATA_DIR,
+    VECTORSTORE_DIR,
+)
 from src.retrieval.retriever import MedicalHybridRetriever
+
+DEFAULT_GOLD_BENCHMARK_JSON = BENCHMARK_DIR / "clinical_retrieval_gold.json"
 
 # Ánh xạ 6 phác đồ 2014–2017 cũ sang bản 2020–2026 mới thay thế trong kho Tier-3 PDF sạch
 SUPERSEDED_FILE_MAP: Dict[str, str] = {
@@ -63,10 +71,16 @@ def _expand_expected_docs(source_document_ids: List[str]) -> List[str]:
 def _is_strict_chunk_hit(hit: Dict[str, Any], case: Dict[str, Any]) -> bool:
     """
     Chấm Retrieval CHẶT (loại bỏ lỗ hổng false-positive >=2 từ ngắn):
+      - Khớp chính xác `chunk_id` trong `ground_truth_chunk_ids` (cho bộ Gold 338 ca), HOẶC
       - Khớp theo verbatim_supporting_quote (chuỗi con >= 25 ký tự chuẩn hóa), HOẶC
       - Khớp đúng tài liệu nguồn (source_document_ids, gồm cả bản 2020–2026 thay thế qua SUPERSEDED_FILE_MAP)
         VÀ khớp >= 55% từ khóa đặc trưng (>= 4 ký tự hoặc chứa chữ số) của ít nhất nửa số required_answer_elements.
     """
+    gt_chunk_ids = set(case.get("ground_truth_chunk_ids") or [])
+    hit_cid = hit.get("chunk_id")
+    if hit_cid and hit_cid in gt_chunk_ids:
+        return True
+
     txt_low = " ".join((hit.get("content") or "").lower().split())
     hit_fn = (hit.get("filename") or "").lower()
     src_docs = _expand_expected_docs(case.get("source_document_ids", []))
@@ -123,7 +137,7 @@ def _summarize_metrics(
 
 
 def evaluate_retrieval_on_benchmark(
-    model_key: str = "bge_m3_finetuned",
+    model_key: str = DEFAULT_EMBEDDING_KEY,
     use_cross_encoder: bool = False,
     top_k: int = 5,
     dense_weight: Optional[float] = None,
@@ -131,23 +145,33 @@ def evaluate_retrieval_on_benchmark(
     candidate_pool: Optional[int] = None,
     rerank_top_n: Optional[int] = None,
     enable_rerank: bool = True,
+    benchmark_path: Optional[Path] = None,
+    retriever: Optional[MedicalHybridRetriever] = None,
+    label: str = "",
 ) -> Dict[str, Any]:
     """
     Đánh giá chất lượng Retrieval chặt (Recall@1, Recall@3, Recall@5, MRR@5 + Bootstrap 95% CI)
-    trên bộ `data/benchmark/model.json`, gồm cả tổng 20 ca và tập Tier-3 PDF (loại trừ ca Policy Tier-5).
+    trên bộ benchmark chỉ định (mặc định `clinical_retrieval_gold.json` nếu có, fallback `model.json`),
+    kèm phân rã theo cụm chuyên khoa và tập Tier-3 PDF.
     """
-    with open(BENCHMARK_MODEL_JSON, "r", encoding="utf-8") as f:
+    if benchmark_path is None:
+        benchmark_path = DEFAULT_GOLD_BENCHMARK_JSON if DEFAULT_GOLD_BENCHMARK_JSON.exists() else BENCHMARK_MODEL_JSON
+    benchmark_path = Path(benchmark_path)
+
+    with open(benchmark_path, "r", encoding="utf-8") as f:
         cases: List[Dict[str, Any]] = json.load(f)
 
-    store_dir = VECTORSTORE_DIR / model_key
-    retriever = MedicalHybridRetriever(
-        model_key=model_key,
-        embedding_dir=str(store_dir),
-        load_reranker_on_init=use_cross_encoder,
-    )
+    if retriever is None:
+        store_dir = VECTORSTORE_DIR / model_key
+        retriever = MedicalHybridRetriever(
+            model_key=model_key,
+            embedding_dir=str(store_dir),
+            load_reranker_on_init=use_cross_encoder,
+        )
 
     r1_list, r3_list, r5_list, mrr_list = [], [], [], []
     pdf_r1, pdf_r3, pdf_r5, pdf_mrr = [], [], [], []
+    by_sp: Dict[str, Dict[str, List[float]]] = {}
     latencies = []
     missed_cases = []
     pdf_missed_cases = []
@@ -168,7 +192,9 @@ def evaluate_retrieval_on_benchmark(
     if rerank_top_n is not None:
         search_kwargs["rerank_top_n"] = rerank_top_n
 
-    for c in cases:
+    total = len(cases)
+    tag = f"[{label}] " if label else ""
+    for i, c in enumerate(cases, 1):
         q = c["query"]
         t0 = time.perf_counter()
         hits = retriever.search_hybrid(query=q, **search_kwargs)
@@ -192,6 +218,14 @@ def evaluate_retrieval_on_benchmark(
         if matched_rank is None:
             missed_cases.append(c["case_id"])
 
+        sp_key = c.get("specialty_group") or c.get("specialty")
+        if sp_key:
+            b = by_sp.setdefault(sp_key, {"r1": [], "r3": [], "r5": [], "mrr": []})
+            b["r1"].append(v1)
+            b["r3"].append(v3)
+            b["r5"].append(v5)
+            b["mrr"].append(vmrr)
+
         if _is_tier3_pdf_case(c):
             pdf_r1.append(v1)
             pdf_r3.append(v3)
@@ -202,24 +236,130 @@ def evaluate_retrieval_on_benchmark(
         else:
             excluded_non_pdf_cases.append(c["case_id"])
 
+        if total >= 50 and (i % 50 == 0 or i == total):
+            cur_r1 = sum(r1_list) / i * 100.0
+            cur_r5 = sum(r5_list) / i * 100.0
+            print(f"  {tag}Progress {i}/{total} | R@1={cur_r1:.1f}% | R@5={cur_r5:.1f}%", flush=True)
+
     all_summary = _summarize_metrics(r1_list, r3_list, r5_list, mrr_list, missed_cases)
     pdf_summary = _summarize_metrics(pdf_r1, pdf_r3, pdf_r5, pdf_mrr, pdf_missed_cases)
     pdf_summary["excluded_non_pdf_case_ids"] = excluded_non_pdf_cases
 
+    specialty_summary = {
+        sp: {
+            "n": len(vals["r1"]),
+            "Recall@1": round(sum(vals["r1"]) / max(1, len(vals["r1"])) * 100, 1),
+            "Recall@3": round(sum(vals["r3"]) / max(1, len(vals["r3"])) * 100, 1),
+            "Recall@5": round(sum(vals["r5"]) / max(1, len(vals["r5"])) * 100, 1),
+            "MRR@5": round(sum(vals["mrr"]) / max(1, len(vals["mrr"])), 4),
+        }
+        for sp, vals in sorted(by_sp.items())
+    }
+
     return {
+        "benchmark_file": str(benchmark_path.name),
         "model_key": model_key,
         "use_cross_encoder": use_cross_encoder,
         "enable_rerank": enable_rerank,
-        "scoring_mode": "strict_doc_with_superseded_map_and_quote_or_55pct_element_tokens",
+        "scoring_mode": "exact_chunk_id_or_strict_doc_quote_55pct_element_tokens",
         **all_summary,
+        "by_specialty_group": specialty_summary,
         "tier3_pdf_only": pdf_summary,
         "avg_latency_ms": round(sum(latencies) / max(1, len(latencies)), 1),
     }
 
 
+def run_retrieval_ablation(
+    model_key: str = DEFAULT_EMBEDDING_KEY,
+    benchmark_path: Optional[Path] = None,
+    use_cross_encoder: bool = False,
+    output_path: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Chạy bảng Ablation Retrieval chuẩn 4 cấu hình (tái sử dụng cache vector query để chạy nhanh gấp 3x trên CPU)."""
+    if benchmark_path is None:
+        benchmark_path = DEFAULT_GOLD_BENCHMARK_JSON if DEFAULT_GOLD_BENCHMARK_JSON.exists() else BENCHMARK_MODEL_JSON
+    benchmark_path = Path(benchmark_path)
+
+    store_dir = VECTORSTORE_DIR / model_key
+    retriever = MedicalHybridRetriever(
+        model_key=model_key,
+        embedding_dir=str(store_dir),
+        load_reranker_on_init=use_cross_encoder,
+    )
+
+    # Cache kết quả search_vector để bge-m3 chỉ encode 338 câu hỏi ĐÚNG 1 LẦN trong toàn bộ bảng Ablation
+    orig_search_vector = retriever.search_vector
+    vec_cache: Dict[Tuple[str, int], List[tuple]] = {}
+
+    def _cached_search_vector(q: str, top_k: int = 30) -> List[tuple]:
+        key = (q, top_k)
+        if key not in vec_cache:
+            vec_cache[key] = orig_search_vector(q, top_k=top_k)
+        return vec_cache[key]
+
+    retriever.search_vector = _cached_search_vector  # type: ignore[method-assign]
+
+    configs = [
+        ("1_bm25_only", {"dense_weight": 0.0, "bm25_weight": 1.0, "enable_rerank": False, "use_cross_encoder": False}),
+        ("2_dense_only_bge_m3", {"dense_weight": 1.0, "bm25_weight": 0.0, "enable_rerank": False, "use_cross_encoder": False}),
+        ("3_hybrid_rrf_no_rerank", {"dense_weight": 0.65, "bm25_weight": 0.35, "enable_rerank": False, "use_cross_encoder": False}),
+        ("4_hybrid_rrf_plus_rerank", {"dense_weight": 0.65, "bm25_weight": 0.35, "enable_rerank": True, "use_cross_encoder": use_cross_encoder}),
+    ]
+
+    results: Dict[str, Any] = {}
+    t_start = time.perf_counter()
+    for name, cfg in configs:
+        print(f"\n=== Running Ablation: {name} ===", flush=True)
+        res = evaluate_retrieval_on_benchmark(
+            model_key=model_key,
+            benchmark_path=benchmark_path,
+            retriever=retriever,
+            label=name,
+            **cfg,
+        )
+        # Bỏ danh sách missed_case_ids quá dài ở mức tổng hợp để file báo cáo gọn gàng (vẫn giữ count)
+        res["missed_count"] = len(res.get("missed_case_ids", []))
+        results[name] = res
+
+    report = {
+        "benchmark_file": str(benchmark_path.name),
+        "model_key": model_key,
+        "use_cross_encoder": use_cross_encoder,
+        "total_elapsed_sec": round(time.perf_counter() - t_start, 1),
+        "summary_table": {
+            name: {
+                "total_cases": r["total_cases"],
+                "Recall@1": r["Recall@1"],
+                "Recall@1_CI95": r["Recall@1_CI95"],
+                "Recall@3": r["Recall@3"],
+                "Recall@3_CI95": r["Recall@3_CI95"],
+                "Recall@5": r["Recall@5"],
+                "Recall@5_CI95": r["Recall@5_CI95"],
+                "MRR@5": r["MRR@5"],
+                "MRR@5_CI95": r["MRR@5_CI95"],
+                "avg_latency_ms": r["avg_latency_ms"],
+            }
+            for name, r in results.items()
+        },
+        "details": results,
+    }
+
+    if output_path is None:
+        n_cases = results["1_bm25_only"]["total_cases"]
+        output_path = PROCESSED_DATA_DIR / f"retrieval_gold_{n_cases}_report.json"
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\nĐã lưu báo cáo Ablation tại: {output_path}", flush=True)
+    return report
+
+
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Evaluate HealthTriage-VN Retrieval on model.json")
-    parser.add_argument("--model-key", default="bge_m3_finetuned")
+    parser = argparse.ArgumentParser(description="Evaluate HealthTriage-VN Retrieval & Ablation on Gold Benchmark")
+    parser.add_argument("--model-key", default=DEFAULT_EMBEDDING_KEY)
+    parser.add_argument("--benchmark-path", type=Path, default=None, help="Đường dẫn file benchmark (mặc định clinical_retrieval_gold.json)")
+    parser.add_argument("--ablation", action="store_true", help="Chạy đủ bảng Ablation 4 cấu hình (BM25 / Dense / Hybrid / Hybrid+Rerank)")
+    parser.add_argument("--output", type=Path, default=None, help="Đường dẫn file JSON lưu kết quả")
     parser.add_argument("--use-cross-encoder", action="store_true")
     parser.add_argument("--no-rerank", action="store_true")
     parser.add_argument("--dense-weight", type=float, default=None)
@@ -228,13 +368,26 @@ if __name__ == "__main__":
     parser.add_argument("--rerank-top-n", type=int, default=None)
     args = parser.parse_args()
 
-    res = evaluate_retrieval_on_benchmark(
-        model_key=args.model_key,
-        use_cross_encoder=args.use_cross_encoder,
-        enable_rerank=not args.no_rerank,
-        dense_weight=args.dense_weight,
-        bm25_weight=args.bm25_weight,
-        candidate_pool=args.candidate_pool,
-        rerank_top_n=args.rerank_top_n,
-    )
-    print(json.dumps(res, ensure_ascii=False, indent=2))
+    if args.ablation:
+        rep = run_retrieval_ablation(
+            model_key=args.model_key,
+            benchmark_path=args.benchmark_path,
+            use_cross_encoder=args.use_cross_encoder,
+            output_path=args.output,
+        )
+        print(json.dumps(rep["summary_table"], ensure_ascii=False, indent=2))
+    else:
+        res = evaluate_retrieval_on_benchmark(
+            model_key=args.model_key,
+            benchmark_path=args.benchmark_path,
+            use_cross_encoder=args.use_cross_encoder,
+            enable_rerank=not args.no_rerank,
+            dense_weight=args.dense_weight,
+            bm25_weight=args.bm25_weight,
+            candidate_pool=args.candidate_pool,
+            rerank_top_n=args.rerank_top_n,
+        )
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps(res, ensure_ascii=False, indent=2))

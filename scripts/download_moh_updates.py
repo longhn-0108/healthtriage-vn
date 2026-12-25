@@ -1,6 +1,6 @@
 """
 Tự động tải các Hướng dẫn Chẩn đoán & Điều trị mới nhất của Bộ Y tế (2024–2026)
-về `data/raw/clinical_pdfs/updates_2024_2026/`, tự động kiểm định:
+về thư mục `DOCS_PDF_DIR`, tự động kiểm định:
   1. Magic bytes PDF thật (%PDF-)
   2. Digital-Text Quality Gate (tỷ lệ trang có văn bản >= 85%, tách riêng file scan ảnh)
   3. Xuất nhật ký nguồn chuẩn quản trị `data/raw/source_registry.csv`
@@ -18,9 +18,14 @@ import pymupdf
 import requests
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-OUT_DIR = PROJECT_ROOT / "data" / "raw" / "clinical_pdfs" / "updates_2024_2026"
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.config import DOCS_PDF_DIR, RAW_DATA_DIR
+
+OUT_DIR = DOCS_PDF_DIR
 SCAN_DIR = OUT_DIR / "_scanned_needs_review"
-REGISTRY_CSV = PROJECT_ROOT / "data" / "raw" / "source_registry.csv"
+REGISTRY_CSV = RAW_DATA_DIR / "source_registry.csv"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
@@ -71,6 +76,14 @@ DIRECT_TARGETS: List[Dict[str, str]] = [
         "replaces_file": "",
         "url": "https://benhvienhatrung.vn/wp-content/uploads/2024/02/quyet-dinh-chan-doan-dieu-tri-benh-tay-chan-mieng.pdf",
     },
+    {
+        "filename": "2058_QD-BYT_Roi_loan_tam_than_2020.pdf",
+        "decision_number": "2058/QĐ-BYT",
+        "issue_date": "2020-05-14",
+        "specialty": "Tâm thần & Sức khỏe tâm thần",
+        "replaces_file": "",
+        "url": "https://benhvienquynhon.gov.vn/wp-content/uploads/2023/05/copy-of-21-2058_qd-byt-huong-dan-chan-doan-va-dieu-tr-rltt.pdf",
+    },
 ]
 
 # Các văn bản cần tự động quét tìm link PDF trực tiếp từ cổng kcb.vn/phac-do
@@ -106,6 +119,22 @@ KCB_AUTO_DISCOVER_RULES = [
         "specialty": "Nội tiết - Chuyển hóa",
         "replaces_file": "3319_QD-BYT_HD-chan-doan-dieu-tri-DTD-tip-2-2017.pdf",
         "match_keywords": ["5481", "đái tháo đường típ 2", "dai-thao-duong"],
+    },
+    {
+        "filename": "1840_QD-BYT_Cum_mua_2025.pdf",
+        "decision_number": "1840/QĐ-BYT",
+        "issue_date": "2025-06-03",
+        "specialty": "Truyền nhiễm",
+        "replaces_file": "",
+        "match_keywords": ["1840", "cúm mùa", "cum mua", "cum-mua"],
+    },
+    {
+        "filename": "1019_QD-BYT_Benh_Soi_2025.pdf",
+        "decision_number": "1019/QĐ-BYT",
+        "issue_date": "2025-03-26",
+        "specialty": "Truyền nhiễm",
+        "replaces_file": "",
+        "match_keywords": ["1019", "bệnh sởi", "benh soi", "benh-soi"],
     },
 ]
 

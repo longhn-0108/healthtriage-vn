@@ -366,6 +366,11 @@ class ViMedAQABenchmark:
                 em = 1.0 if _normalize_vi_tokens(pred) == _normalize_vi_tokens(case.reference_answer) else 0.0
                 f1s.append(f1)
                 ems.append(em)
+                if (idx + 1) % 20 == 0 or (idx + 1) == len(cases):
+                    print(
+                        f"  [ViMedAQA m={m}] {idx + 1}/{len(cases)} | mean_F1={sum(f1s)/len(f1s):.4f}",
+                        flush=True,
+                    )
 
             mean_f1 = round(sum(f1s) / len(f1s), 4) if f1s else 0.0
             mean_em = round(sum(ems) / len(ems), 4) if ems else 0.0
@@ -687,9 +692,36 @@ def main() -> None:
                 cases = bench.load()
                 print(f"[VM14K] Loaded {len(cases)} cases. Truyền predict_fn để chạy full RAG evaluation.")
             elif name == "vimedaqa":
+                from src.generation.generator import MedicalLLMGenerator
                 bench = ViMedAQABenchmark(subset_size=args.subset_size, noise_levels=args.noise_levels)
                 cases = bench.load()
-                print(f"[ViMedAQA] Loaded {len(cases)} cases (noise levels={args.noise_levels}). Truyền qa_fn để chạy.")
+                gen = MedicalLLMGenerator(backend="auto", max_new_tokens=200)
+                print(
+                    f"[ViMedAQA] Loaded {len(cases)} cases | noise_levels={args.noise_levels} | "
+                    f"Ollama available={gen._is_ollama_available()} ({gen.ollama_model})",
+                    flush=True,
+                )
+
+                def _ollama_qa_fn(question: str, passages: List[str]) -> str:
+                    ctx = "\n\n".join(f"[{i+1}] {p[:650]}" for i, p in enumerate(passages))
+                    msgs = [
+                        {
+                            "role": "system",
+                            "content": (
+                                "Bạn là hệ thống hỏi đáp y khoa tiếng Việt. Chỉ dựa vào các đoạn tài liệu sau, "
+                                "trả lời NGẮN GỌN, TRỰC TIẾP vào trọng tâm câu hỏi trong 1-3 câu.\n\n" + ctx
+                            ),
+                        },
+                        {"role": "user", "content": question},
+                    ]
+                    out = gen.generate(messages=msgs, query_analysis={"red_flag_check": {}, "drug_check": {}}, retrieved_chunks=[])
+                    return out.get("answer", "")
+
+                report = bench.evaluate_noise_robustness(cases, _ollama_qa_fn)
+                out_path = PROJECT_ROOT / "data" / "processed" / "vimedaqa_noise_robustness_report.json"
+                out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+                print(f"Đã lưu báo cáo ViMedAQA tại: {out_path}", flush=True)
+                print(json.dumps(report, ensure_ascii=False, indent=2))
         except FileNotFoundError as exc:
             print(str(exc))
 

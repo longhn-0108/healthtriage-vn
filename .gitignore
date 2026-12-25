@@ -23,8 +23,13 @@ vectorstore/
 *.pkl
 *.faiss
 
-# Raw source documents (PDFs from Bộ Y tế / Dược thư, large)
+# Raw source documents & generated chunks (large files, rebuild via main.py --mode ingest)
 data/raw/
+data/chunks/
+
+# Benchmark checkpoints & raw expert review CSVs (privacy & temporary state)
+*_checkpoint.jsonl
+data/benchmark/expert_review_by_specialty/
 
 # Local app database (contains user health profiles & chat logs - never commit)
 data/app_state.db

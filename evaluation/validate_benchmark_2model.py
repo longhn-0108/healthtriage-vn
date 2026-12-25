@@ -8,9 +8,9 @@ Quy trình 2-model độc lập:
       Đối chiếu Answer_A vs Answer_B với source_chunk gốc -> phân loại VERIFIED_GOLD / MINOR_DIFF_REVIEW / REJECT_OR_AMBIGUOUS.
 
 Đầu ra:
-  - data/benchmark/clinical_retrieval_v2_gold.json   (chỉ giữ các ca VERIFIED_GOLD)
-  - data/benchmark/clinical_retrieval_v2_flagged.csv (các ca lệch/mơ hồ để loại hoặc gửi bác sĩ duyệt)
-  - evaluation/benchmark_v2_validation_report.json   (thống kê Agreement Rate, Grounding Rate, token usage)
+  - data/benchmark/clinical_retrieval_gold.json   (chỉ giữ các ca VERIFIED_GOLD)
+  - data/benchmark/clinical_retrieval_flagged.csv (các ca lệch/mơ hồ để loại hoặc gửi bác sĩ duyệt)
+  - data/processed/benchmark_validation_report.json   (thống kê Agreement Rate, Grounding Rate, token usage)
 """
 
 import argparse
@@ -31,12 +31,13 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.config import BENCHMARK_DIR, TIER3_CHUNKS_JSON
 
-DEFAULT_BASE_URL = os.getenv("OMNIROUTE_BASE_URL") or os.getenv("OPENROUTER_BASE_URL") or "https://openrouter.ai/api/v1/chat/completions"
-DEFAULT_INPUT = BENCHMARK_DIR / "clinical_retrieval_v2_100.json"
-DEFAULT_GOLD_OUT = BENCHMARK_DIR / "clinical_retrieval_v2_gold.json"
-DEFAULT_FLAGGED_CSV = BENCHMARK_DIR / "clinical_retrieval_v2_flagged.csv"
+DEFAULT_SOLVER_URL = os.getenv("SOLVER_BASE_URL", "https://api.groq.com/openai/v1/chat/completions")
+DEFAULT_JUDGE_URL = os.getenv("JUDGE_BASE_URL", "https://api.groq.com/openai/v1/chat/completions")
+DEFAULT_INPUT = BENCHMARK_DIR / "clinical_retrieval_240_candidates.json"
+DEFAULT_GOLD_OUT = BENCHMARK_DIR / "clinical_retrieval_gold.json"
+DEFAULT_FLAGGED_CSV = BENCHMARK_DIR / "clinical_retrieval_flagged.csv"
 DEFAULT_CHECKPOINT = BENCHMARK_DIR / ".validate_2model_checkpoint.jsonl"
-DEFAULT_REPORT = PROJECT_ROOT / "evaluation" / "benchmark_v2_validation_report.json"
+DEFAULT_REPORT = PROJECT_ROOT / "data" / "processed" / "benchmark_validation_report.json"
 
 
 def _extract_json_object(raw_text: str) -> Dict[str, Any]:
@@ -107,6 +108,8 @@ def call_openrouter_json(
                 print(f"  [Retry {attempt}/{retries}] HTTP {resp.status_code}, chờ {wait_s:.1f}s...", flush=True)
                 time.sleep(wait_s)
                 continue
+            if resp.status_code in (400, 401, 403, 404):
+                raise ValueError(f"Non-retryable HTTP {resp.status_code}: {resp.text[:300]}")
             if not resp.ok:
                 raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:300]}")
             data = resp.json()
@@ -122,6 +125,12 @@ def call_openrouter_json(
                 "reasoning_tokens": int((usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0)),
             }
             return parsed, tok_stats
+        except ValueError as e:
+            if "Non-retryable HTTP" in str(e):
+                raise RuntimeError(f"API error ({model}): {e}") from e
+            last_err = e
+            if attempt < retries:
+                time.sleep(2 * attempt)
         except Exception as e:
             last_err = e
             if attempt < retries:
@@ -162,6 +171,68 @@ def _norm_ws(s: str) -> str:
     return re.sub(r"\s+", " ", (s or "").strip().lower())
 
 
+def _extract_normalized_numbers(text: str) -> set:
+    """Trích xuất số liệu kể cả khi dính liền đơn vị (500mg, 10ml, 24h, 0,5mg/kg) và chuẩn hóa số 0 đầu / dấu phân cách nghìn."""
+    if not text:
+        return set()
+    # Thay narrow no-break space / non-breaking space bằng khoảng trắng thường
+    cleaned = text.replace("\u202f", " ").replace("\u00a0", " ")
+    raw_nums = re.findall(r"(?<!\d)\d+(?:[.,]\d+)?(?!\d)", cleaned)
+    out = set()
+    for n in raw_nums:
+        # Nhận diện dấu chấm phân cách nghìn (vd: 1.000 -> 1000)
+        if re.fullmatch(r"\d{1,3}\.\d{3}", n):
+            no_sep = n.replace(".", "")
+            out.add(no_sep)
+            out.add(n)
+            continue
+        norm = n.replace(",", ".")
+        # Chuẩn hóa số 0 thừa ở đầu (vd: 07 -> 7, 05 -> 5) nhưng giữ 0.5
+        if "." in norm:
+            int_part, frac_part = norm.split(".", 1)
+            norm = f"{int(int_part)}.{frac_part.rstrip('0')}" if frac_part.rstrip("0") else str(int(int_part))
+        else:
+            norm = str(int(norm))
+        out.add(norm)
+    return out
+
+
+def _deduplicate_gold_cases(gold_cases: List[Dict[str, Any]], similarity_threshold: float = 0.72) -> Tuple[List[Dict[str, Any]], List[str]]:
+    """Loại bỏ câu hỏi gần trùng lặp (ví dụ cùng hỏi 1 mốc thời gian/định nghĩa từ 2-3 PDF PHCN khác nhau)."""
+    kept: List[Dict[str, Any]] = []
+    kept_tokens: List[Tuple[set, str]] = []
+    removed_ids: List[str] = []
+
+    for c in gold_cases:
+        q_norm = _norm_ws(c.get("query", ""))
+        a_norm = _norm_ws(c.get("ground_truth_answer", ""))
+        q_toks = set(w for w in re.findall(r"[\w]+", q_norm) if len(w) > 1)
+        qa_toks = set(w for w in re.findall(r"[\w]+", q_norm + " " + a_norm) if len(w) > 1)
+        is_dup = False
+        for prev_q_toks, prev_a_norm in kept_tokens:
+            if not q_toks or not prev_q_toks:
+                continue
+            jaccard_q = len(q_toks & prev_q_toks) / max(len(q_toks | prev_q_toks), 1)
+            if jaccard_q >= similarity_threshold:
+                is_dup = True
+                break
+            # Nếu câu hỏi hơi khác cách diễn đạt (Jaccard >= 0.55) nhưng đáp án gần như giống hệt
+            if jaccard_q >= 0.55 and prev_a_norm:
+                prev_a_toks = set(w for w in re.findall(r"[\w]+", prev_a_norm) if len(w) > 1)
+                a_toks = set(w for w in re.findall(r"[\w]+", a_norm) if len(w) > 1)
+                if a_toks and prev_a_toks:
+                    jaccard_a = len(a_toks & prev_a_toks) / max(len(a_toks | prev_a_toks), 1)
+                    if jaccard_a >= 0.68:
+                        is_dup = True
+                        break
+        if is_dup:
+            removed_ids.append(c["case_id"])
+        else:
+            kept.append(c)
+            kept_tokens.append((q_toks, a_norm))
+    return kept, removed_ids
+
+
 def verify_citation_and_numbers(
     context_text: str,
     answer_a: str,
@@ -184,9 +255,9 @@ def verify_citation_and_numbers(
                 verbatim_ok = True
 
     # 2. Kiểm tra mọi con số trong Đáp án A và B có tồn tại trong chunk gốc không (chống cả A & B cùng bịa số)
-    ctx_nums = set(re.findall(r"\b\d+(?:[.,]\d+)?\b", context_text.replace(",", ".")))
-    ans_nums = set(re.findall(r"\b\d+(?:[.,]\d+)?\b", (answer_a + " " + answer_b).replace(",", ".")))
-    # Bỏ qua số thứ tự rất nhỏ 1, 2, 3 nếu chỉ là số đếm mục liệt kê
+    ctx_nums = _extract_normalized_numbers(context_text)
+    ans_nums = _extract_normalized_numbers(answer_a + " " + answer_b)
+    # Bỏ qua số thứ tự rất nhỏ 1, 2, 3, 4 nếu chỉ là số đếm mục liệt kê
     ungrounded = sorted(n for n in ans_nums if n not in ctx_nums and n not in {"1", "2", "3", "4"})
 
     return {
@@ -216,9 +287,38 @@ def load_checkpoint(path: Path) -> Dict[str, Dict[str, Any]]:
     return done
 
 
+def _infer_model_family(model_name: str) -> str:
+    m = (model_name or "").lower()
+    for fam, keys in (
+        ("meta", ("llama", "meta-llama")),
+        ("google", ("gemini", "gemma")),
+        ("openai", ("gpt-", "openai/", "o1", "o3")),
+        ("alibaba", ("qwen",)),
+        ("anthropic", ("claude",)),
+        ("deepseek", ("deepseek",)),
+        ("mistral", ("mistral", "mixtral")),
+    ):
+        if any(k in m for k in keys):
+            return fam
+    return m.split("/")[0] if "/" in m else m
+
+
+def _assert_independent_model_families(solver_model: str, judge_model: str) -> None:
+    f_solver = _infer_model_family(solver_model)
+    f_judge = _infer_model_family(judge_model)
+    if f_solver == f_judge:
+        raise ValueError(
+            f"Vi phạm nguyên tắc 2 họ model độc lập: Solver ('{solver_model}' -> '{f_solver}') "
+            f"và Judge ('{judge_model}' -> '{f_judge}') cùng họ model! "
+            "Hãy chọn 2 họ khác nhau (VD: Groq llama-3.3-70b-versatile + AI Studio gemini-2.5-flash)."
+        )
+
+
 def resolve_api_key(base_url: str) -> Tuple[str, str]:
     url_low = base_url.lower()
-    if "openrouter.ai" in url_low:
+    if "generativelanguage.googleapis.com" in url_low:
+        candidates = ["GEMINI_API_KEY", "GOOGLE_API_KEY"]
+    elif "openrouter.ai" in url_low:
         candidates = ["OPENROUTER_API_KEY"]
     elif "groq.com" in url_low:
         candidates = ["GROQ_API_KEY"]
@@ -240,21 +340,30 @@ def resolve_api_key(base_url: str) -> Tuple[str, str]:
 
 def run_validation(
     input_path: Path,
-    base_url: str,
+    solver_url: str,
+    judge_url: str,
     solver_model: str,
     judge_model: str,
     limit: Optional[int],
     reset_checkpoint: bool,
     delay_sec: float = 3.5,
+    reprocess_checkpoint: bool = False,
 ) -> Dict[str, Any]:
-    api_key, key_source = resolve_api_key(base_url)
-    print(f"Endpoint: {base_url} | Key source: {key_source}", flush=True)
+    if not reprocess_checkpoint:
+        _assert_independent_model_families(solver_model, judge_model)
+        solver_key, solver_key_src = resolve_api_key(solver_url)
+        judge_key, judge_key_src = resolve_api_key(judge_url)
+        print(f"Solver Endpoint: {solver_url} | Key: {solver_key_src}", flush=True)
+        print(f"Judge  Endpoint: {judge_url} | Key: {judge_key_src}", flush=True)
+    else:
+        solver_key = judge_key = ""
+        print("=== Chế độ --reprocess-checkpoint: Chỉ chạy lại Code Gate & Lọc trùng cục bộ (0 API call) ===", flush=True)
 
     with open(input_path, "r", encoding="utf-8") as f:
         cases = json.load(f)
     chunk_map = load_chunk_map()
 
-    if reset_checkpoint and DEFAULT_CHECKPOINT.exists():
+    if reset_checkpoint and not reprocess_checkpoint and DEFAULT_CHECKPOINT.exists():
         DEFAULT_CHECKPOINT.unlink()
 
     checkpoint = load_checkpoint(DEFAULT_CHECKPOINT)
@@ -266,12 +375,13 @@ def run_validation(
     usage_totals = {"prompt_tokens": 0, "completion_tokens": 0, "reasoning_tokens": 0}
     t0 = time.perf_counter()
 
-    with open(DEFAULT_CHECKPOINT, "a", encoding="utf-8") as ck_f:
-        for idx, case in enumerate(target_cases, start=1):
+    if reprocess_checkpoint:
+        rescued_count = 0
+        for case in target_cases:
             cid = case["case_id"]
-            if cid in checkpoint:
+            rec = checkpoint.get(cid)
+            if not rec:
                 continue
-
             chunk_ids = case.get("ground_truth_chunk_ids", [])
             ctx_parts = []
             for ch_id in chunk_ids:
@@ -279,82 +389,119 @@ def run_validation(
                 if ch:
                     ctx_parts.append(f"[{ch['filename']} | Trang {ch['page_range']}]\n{ch['context_header']}\n{ch['content']}")
             context_text = "\n\n---\n\n".join(ctx_parts)
-            if not context_text.strip():
-                rec = {
-                    "case_id": cid,
-                    "verdict": "REJECT_OR_AMBIGUOUS",
-                    "reason": "Không tìm thấy source chunk gốc theo ground_truth_chunk_ids.",
-                    "solver": {},
-                    "judge": {},
-                }
-                checkpoint[cid] = rec
-                ck_f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                ck_f.flush()
-                continue
-
-            # Stage 1: Independent Solver (giấu hoàn toàn ground_truth_answer của Model A)
-            solver_user = f"ĐOẠN TÀI LIỆU GỐC:\n{context_text}\n\nCÂU HỎI:\n{case['query']}"
-            solver_out, u1 = call_openrouter_json(api_key, base_url, solver_model, SOLVER_SYSTEM, solver_user)
-            if delay_sec > 0 and solver_model == judge_model:
-                time.sleep(delay_sec)
-
-            # Stage 2: Consistency & Grounding Judge
-            judge_user = (
-                f"ĐOẠN TÀI LIỆU GỐC:\n{context_text}\n\n"
-                f"CÂU HỎI:\n{case['query']}\n\n"
-                f"ĐÁP ÁN A (Model tạo đề):\n{case.get('ground_truth_answer', '')}\n"
-                f"Các ý chốt A: {json.dumps(case.get('required_answer_elements', []), ensure_ascii=False)}\n\n"
-                f"ĐÁP ÁN B (Model giải độc lập - {solver_model}):\n{solver_out.get('independent_answer', '')}\n"
-                f"Đánh giá độ rõ câu hỏi của B: {solver_out.get('question_clarity')} | Trả lời được từ tài liệu: {solver_out.get('answerable_from_context')}"
-            )
-            judge_out, u2 = call_openrouter_json(api_key, base_url, judge_model, JUDGE_SYSTEM, judge_user)
-
-            for k in usage_totals:
-                usage_totals[k] += u1.get(k, 0) + u2.get(k, 0)
-
+            s = rec.get("solver") or {}
+            j = rec.get("judge") or {}
             det_check = verify_citation_and_numbers(
                 context_text=context_text,
                 answer_a=case.get("ground_truth_answer", ""),
-                answer_b=solver_out.get("independent_answer", ""),
-                verbatim_evidence=solver_out.get("verbatim_evidence", ""),
+                answer_b=s.get("independent_answer", ""),
+                verbatim_evidence=s.get("verbatim_evidence", ""),
             )
-
-            verdict = judge_out.get("verdict", "MINOR_DIFF_REVIEW")
-            reason = judge_out.get("reason", "")
-            if not solver_out.get("answerable_from_context", True) or solver_out.get("question_clarity") != "clear":
+            old_verdict = rec.get("verdict")
+            verdict = j.get("verdict", "MINOR_DIFF_REVIEW")
+            reason = j.get("reason", "")
+            if not s.get("answerable_from_context", True) or s.get("question_clarity") != "clear":
                 if verdict == "VERIFIED_GOLD":
                     verdict = "MINOR_DIFF_REVIEW"
             if not det_check["deterministic_grounding_passed"] and verdict == "VERIFIED_GOLD":
                 verdict = "MINOR_DIFF_REVIEW"
                 reason = f"[Code Gate] Trích dẫn/số liệu chưa khớp nguyên văn (ungrounded_nums={det_check['ungrounded_numbers']}). {reason}"
+            if old_verdict != "VERIFIED_GOLD" and verdict == "VERIFIED_GOLD":
+                rescued_count += 1
+            rec["verdict"] = verdict
+            rec["reason"] = reason
+            rec["deterministic_check"] = det_check
+        print(f"Đã cứu được {rescued_count} ca từ MINOR_DIFF_REVIEW -> VERIFIED_GOLD sau khi sửa regex số/đơn vị.", flush=True)
+    else:
+        with open(DEFAULT_CHECKPOINT, "a", encoding="utf-8") as ck_f:
+            for idx, case in enumerate(target_cases, start=1):
+                cid = case["case_id"]
+                if cid in checkpoint:
+                    continue
 
-            citations = [
-                {
-                    "chunk_id": ch_id,
-                    "filename": chunk_map[ch_id]["filename"],
-                    "page_range": chunk_map[ch_id]["page_range"],
-                    "section": chunk_map[ch_id]["context_header"],
+                chunk_ids = case.get("ground_truth_chunk_ids", [])
+                ctx_parts = []
+                for ch_id in chunk_ids:
+                    ch = chunk_map.get(ch_id)
+                    if ch:
+                        ctx_parts.append(f"[{ch['filename']} | Trang {ch['page_range']}]\n{ch['context_header']}\n{ch['content']}")
+                context_text = "\n\n---\n\n".join(ctx_parts)
+                if not context_text.strip():
+                    rec = {
+                        "case_id": cid,
+                        "verdict": "REJECT_OR_AMBIGUOUS",
+                        "reason": "Không tìm thấy source chunk gốc theo ground_truth_chunk_ids.",
+                        "solver": {},
+                        "judge": {},
+                    }
+                    checkpoint[cid] = rec
+                    ck_f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                    ck_f.flush()
+                    continue
+
+                # Stage 1: Independent Solver (giấu hoàn toàn ground_truth_answer của Model A)
+                solver_user = f"ĐOẠN TÀI LIỆU GỐC:\n{context_text}\n\nCÂU HỎI:\n{case['query']}"
+                solver_out, u1 = call_openrouter_json(solver_key, solver_url, solver_model, SOLVER_SYSTEM, solver_user)
+                if delay_sec > 0 and solver_url == judge_url:
+                    time.sleep(delay_sec)
+
+                # Stage 2: Consistency & Grounding Judge
+                judge_user = (
+                    f"ĐOẠN TÀI LIỆU GỐC:\n{context_text}\n\n"
+                    f"CÂU HỎI:\n{case['query']}\n\n"
+                    f"ĐÁP ÁN A (Model tạo đề):\n{case.get('ground_truth_answer', '')}\n"
+                    f"Các ý chốt A: {json.dumps(case.get('required_answer_elements', []), ensure_ascii=False)}\n\n"
+                    f"ĐÁP ÁN B (Model giải độc lập - {solver_model}):\n{solver_out.get('independent_answer', '')}\n"
+                    f"Đánh giá độ rõ câu hỏi của B: {solver_out.get('question_clarity')} | Trả lời được từ tài liệu: {solver_out.get('answerable_from_context')}"
+                )
+                judge_out, u2 = call_openrouter_json(judge_key, judge_url, judge_model, JUDGE_SYSTEM, judge_user)
+
+                for k in usage_totals:
+                    usage_totals[k] += u1.get(k, 0) + u2.get(k, 0)
+
+                det_check = verify_citation_and_numbers(
+                    context_text=context_text,
+                    answer_a=case.get("ground_truth_answer", ""),
+                    answer_b=solver_out.get("independent_answer", ""),
+                    verbatim_evidence=solver_out.get("verbatim_evidence", ""),
+                )
+
+                verdict = judge_out.get("verdict", "MINOR_DIFF_REVIEW")
+                reason = judge_out.get("reason", "")
+                if not solver_out.get("answerable_from_context", True) or solver_out.get("question_clarity") != "clear":
+                    if verdict == "VERIFIED_GOLD":
+                        verdict = "MINOR_DIFF_REVIEW"
+                if not det_check["deterministic_grounding_passed"] and verdict == "VERIFIED_GOLD":
+                    verdict = "MINOR_DIFF_REVIEW"
+                    reason = f"[Code Gate] Trích dẫn/số liệu chưa khớp nguyên văn (ungrounded_nums={det_check['ungrounded_numbers']}). {reason}"
+
+                citations = [
+                    {
+                        "chunk_id": ch_id,
+                        "filename": chunk_map[ch_id]["filename"],
+                        "page_range": chunk_map[ch_id]["page_range"],
+                        "section": chunk_map[ch_id]["context_header"],
+                    }
+                    for ch_id in chunk_ids
+                    if ch_id in chunk_map
+                ]
+
+                rec = {
+                    "case_id": cid,
+                    "verdict": verdict,
+                    "reason": reason,
+                    "citations": citations,
+                    "deterministic_check": det_check,
+                    "solver": solver_out,
+                    "judge": judge_out,
                 }
-                for ch_id in chunk_ids
-                if ch_id in chunk_map
-            ]
+                checkpoint[cid] = rec
+                ck_f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                ck_f.flush()
 
-            rec = {
-                "case_id": cid,
-                "verdict": verdict,
-                "reason": reason,
-                "citations": citations,
-                "deterministic_check": det_check,
-                "solver": solver_out,
-                "judge": judge_out,
-            }
-            checkpoint[cid] = rec
-            ck_f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-            ck_f.flush()
-
-            print(f"[{idx:03d}/{total:03d}] {cid} -> {verdict:20s} | {rec['reason'][:80]}", flush=True)
-            if delay_sec > 0:
-                time.sleep(delay_sec)
+                print(f"[{idx:03d}/{total:03d}] {cid} -> {verdict:20s} | {rec['reason'][:80]}", flush=True)
+                if delay_sec > 0:
+                    time.sleep(delay_sec)
 
     # Tổng hợp đầu ra Gold JSON + Flagged CSV + Per-Specialty Breakdown + Report
     gold_cases: List[Dict[str, Any]] = []
@@ -422,6 +569,10 @@ def run_validation(
                 "reason": rec.get("reason", ""),
             })
 
+    gold_cases, dedup_removed_ids = _deduplicate_gold_cases(gold_cases)
+    if dedup_removed_ids:
+        print(f"Đã lọc {len(dedup_removed_ids)} câu hỏi gần trùng lặp khỏi bộ Gold: {dedup_removed_ids}", flush=True)
+
     with open(DEFAULT_GOLD_OUT, "w", encoding="utf-8") as f:
         json.dump(gold_cases, f, ensure_ascii=False, indent=2)
 
@@ -442,6 +593,9 @@ def run_validation(
         "judge_model": judge_model,
         "elapsed_sec": round(time.perf_counter() - t0, 1),
         "verdict_counts": counts,
+        "deduplicated_removed_count": len(dedup_removed_ids),
+        "deduplicated_removed_ids": dedup_removed_ids,
+        "final_gold_count": len(gold_cases),
         "by_specialty_breakdown": by_specialty_stats,
         "gold_pass_rate_pct": round(counts["VERIFIED_GOLD"] / max(total, 1) * 100, 2),
         "cross_model_agreement_rate_pct": round(consistent_cnt / max(total, 1) * 100, 2),
@@ -498,30 +652,39 @@ def export_gold_by_specialty(gold_path: Path) -> None:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Validate clinical benchmark using 2-Model Consistency (OpenRouter / OmniRoute)")
+    parser = argparse.ArgumentParser(description="Validate clinical benchmark using 2-Model Consistency (Groq + Google AI Studio)")
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
-    parser.add_argument("--base-url", type=str, default=DEFAULT_BASE_URL, help="Chat completions URL (OpenRouter hoặc OmniRoute)")
-    parser.add_argument("--model", type=str, default="openai/gpt-4o", help="Model B giải độc lập")
-    parser.add_argument("--judge-model", type=str, default="openai/gpt-4o", help="Model chấm đồng thuận")
+    parser.add_argument("--base-url", type=str, default=None, help="Dùng chung 1 URL cho cả Solver & Judge (nếu muốn)")
+    parser.add_argument("--solver-base-url", type=str, default=DEFAULT_SOLVER_URL, help="Chat completions URL cho Solver (mặc định Groq)")
+    parser.add_argument("--judge-base-url", type=str, default=DEFAULT_JUDGE_URL, help="Chat completions URL cho Judge (mặc định Google AI Studio)")
+    parser.add_argument("--model", type=str, default="openai/gpt-oss-120b", help="Model B giải độc lập (khác họ Judge)")
+    parser.add_argument("--judge-model", type=str, default="qwen/qwen3.8-27b", help="Model chấm đồng thuận (khác họ Solver)")
     parser.add_argument("--limit", type=int, default=None, help="Chỉ kiểm thử N câu đầu (vd --limit 5)")
     parser.add_argument("--delay", type=float, default=3.5, help="Số giây nghỉ giữa các lần gọi API để tránh 429 TPM")
-    parser.add_argument("--list-models", action="store_true", help="Liệt kê danh sách model đang hoạt động tại --base-url")
+    parser.add_argument("--list-models", action="store_true", help="Liệt kê danh sách model đang hoạt động tại --solver-base-url")
     parser.add_argument("--export-by-specialty", action="store_true", help="Xuất thêm các file CSV Gold theo từng chuyên khoa cho Expert Proof")
+    parser.add_argument("--reprocess-checkpoint", action="store_true", help="Chỉ chạy lại Code Gate (regex số/trích dẫn) & lọc trùng từ checkpoint đã có (0 API call)")
     parser.add_argument("--reset", action="store_true", help="Xóa checkpoint cũ và chạy lại từ đầu")
     args = parser.parse_args()
-    base = args.base_url.rstrip("/")
+    solver_base = (args.base_url or args.solver_base_url).rstrip("/")
+    judge_base = (args.base_url or args.judge_base_url).rstrip("/")
     if args.list_models:
-        api_key, key_source = resolve_api_key(base)
-        models_url = base.removesuffix("/chat/completions") + "/models"
-        r = requests.get(models_url, headers={"Authorization": f"Bearer {api_key}"}, timeout=30)
-        r.raise_for_status()
-        ids = sorted(m["id"] for m in r.json().get("data", []))
-        print(f"Models available at {models_url} (key={key_source}):")
-        for mid in ids:
-            print(" ", mid)
+        for label, b_url in (("Solver", solver_base), ("Judge", judge_base)):
+            api_key, key_source = resolve_api_key(b_url)
+            models_url = b_url.removesuffix("/chat/completions") + "/models"
+            r = requests.get(models_url, headers={"Authorization": f"Bearer {api_key}"}, timeout=30)
+            r.raise_for_status()
+            ids = sorted(m["id"] for m in r.json().get("data", []))
+            print(f"[{label}] Models available at {models_url} (key={key_source}):")
+            for mid in ids:
+                print(" ", mid)
         return
-    url = base if base.endswith("/chat/completions") else (base + "/chat/completions")
-    run_validation(args.input, url, args.model, args.judge_model, args.limit, args.reset, args.delay)
+    solver_url = solver_base if solver_base.endswith("/chat/completions") else (solver_base + "/chat/completions")
+    judge_url = judge_base if judge_base.endswith("/chat/completions") else (judge_base + "/chat/completions")
+    run_validation(
+        args.input, solver_url, judge_url, args.model, args.judge_model,
+        args.limit, args.reset, args.delay, reprocess_checkpoint=args.reprocess_checkpoint,
+    )
     if args.export_by_specialty and DEFAULT_GOLD_OUT.exists():
         export_gold_by_specialty(DEFAULT_GOLD_OUT)
 

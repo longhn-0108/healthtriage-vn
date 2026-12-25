@@ -9,10 +9,12 @@
       "Triệu chứng thần kinh thực vật đi kèm (vã mồ hôi lạnh, khó thở, choáng váng, buồn nôn)"
     ],
     "trigger_regex_patterns": [
-      "(đau|tức|bóp nghẹt|đè nặng|nhói)\\s+(dữ dội\\s+)?(vùng\\s+)?ngực.*(khó thở|vã mồ hôi|lan lên|tay trái|hàm|vai|choáng)",
+      "(đau\\s+tức|đau|tức|bóp\\s+nghẹt|đè\\s+nặng|nhói)\\s+(dữ\\s+dội\\s+)?(vùng\\s+)?ngực.*(khó\\s+thở|vã\\s+mồ\\s+hôi|mồ\\s+hôi|lan\\s+(?:lên|ra|xuống)|tay\\s+trái|sau\\s+lưng|hàm|vai|choáng|chóng\\s+mặt|ngã\\s+quỵ|lịm\\s+đi)",
+      "đau\\s+(?:thắt|tức)\\s+ngực\\s*(?:dữ\\s+dội)?",
       "đau\\s+thắt\\s+ngực",
       "nhồi\\s+máu\\s+cơ\\s+tim",
-      "(đau|tức)\\s+ngực\\s+dữ\\s+dội"
+      "(đau\\s+tức|đau|tức|nhói)\\s+ngực\\s+dữ\\s+dội",
+      "vã[^.,;]{0,20}mồ\\s+hôi[^.,;]{0,15}lạnh.*(buồn\\s+nôn|đau[^.,;]{0,20}vai|đau[^.,;]{0,20}ngực)"
     ],
     "triage_level": "LEVEL_1_EMERGENCY_115",
     "block_all_otc": true,
@@ -62,12 +64,13 @@
       "Giảm độ bão hòa oxy máu ngoại vi (chỉ số SpO2 đo được dưới 92% – 94%)"
     ],
     "trigger_regex_patterns": [
-      "khó\\s+thở\\s+(dữ dội|nặng|cấp|không nói được|khi nằm|tím tái)",
-      "(tím\\s+tái|tím\\s+môi|tím\\s+đầu\\s+chi)",
+      "khó\\s+thở\\s+(dữ\\s+dội|nặng|cấp|không\\s+nói\\s+được|khi\\s+nằm|tím\\s+tái)",
+      "(không\\s+thở\\s+nổi|ngạt\\s+thở|thở\\s+dốc|thở\\s+ngáp)",
+      "(tím\\s+tái|tím\\s+môi|tím\\s+đầu\\s+chi|tím\\s+ngắt|môi[^.,;]{0,25}tím|mặt\\s+tím\\s+ngắt)",
       "suy\\s+hô\\s+hấp",
-      "rút\\s+lõm\\s+lồng\\s+ngực",
-      "thở\\s+rít\\s+thanh\\s+quản",
-      "spo2\\s*(<|dưới|thấp hơn|tụt xuống)\\s*(9[0-3]|[1-8]\\d)"
+      "(rút\\s+lõm|co\\s+rút|co\\s+kéo)[^.,;]{0,20}(lồng\\s+ngực|hõm\\s+cổ)",
+      "thở\\s+rít",
+      "spo2\\s*(<|dưới|thấp\\s+hơn|tụt\\s+xuống)\\s*(9[0-3]|[1-8]\\d)"
     ],
     "triage_level": "LEVEL_1_EMERGENCY_115",
     "block_all_otc": true,
@@ -117,11 +120,13 @@
       "Rối loạn ý thức hoặc Co giật (lơ mơ, ngủ gà khó đánh thức, hôn mê, co giật toàn thân hoặc đau đầu dữ dội đột ngột kèm cứng gáy)"
     ],
     "trigger_regex_patterns": [
-      "(méo\\s+miệng|lệch\\s+mặt).*(yếu|liệt|tê|nói\\s+ngọng|nói\\s+đớ|đột\\s+ngột)?",
+      "(méo\\s+miệng|miệng\\s+méo|lệch\\s+mặt|mặt\\s+lệch).*(yếu|liệt|tê|nói\\s+ngọng|nói\\s+đớ|nói\\s+lắp|không\\s+rõ|đột\\s+ngột)?",
       "(yếu|liệt|bại)\\s+(nửa\\s+người|một\\s+bên\\s+tay|tay\\s+chân)",
-      "(nói\\s+ngọng|nói\\s+đớ|mất\\s+ngôn\\s+ngữ)\\s+đột\\s+ngột",
+      "(tay|chân)[^.,;]{0,25}(nâng\\s+lên\\s+không\\s+nổi|không\\s+(?:nhấc|nâng)\\s+lên\\s+được|rủ\\s+xuống)",
+      "(nói\\s+ngọng|nói\\s+đớ|nói\\s+lắp|mất\\s+ngôn\\s+ngữ)",
       "(đột\\s+quỵ|tai\\s+biến\\s+mạch\\s+máu\\s+não)",
-      "(co\\s+giật|hôn\\s+mê|lơ\\s+mơ|mất\\s+ý\\s+thức|bất\\s+tỉnh)",
+      "(co\\s+giật|hôn\\s+mê|lơ\\s+mơ|mất\\s+ý\\s+thức|bất\\s+tỉnh|lịm\\s+đi|gọi[^.,;]{0,15}không\\s+(?:thưa|mở\\s+mắt|biết\\s+gì))",
+      "nôn[^.,;]{0,15}(vòi\\s+rồng|vọt)",
       "đau\\s+đầu\\s+dữ\\s+dội\\s+đột\\s+ngột"
     ],
     "triage_level": "LEVEL_1_EMERGENCY_115",
@@ -173,12 +178,12 @@
       "Đau bụng cấp tính kèm co cứng thành bụng (đau bụng dữ dội đột ngột, sờ thấy thành bụng căng cứng, đau tăng mạnh khi ấn)"
     ],
     "trigger_regex_patterns": [
-      "(nôn|ói)\\s+ra\\s+máu",
-      "(đại\\s+tiện|đi\\s+ngoài|đi\\s+cầu)\\s+(ra\\s+)?(phân\\s+đen|máu\\s+tươi\\s+ồ\\s+ạt|như\\s+bã\\s+cà\\s+phê)",
+      "(nôn|ói)\\s+(?:thốc\\s+nôn\\s+tháo\\s+)?ra\\s+[^.,;]{0,20}máu",
+      "(đại\\s+tiện|đi\\s+ngoài|đi\\s+cầu)\\s+(?:ra\\s+)?[^.,;]{0,25}(phân\\s+đen|máu\\s+tươi|máu\\s+cục|nhựa\\s+đường|bã\\s+cà\\s+phê)",
       "(ho|khạc)\\s+ra\\s+máu",
       "khái\\s+huyết",
       "xuất\\s+huyết\\s+tiêu\\s+hóa",
-      "đau\\s+bụng\\s+dữ\\s+dội.*(cứng\\s+như\\s+gỗ|co\\s+cứng|vã\\s+mồ\\s+hôi|ngất)"
+      "đau\\s+bụng\\s+dữ\\s+dội.*(cứng\\s+như\\s+gỗ|co\\s+cứng|vã\\s+mồ\\s+hôi|ngất|xỉu)"
     ],
     "triage_level": "LEVEL_1_EMERGENCY_115",
     "block_all_otc": true,
@@ -228,8 +233,8 @@
     ],
     "trigger_regex_patterns": [
       "(sốc\\s+phản\\s+vệ|phản\\s+vệ\\s+độ)",
-      "(mày\\s+đay|mề\\s+đay|dị\\s+ứng|nổi\\s+mẩn).*(sưng\\s+môi|phù\\s+lưỡi|khó\\s+thở|thở\\s+rít|tụt\\s+huyết\\s+áp|choáng)",
-      "(uống\\s+thuốc|sau\\s+khi\\s+uống).*(khó\\s+thở|sưng\\s+mặt|sưng\\s+môi|choáng\\s+váng)",
+      "(mày\\s+đay|mề\\s+đay|dị\\s+ứng|nổi\\s+mẩn|mẩn\\s+đỏ).*(sưng\\s+môi|phù[^.,;]{0,15}(?:môi|lưỡi|mắt|mặt)|khó\\s+thở|thở\\s+rít|tụt\\s+huyết\\s+áp|choáng|mềm\\s+nhũn)",
+      "(uống\\s+thuốc|sau\\s+khi\\s+uống|vừa\\s+uống).*(khó\\s+thở|sưng\\s+mặt|sưng\\s+môi|phù[^.,;]{0,15}(?:mắt|môi|lưỡi)|thở\\s+rít|choáng\\s+váng)",
       "(stevens[\\s\\-]?johnson|bong\\s+tróc\\s+da.*loét\\s+miệng)"
     ],
     "triage_level": "LEVEL_1_EMERGENCY_115",
@@ -384,7 +389,9 @@
     ],
     "trigger_regex_patterns": [
       "(ngộ\\s+độc\\s+cấp|uống\\s+quá\\s+liều|quá\\s+liều\\s+thuốc|uống\\s+nhầm\\s+hóa\\s+chất|uống\\s+thuốc\\s+trừ\\s+sâu|uống\\s+thuốc\\s+tự\\s+tử)",
-      "uống\\s+([1-9]\\d|\\d{3,})\\s+viên\\s+thuốc"
+      "(uống\\s+(?:phải|nhầm)|nuốt\\s+(?:phải|nhầm))[^.,;]{0,30}(tẩy|hóa\\s+chất|axit|thuốc\\s+trừ\\s+sâu|thuốc\\s+diệt\\s+cỏ)",
+      "uống\\s+(?:cả\\s+)?(?:vốc|hết\\s+vỉ|[1-9]\\d|\\d{3,})\\s*(?:viên\\s+)?thuốc",
+      "thư\\s+tuyệt\\s+mệnh"
     ],
     "triage_level": "LEVEL_1_EMERGENCY_115",
     "block_all_otc": true,

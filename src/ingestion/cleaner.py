@@ -101,7 +101,9 @@ def sanitize_medical_pua_text(text: str) -> str:
     for k, v in PUA_MEDICAL_MAP.items():
         if k in text:
             text = text.replace(k, v)
-    text = re.sub(r"[\uf000-\uf0ff\ufffd]", "", text)
+    # Khử ký tự điều khiển rác từ font Symbol/Word cũ (\x0e, \x10 thường là bullet)
+    text = text.replace("\x0e", "- ").replace("\x10", "- ")
+    text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\uf000-\uf0ff\ufffd]", "", text)
     text = re.sub(r"[ \t]{2,}", " ", text)
     return unicodedata.normalize("NFC", text)
 

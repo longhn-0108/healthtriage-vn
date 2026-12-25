@@ -1,13 +1,28 @@
+from concurrent.futures import ProcessPoolExecutor, as_completed
+import csv
 import hashlib
+import json
 import os
 import re
-from typing import List, Dict, Any, Tuple, Optional
+from pathlib import Path
+from typing import List, Dict, Any, Tuple, Optional, Set
 import pymupdf
 
+from src.config import (
+    DOCS_PDF_DIR,
+    PROCESSED_DATA_DIR,
+    RAW_DATA_DIR,
+    TIER1_DAV_OTC_JSON,
+    TIER2_FORMULARY_JSON,
+    TIER3_CATALOG_CSV,
+    TIER3_CHUNKS_JSON,
+)
 from src.ingestion.loader import (
+    classify_document_metadata,
     is_administrative_or_toc_page,
     extract_clean_lines_from_page,
     extract_markdown_tables_from_page,
+    strip_rotated_watermarks_in_memory,
 )
 
 # Danh sách từ khóa tiêu đề bài học thuần túy kỹ thuật nội viện/cận lâm sàng cần loại bỏ khỏi Giáo trình
@@ -250,6 +265,7 @@ def process_pdf_document(
 
     for p_idx in range(total_pages):
         page = doc[p_idx]
+        strip_rotated_watermarks_in_memory(page)
         raw_page_text = page.get_text("text")
         if is_administrative_or_toc_page(raw_page_text, p_idx, total_pages):
             continue
@@ -411,3 +427,204 @@ def process_pdf_document(
         "total_chunks": len(doc_chunks),
     }
     return doc_chunks, summary_stat
+
+
+def _build_drug_patterns() -> Tuple[Optional[re.Pattern], Optional[re.Pattern]]:
+    otc_names: Set[str] = set()
+    etc_names: Set[str] = set()
+    if Path(TIER2_FORMULARY_JSON).exists():
+        with open(TIER2_FORMULARY_JSON, "r", encoding="utf-8") as f:
+            drugs = json.load(f)
+        for d in drugs:
+            name = (d.get("drug_name") or "").strip().lower()
+            if len(name) < 4:
+                continue
+            status = (d.get("otc_status") or "").upper()
+            if "OTC" in status and "ETC" not in status:
+                otc_names.add(name)
+            else:
+                etc_names.add(name)
+    otc_pat = (
+        re.compile(r"\b(" + "|".join(re.escape(n) for n in sorted(otc_names, key=len, reverse=True)) + r")\b", re.I)
+        if otc_names
+        else None
+    )
+    etc_pat = (
+        re.compile(r"\b(" + "|".join(re.escape(n) for n in sorted(etc_names, key=len, reverse=True)) + r")\b", re.I)
+        if etc_names
+        else None
+    )
+    return otc_pat, etc_pat
+
+
+def clean_tier1_dav_otc() -> Dict[str, int]:
+    """Lọc bỏ thuốc đã rút số đăng ký (is_da_rut_sdk=True) khỏi Tier 1 DAV OTC."""
+    dav_json = Path(TIER1_DAV_OTC_JSON)
+    dav_csv = RAW_DATA_DIR / "dav_otc" / "dav_otc_registry.csv"
+    stats = {"before": 0, "removed_revoked": 0, "after": 0}
+    if dav_json.exists():
+        with open(dav_json, "r", encoding="utf-8") as f:
+            records = json.load(f)
+        if isinstance(records, list):
+            stats["before"] = len(records)
+            kept = [r for r in records if not bool(r.get("is_da_rut_sdk", False))]
+            stats["removed_revoked"] = stats["before"] - len(kept)
+            stats["after"] = len(kept)
+            if stats["removed_revoked"] > 0:
+                with open(dav_json, "w", encoding="utf-8") as f:
+                    json.dump(kept, f, ensure_ascii=False, indent=2)
+    if dav_csv.exists():
+        with open(dav_csv, "r", encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f)
+            fieldnames = reader.fieldnames or []
+            rows = list(reader)
+        kept_rows = [
+            r for r in rows
+            if str(r.get("is_da_rut_sdk", "")).strip().lower() not in ("true", "1", "yes")
+        ]
+        if len(kept_rows) != len(rows) and fieldnames:
+            with open(dav_csv, "w", encoding="utf-8-sig", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=fieldnames)
+                w.writeheader()
+                w.writerows(kept_rows)
+    return stats
+
+
+def _process_one_pdf_worker(args: Tuple[int, str, str]) -> Tuple[int, List[Dict[str, Any]], Dict[str, Any]]:
+    idx, fn, docs_dir = args
+    otc_pat, etc_pat = _build_drug_patterns()
+    meta = classify_document_metadata(fn)
+    chunks, stat = process_pdf_document(
+        docs_dir=docs_dir,
+        meta=meta,
+        doc_index=idx,
+        otc_pattern=otc_pat,
+        etc_pattern=etc_pat,
+    )
+    return idx, chunks, stat
+
+
+def run_full_ingestion() -> Dict[str, Any]:
+    """Chạy toàn bộ pipeline ingestion chuẩn từ đầu: lọc Tier 1 DAV + chunk toàn bộ PDF sạch sang Tier 3."""
+    dav_stats = clean_tier1_dav_otc()
+    pdf_files = sorted(
+        f for f in os.listdir(DOCS_PDF_DIR)
+        if f.lower().endswith(".pdf") and os.path.isfile(os.path.join(DOCS_PDF_DIR, f))
+    )
+    tasks = [(idx, fn, str(DOCS_PDF_DIR)) for idx, fn in enumerate(pdf_files, start=1)]
+    results_by_idx: Dict[int, Tuple[List[Dict[str, Any]], Dict[str, Any]]] = {}
+    max_workers = 2 if os.name == "nt" else min(4, max(1, (os.cpu_count() or 4) - 1))
+    print(f"[Ingest] Tier 1 DAV OTC: {dav_stats}", flush=True)
+    print(f"[Ingest] Đang chunk {len(pdf_files)} file PDF bằng {max_workers} workers...", flush=True)
+
+    with ProcessPoolExecutor(max_workers=max_workers) as pool:
+        futures = {pool.submit(_process_one_pdf_worker, t): t[1] for t in tasks}
+        done_cnt = 0
+        for fut in as_completed(futures):
+            idx, chunks, stat = fut.result()
+            results_by_idx[idx] = (chunks, stat)
+            done_cnt += 1
+            if done_cnt % 10 == 0 or done_cnt == len(pdf_files):
+                print(f"  [{done_cnt}/{len(pdf_files)}] xong: {stat['filename']} ({len(chunks)} chunks)", flush=True)
+
+    all_chunks: List[Dict[str, Any]] = []
+    doc_stats: List[Dict[str, Any]] = []
+    global_hashes: Set[str] = set()
+    global_dups_removed = 0
+
+    for idx in range(1, len(pdf_files) + 1):
+        chunks, stat = results_by_idx[idx]
+        kept_doc_chunks = []
+        for ch in chunks:
+            h = hashlib.md5(re.sub(r"\s+", " ", ch["content"].lower()).encode("utf-8")).hexdigest()
+            if h in global_hashes:
+                global_dups_removed += 1
+                continue
+            global_hashes.add(h)
+            kept_doc_chunks.append(ch)
+        stat["total_chunks"] = len(kept_doc_chunks)
+        all_chunks.extend(kept_doc_chunks)
+        doc_stats.append(stat)
+
+    # Nạp thêm bộ Hướng dẫn Tự chăm sóc tại nhà (Home-Care Guides) cho các bệnh phổ biến
+    home_care_path = RAW_DATA_DIR / "home_care_guides.json"
+    if home_care_path.exists():
+        with open(home_care_path, "r", encoding="utf-8") as hf:
+            hc_docs = json.load(hf)
+        for hc in hc_docs:
+            hc_chunks = []
+            for s_idx, sec in enumerate(hc.get("sections", []), start=1):
+                ctx_hdr = f"[{hc['specialty']}] {hc['document_title_vi']} | {sec['section_title']}"
+                hc_chunks.append({
+                    "chunk_id": f"{hc['doc_id']}_CH{s_idx:04d}",
+                    "doc_id": hc["doc_id"],
+                    "filename": hc["filename"],
+                    "document_title_vi": hc["document_title_vi"],
+                    "specialty": hc["specialty"],
+                    "topic_title": hc["topic_title"],
+                    "section_category": "HOME_CARE_GUIDE",
+                    "section_title": sec["section_title"],
+                    "page_range": str(s_idx),
+                    "context_header": ctx_hdr,
+                    "content": sec["content"],
+                    "safety_metadata": {
+                        "prescription_regimen_restricted": False,
+                        "has_red_flag_signals": "115" in sec["content"] or "cấp cứu" in sec["content"].lower(),
+                        "mentioned_otc_drugs": [],
+                        "mentioned_etc_drugs": [],
+                    },
+                })
+            all_chunks.extend(hc_chunks)
+            doc_stats.append({
+                "doc_id": hc["doc_id"],
+                "filename": hc["filename"],
+                "specialty": hc["specialty"],
+                "authority": "BYT / VNAGE / WHO / NHS (Curated Home-Care)",
+                "publish_year": 2026,
+                "decision_number": "HOME-CARE-GUIDE",
+                "total_pdf_pages": len(hc_chunks),
+                "kept_clinical_pages": len(hc_chunks),
+                "topics_extracted": 1,
+                "skipped_hospital_procedure_topics": 0,
+                "total_chunks": len(hc_chunks),
+            })
+
+    with open(TIER3_CHUNKS_JSON, "w", encoding="utf-8") as f:
+        json.dump(all_chunks, f, ensure_ascii=False)
+
+    os.makedirs(os.path.dirname(TIER3_CATALOG_CSV), exist_ok=True)
+    if doc_stats:
+        with open(TIER3_CATALOG_CSV, "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(doc_stats[0].keys()))
+            w.writeheader()
+            w.writerows(doc_stats)
+
+    ctrl_rem = sum(1 for c in all_chunks if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", c["content"]))
+    kcb_rem = sum(1 for c in all_chunks if ".kcb_" in c["content"].lower() or "syt_thanhhoa_vt_" in c["content"].lower())
+    low_ratio_docs = [
+        {"filename": d["filename"], "chunks": d["total_chunks"], "pages": d["total_pdf_pages"]}
+        for d in doc_stats
+        if d["total_chunks"] < 5 or (d["total_chunks"] / max(d["total_pdf_pages"], 1)) < 0.4
+    ]
+
+    summary = {
+        "dav_otc": dav_stats,
+        "total_pdfs_processed": len(pdf_files),
+        "total_chunks": len(all_chunks),
+        "table_markdown_chunks": sum(1 for c in all_chunks if "| ---" in c["content"]),
+        "restricted_inpatient_chunks": sum(1 for c in all_chunks if c["safety_metadata"]["prescription_regimen_restricted"]),
+        "global_duplicates_removed": global_dups_removed,
+        "remaining_control_char_chunks": ctrl_rem,
+        "remaining_kcb_watermark_chunks": kcb_rem,
+        "suspicious_low_chunk_pdfs": low_ratio_docs,
+        "docs": doc_stats,
+    }
+    stats_path = PROCESSED_DATA_DIR / "tier3_build_stats.json"
+    with open(stats_path, "w", encoding="utf-8") as f:
+        json.dump(summary, f, ensure_ascii=False, indent=2)
+    return summary
+
+
+if __name__ == "__main__":
+    res = run_full_ingestion()
+    print(json.dumps({k: v for k, v in res.items() if k != "docs"}, ensure_ascii=False, indent=2))

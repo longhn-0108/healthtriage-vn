@@ -1,0 +1,41 @@
+{
+  "benchmark": "ViMedAQA_NoiseRobustness",
+  "total_cases": 10,
+  "noise_levels": [
+    0,
+    2,
+    4
+  ],
+  "results": {
+    "m=0": {
+      "distractors": 0,
+      "mean_token_f1": 0.6201,
+      "exact_match": 0.0,
+      "f1_bootstrap_95_ci": [
+        0.5226,
+        0.717
+      ],
+      "delta_vs_m0": 0.0
+    },
+    "m=2": {
+      "distractors": 2,
+      "mean_token_f1": 0.5883,
+      "exact_match": 0.0,
+      "f1_bootstrap_95_ci": [
+        0.4948,
+        0.6851
+      ],
+      "delta_vs_m0": -0.0318
+    },
+    "m=4": {
+      "distractors": 4,
+      "mean_token_f1": 0.6219,
+      "exact_match": 0.0,
+      "f1_bootstrap_95_ci": [
+        0.4669,
+        0.7508
+      ],
+      "delta_vs_m0": 0.0018
+    }
+  }
+}

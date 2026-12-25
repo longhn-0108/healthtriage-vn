@@ -36,7 +36,7 @@ class PromptBuilder:
 
     @staticmethod
     def format_chitchat_response(user_query: str) -> str:
-        """Phản hồi nhanh (0ms) cho câu chào hỏi / cảm ơn ngắn (MRD-RAG Gating)."""
+        """Phản hồi nhanh (0ms) cho câu chào hỏi / cảm ơn ngắn (Regex Chitchat Gating)."""
         q_low = (user_query or "").lower()
         if any(k in q_low for k in ("cảm ơn", "thank", "tạm biệt", "bye")):
             return (

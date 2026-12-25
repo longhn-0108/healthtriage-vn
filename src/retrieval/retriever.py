@@ -16,7 +16,7 @@ from src.embeddings.embedding import EmbeddingModelManager
 from src.database.vector_db import LocalVectorStore, tokenize_vi_medical
 from src.retrieval.reranker import CrossEncoderReranker
 
-# Tham số Hybrid RRF tối ưu cho kho 20.034 chunks (ưu tiên BM25 thuật ngữ y khoa + mở rộng candidate pool trước rerank)
+# Tham số Hybrid RRF tối ưu cho kho 20.432 chunks (lấy từ src/config.py)
 _USE_ENV_WEIGHTS = (DENSE_WEIGHT != 0.5 or BM25_WEIGHT != 0.5)
 OPTIMIZED_DENSE_WEIGHT = DENSE_WEIGHT if _USE_ENV_WEIGHTS else 0.35
 OPTIMIZED_BM25_WEIGHT = BM25_WEIGHT if _USE_ENV_WEIGHTS else 0.65
@@ -52,6 +52,14 @@ class MedicalHybridRetriever:
         self.metadata = self.vector_store.metadata
         self.faiss_index = self.vector_store.faiss_index
         self.bm25 = self.vector_store.bm25
+
+        if not self.vector_store.exists() or self.faiss_index is None or not self.metadata:
+            available = sorted(p.name for p in self.vector_store.store_dir.parent.iterdir() if p.is_dir()) if self.vector_store.store_dir.parent.exists() else []
+            raise FileNotFoundError(
+                f"Không tìm thấy VectorStore hợp lệ tại '{self.vector_store.store_dir}' (model_key='{model_key}'). "
+                f"Các VectorStore hiện có: {available}. "
+                "Kiểm tra lại biến EMBEDDING_MODEL_KEY trong file .env hoặc truyền --model-key bge_m3."
+            )
 
         resolved_custom_path = custom_embedding_model_path or (
             None if model_key in EMBEDDING_MODELS_CONFIG else manifest_model
@@ -115,8 +123,8 @@ class MedicalHybridRetriever:
         clean_search_q = re.sub(r"bước\s*\d+(?:\s*/\s*\d+)?\s*[—–:-]?", " ", query, flags=re.IGNORECASE)
         clean_search_q = re.sub(r"\s+", " ", clean_search_q).strip() or query
 
-        dense_hits = self.search_vector(clean_search_q, top_k=candidate_pool)
-        bm25_hits = self.search_bm25(clean_search_q, top_k=candidate_pool)
+        dense_hits = self.search_vector(clean_search_q, top_k=candidate_pool) if dense_weight > 0 else []
+        bm25_hits = self.search_bm25(clean_search_q, top_k=candidate_pool) if bm25_weight > 0 else []
 
         dense_score_map = {idx: sc for idx, sc in dense_hits}
         bm25_score_map = {idx: sc for idx, sc in bm25_hits}
@@ -135,8 +143,12 @@ class MedicalHybridRetriever:
         ctx_text = f"{q_low} {prof_preg} {prof_cond}"
 
         has_obgyn_ctx = any(k in ctx_text for k in (
-            "thai", "bầu", "sau sinh", "hậu sản", "sản phụ", "kinh nguyệt", "âm đạo", "âm hộ",
-            "cho con bú", "tử cung", "buồng trứng", "tiền sản giật", "sảy thai", "phụ khoa",
+            "thai", "bầu", "sau sinh", "hậu sản", "sản phụ", "sản giật", "tiền sản giật",
+            "kinh nguyệt", "rong kinh", "rong huyết", "chu kỳ kinh", "mãn kinh",
+            "âm đạo", "âm hộ", "sinh dục", "cho con bú", "tử cung", "buồng trứng", "phần phụ",
+            "sảy thai", "phụ khoa", "đẻ non", "non tháng", "sơ sinh", "chuyển dạ", "sau đẻ",
+            "băng huyết", "rau tiền đạo", "nhau tiền đạo", "vỡ ối", "nguyên bào nuôi",
+            "tuyến vú", "ngừa thai", "tránh thai", "estrogen", "progestin",
         ))
         has_psych_ctx = any(k in ctx_text for k in (
             "tâm thần", "trầm cảm", "lo âu", "hoang tưởng", "ảo giác", "tự tử", "mất ngủ", "stress", "tâm lý",

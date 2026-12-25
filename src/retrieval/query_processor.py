@@ -4,12 +4,15 @@ import json
 from typing import Dict, List, Any, Optional
 
 from src.config import (
+    TIER1_CIRCULAR07_MAP_JSON,
     TIER2_FORMULARY_JSON,
     TIER4_OPQRST_BANK_JSON,
     TIER4_RISK_MATRIX_JSON,
     TIER5_RED_FLAG_JSON,
 )
 from src.retrieval.clinical_safety import (
+    classify_esi_level,
+    detect_context_contradictions,
     evaluate_clinical_safety,
     smart_extract_clinical_section,
 )
@@ -67,6 +70,22 @@ BRAND_TO_GENERIC_ALIASES: Dict[str, str] = {
     "bisolvon": "bromhexin",
     "mucosolvan": "ambroxol",
 }
+
+# Hậu tố muối dược dụng phổ biến trong Dược thư Quốc gia 2018 (để tách tên hoạt chất gốc khi dựng chỉ mục)
+PHARMA_SALT_SUFFIX_RE = re.compile(
+    r"\s+(?:citrat|citrate|hydroclorid|hydrochloride|natri|sodium|kali|potassium|calci|calcium|"
+    r"maleat|maleate|tartrat|tartrate|sulfat|sulfate|phosphat|phosphate|acetat|acetate|"
+    r"fumarat|fumarate|mesylat|mesylate|besylat|besylate|succinat|succinate|bromid|bromide|"
+    r"clorid|chloride|nitrat|nitrate|dipropionat|valerat|propionat|monohydrat|trihydrat)\b.*$",
+    re.I,
+)
+
+# Mệnh đề chỉ định thuốc nền trong câu hỏi tương tác (vd "đang dùng Nitroglycerin trị đau thắt ngực, uống thêm Sildenafil...")
+MEDICATION_INDICATION_CLAUSE_RE = re.compile(
+    r"(?:đang\s+)?(?:dùng|uống|sử\s+dụng)\s+[^,.;!?]{1,40}\s+(?:để\s+)?(?:trị|chữa|điều\s+trị|phòng)\s+"
+    r"(?:đau\s+thắt\s+ngực|co\s+giật|đột\s+quỵ|khó\s+thở|suy\s+tim)",
+    re.I,
+)
 
 # ==============================================================================
 # 2. BỘ PHÂN TÍCH PHẠM VI PHỦ ĐỊNH (NegEx Scope Parser) — CHỐNG XÓA NHẦM CỜ ĐỎ
@@ -146,15 +165,27 @@ UNSIGNED_VI_MAP = [
     (r"\bdau thuong vi\b", "đau thượng vị"),
     (r"\bdau dau\b", "đau đầu"),
     (r"\bnhuc dau\b", "nhức đầu"),
+    (r"\bdau tuc nguc\b", "đau tức ngực"),
     (r"\bdau nguc\b", "đau ngực"),
     (r"\btuc nguc\b", "tức ngực"),
     (r"\bdau that nguc\b", "đau thắt ngực"),
+    (r"\bdu doi\b", "dữ dội"),
+    (r"\bmo hoi\b", "mồ hôi"),
+    (r"\bsau lung\b", "sau lưng"),
+    (r"\bcanh tay trai\b", "cánh tay trái"),
     (r"\bkho tho\b", "khó thở"),
     (r"\bkhong tho duoc\b", "không thở được khó thở"),
+    (r"\bkhong tho noi\b", "không thở nổi"),
+    (r"\btho doc\b", "thở dốc"),
+    (r"\btim tai\b", "tím tái"),
     (r"\bsot cao\b", "sốt cao"),
     (r"\bsot nhe\b", "sốt nhẹ"),
     (r"\bsot xuat huyet\b", "sốt xuất huyết"),
     (r"\btieu chay\b", "tiêu chảy"),
+    (r"\bdi ngoai ra\b", "đi ngoài ra"),
+    (r"\bmau tuoi\b", "máu tươi"),
+    (r"\bmau cuc den\b", "máu cục đen"),
+    (r"\bnhua duong\b", "nhựa đường"),
     (r"\bnon ra mau\b", "nôn ra máu"),
     (r"\bho ra mau\b", "ho ra máu"),
     (r"\bho khan\b", "ho khan"),
@@ -165,9 +196,11 @@ UNSIGNED_VI_MAP = [
     (r"\bchay mau am dao\b", "chảy máu âm đạo"),
     (r"\bco giat\b", "co giật"),
     (r"\bmeo mieng\b", "méo miệng"),
+    (r"\bmieng meo\b", "miệng méo"),
     (r"\bnoi ngong\b", "nói ngọng"),
     (r"\bbat tinh\b", "bất tỉnh"),
     (r"\bngat xiu\b", "ngất xỉu"),
+    (r"\bxiu xuong\b", "xỉu xuống"),
     (r"\bbuon non\b", "buồn nôn"),
     (r"\bchong mat\b", "chóng mặt"),
     (r"\bnoi me day\b", "nổi mề đay"),
@@ -254,21 +287,68 @@ class QueryProcessor:
         self.tier4_risk_matrix: Dict[str, Any] = self._load_json(TIER4_RISK_MATRIX_JSON, {})
         self.tier5_red_flags: List[Dict[str, Any]] = self._load_json(TIER5_RED_FLAG_JSON, [])
 
-        # Xây dựng chỉ mục tra cứu nhanh tên hoạt chất & biệt dược Tầng 2
+        # Xây dựng chỉ mục tra cứu nhanh tên hoạt chất & biệt dược trực tiếp từ 684 chuyên luận Dược thư QG 2018
+        _NON_DRUG_PAREN_STOP = {
+            "oral", "topical", "systemic", "injection", "ophthalmic", "nasal",
+            "rectal", "inhaled", "vaginal", "external", "parenteral", "dental",
+        }
         self.drug_lookup_map: Dict[str, Dict[str, Any]] = {}
         for m in self.tier2_monographs:
-            name_vi = re.sub(r"\(.*?\)", "", m.get("drug_name_vi", "") or "").strip().lower()
-            inn = re.sub(r"\(.*?\)", "", m.get("international_name_inn", "") or "").strip().lower()
-            alias = re.sub(r"\(.*?\)", "", m.get("alias_name", "") or "").strip().lower()
-            for nm in [name_vi, inn, alias]:
+            raw_fields = [
+                ("vi", m.get("drug_name_vi", "") or ""),
+                ("inn", m.get("international_name_inn", "") or ""),
+                ("alias", m.get("alias_name", "") or ""),
+            ]
+            cand_names: List[str] = []
+            for field_kind, rf in raw_fields:
+                base_nm = re.sub(r"\(.*?\)", "", rf).strip().lower()
+                names_to_add = [base_nm] if base_nm else []
+                # Chỉ lấy tên đồng nghĩa trong ngoặc đơn từ tên quốc tế INN thuần ASCII (vd: "Glyceryl trinitrate (Nitroglycerin)")
+                # để tránh lấy nhầm đường dùng tiếng Việt trong ngoặc như "TRETINOIN (UỐNG)"
+                if field_kind == "inn":
+                    for p in re.findall(r"\(([^()]{5,35})\)", rf):
+                        p_low = p.strip().lower()
+                        if re.fullmatch(r"[a-z][a-z0-9\-\s]{4,34}", p_low) and p_low not in _NON_DRUG_PAREN_STOP:
+                            names_to_add.append(p_low)
+                for nm in names_to_add:
+                    cand_names.append(nm)
+                    # Tách thêm hoạt chất gốc không kèm muối dược dụng (vd: "sildenafil citrat" -> "sildenafil")
+                    salt_stripped = PHARMA_SALT_SUFFIX_RE.sub("", nm).strip()
+                    if salt_stripped and salt_stripped != nm and len(salt_stripped) >= 5:
+                        cand_names.append(salt_stripped)
+            for nm in cand_names:
                 if len(nm) >= 4 and not nm.startswith(("các ", "thuốc ", "dung dịch", "vắc xin", "huyết thanh")):
-                    self.drug_lookup_map[nm] = m
+                    self.drug_lookup_map.setdefault(nm, m)
             for brand in m.get("otc_brand_examples", [])[:15]:
                 b_clean = re.split(r"[\d\(]", brand)[0].strip().lower()
                 if len(b_clean) >= 5 and b_clean not in self.drug_lookup_map:
                     self.drug_lookup_map[b_clean] = m
 
-        # Nối toàn bộ bảng biệt dược phổ biến tại Việt Nam (Panadol, Efferalgan, Hapacol, Augmentin...)
+        # Nạp Danh mục thuốc không kê đơn chính thức (Thông tư 07/2017/TT-BYT) để áp dụng quy tắc pháp lý:
+        # Thuốc không thuộc Danh mục OTC Thông tư 07 -> mặc định là thuốc kê đơn (ETC)
+        c07_data = self._load_json(TIER1_CIRCULAR07_MAP_JSON, {})
+        self.circular07_otc_generics: set = set()
+        if isinstance(c07_data, dict):
+            for k in c07_data.keys():
+                self.circular07_otc_generics.add(str(k).strip().lower())
+            for v in c07_data.values():
+                if isinstance(v, str):
+                    self.circular07_otc_generics.add(v.strip().lower())
+                elif isinstance(v, list):
+                    for x in v:
+                        self.circular07_otc_generics.add(str(x).strip().lower())
+        elif isinstance(c07_data, list):
+            for item in c07_data:
+                if isinstance(item, dict):
+                    for fk in ("hoat_chat", "ingredient", "inn", "generic_name", "name"):
+                        if item.get(fk):
+                            self.circular07_otc_generics.add(str(item[fk]).strip().lower())
+                else:
+                    self.circular07_otc_generics.add(str(item).strip().lower())
+
+        # Nối bảng biệt dược phổ biến tại VN với chuyên luận Dược thư 2018; nếu chưa có chuyên luận trong Dược thư 2018
+        # thì đối chiếu Danh mục OTC Thông tư 07/2017/TT-BYT (không có trong danh mục OTC -> mặc định ETC theo luật)
+        self.unmonographed_non_otc_aliases: Dict[str, str] = {}
         for brand_key, generic_val in BRAND_TO_GENERIC_ALIASES.items():
             if brand_key in self.drug_lookup_map:
                 continue
@@ -282,6 +362,9 @@ class QueryProcessor:
                         break
             if target_mono is not None:
                 self.drug_lookup_map[brand_key] = target_mono
+            elif not any(generic_val in otc_g for otc_g in self.circular07_otc_generics):
+                self.unmonographed_non_otc_aliases[brand_key] = generic_val
+                self.unmonographed_non_otc_aliases[generic_val] = generic_val
 
         sorted_drug_keys = sorted(self.drug_lookup_map.keys(), key=len, reverse=True)
         if sorted_drug_keys:
@@ -306,6 +389,9 @@ class QueryProcessor:
         if INFORMATIONAL_DEFINITION_REGEX.match((user_query or "").strip()):
             return {"is_emergency": False, "triage_level": None, "block_all_otc": False}
         cleaned_text = strip_negated_red_flags_scoped(user_query)
+        # Không báo giả cấp cứu 115 khi triệu chứng chỉ là mục đích điều trị của thuốc nền trong câu hỏi tương tác thuốc
+        if re.search(r"(uống\s+thêm|uống\s+chung|dùng\s+chung|phối\s+hợp|kết\s+hợp|tương\s+tác)", cleaned_text, re.I):
+            cleaned_text = MEDICATION_INDICATION_CLAUSE_RE.sub(" ", cleaned_text)
         triggered = []
         for rule in self.tier5_red_flags:
             for pat in rule.get("trigger_regex_patterns", []):
@@ -455,6 +541,12 @@ class QueryProcessor:
                 },
             })
 
+        if not has_etc and self.unmonographed_non_otc_aliases:
+            for alias_term in self.unmonographed_non_otc_aliases:
+                if re.search(rf"\b{re.escape(alias_term)}\b", q_low):
+                    has_etc = True
+                    break
+
         return {
             "mentioned_drugs": detected,
             "has_etc_drug": has_etc,
@@ -544,6 +636,7 @@ class QueryProcessor:
         self,
         user_query: str,
         user_profile: Optional[Dict[str, Any]] = None,
+        history: Optional[List[Dict[str, Any]]] = None,
     ) -> Dict[str, Any]:
         """Phân tích toàn diện câu hỏi đầu vào qua Tầng 0 (Gating), Tầng 5, Tầng 1-2 và Tầng 4."""
         raw_q = (user_query or "").strip()
@@ -618,6 +711,21 @@ class QueryProcessor:
             if msg_line not in drug_res["profile_safety_warnings"]:
                 drug_res["profile_safety_warnings"].append(msg_line)
 
+        contradictions = detect_context_contradictions(
+            query_text=normalized_query,
+            user_profile=user_profile,
+            history=history,
+        )
+        esi_triage = classify_esi_level(
+            query_text=normalized_query,
+            red_flag_res=red_flag_res,
+            drug_res=drug_res,
+            clinical_safety=clinical_safety,
+            opqrst_clarification=clarification,
+            user_profile=user_profile,
+            is_chitchat=is_chitchat,
+        )
+
         return {
             "raw_query": raw_q,
             "normalized_query": normalized_query,
@@ -626,6 +734,8 @@ class QueryProcessor:
             "red_flag_check": red_flag_res,
             "drug_check": drug_res,
             "clinical_safety": clinical_safety,
+            "contradictions": contradictions,
+            "esi_triage": esi_triage,
             "opqrst_clarification": clarification,
             "triage_scenario": {
                 "symptom_group_id": triage_sym.get("symptom_group_id", "SYM_14_GENERAL_MEDICATION_INQUIRY"),

@@ -61,13 +61,13 @@ def verify_numeric_grounding(
 
 class HealthTriageRAGPipeline:
     """
-    Pipeline Tổng thể HealthTriage AI v2 (Safety-First Clinical Reasoning RAG):
-      0. Tầng 0 (Gating & Profile)                    -> Bỏ qua retrieval với câu xã giao; gắn hồ sơ sớm.
-      1. Tầng 5 (QueryProcessor.check_red_flags)      -> NegEx Scope Parser -> Ngắt mạch Cấp cứu 115 (0ms).
-      2. Tầng 1 & 2 (QueryProcessor.detect_drugs)     -> Chặn ETC, kiểm tra đường dùng OTC, Double-Dosing & Profile Contraindications.
-      3. Tầng 4 (QueryProcessor.match_triage)         -> OPQRST + BODHI Humble Clarification.
-      4. Tầng 3 (MedicalHybridRetriever.search_hybrid)-> FAISS + BM25 RRF + Profile-Aware Soft Demotion + MedCoT-RAG Causal Rerank.
-      5. Generation (MedicalLLMGenerator)             -> Qwen2.5-3B QLoRA + Atomic Numeric Grounding Check.
+    Pipeline Tổng thể HealthTriage AI (Safety-First Hybrid Medical RAG & Triage):
+      0. Tầng 0 (Regex Gating & Profile)               -> Bỏ qua retrieval với câu xã giao; gắn hồ sơ sớm.
+      1. Tầng 5 (QueryProcessor.check_red_flags)       -> NegEx Scope Parser -> Ngắt mạch Cấp cứu 115 (0ms).
+      2. Tầng 1 & 2 (QueryProcessor.detect_drugs)      -> Chặn ETC, kiểm tra đường dùng OTC, Double-Dosing & Profile Contraindications.
+      3. Tầng 4 (QueryProcessor.match_triage)          -> Phân độ ESI 1–5 + OPQRST Clarification Check.
+      4. Tầng 3 (MedicalHybridRetriever.search_hybrid) -> FAISS + BM25 RRF + Profile-Aware Soft Demotion + Rule-based Clinical Keyword Weighting + Evidence Gate.
+      5. Generation (MedicalLLMGenerator)              -> Qwen2.5-7B-Instruct (Prompt-Grounded) + Atomic Numeric & Dose Verification.
     """
 
     def __init__(
@@ -94,7 +94,7 @@ class HealthTriageRAGPipeline:
         current_retrieval_q: str,
         chat_history: Optional[List[Dict[str, str]]] = None,
     ) -> str:
-        """MRD-RAG: ghép tối đa 2 lượt lời khai bệnh nhân gần nhất vào query truy hồi để giải quyết đại từ mơ hồ."""
+        """Multi-turn Query Concatenation (lấy cảm hứng từ MRD-RAG): ghép tối đa 2 lượt lời khai gần nhất."""
         if not chat_history:
             return current_retrieval_q
         prev_user_msgs = [
@@ -119,13 +119,23 @@ class HealthTriageRAGPipeline:
 
         # Bước 1: Phân tích câu hỏi + hồ sơ qua Tầng 0, Tầng 5, Tầng 1-2 và Tầng 4
         q_analysis = self.query_processor.process_query(user_query, user_profile=user_profile)
+        esi_triage = q_analysis.get("esi_triage") or {}
+        esi_level = esi_triage.get("esi_level", 4)
+        esi_to_legacy = {
+            1: "LEVEL_1_EMERGENCY_115",
+            2: "LEVEL_2_HIGH_RISK_CLINICAL",
+            3: "LEVEL_3_CLINICAL_CONSULT",
+            4: "LEVEL_4_INFO_AND_TRIAGE",
+            5: "LEVEL_5_INFO_ONLY",
+        }
 
-        # Bước 1b: Rule-based Gating (MRD-RAG) cho câu xã giao / cảm ơn ngắn
+        # Bước 1b: Regex Chitchat Gating (0ms) cho câu xã giao / cảm ơn ngắn
         if q_analysis.get("is_chitchat"):
             return {
                 "query": user_query,
                 "status": "CHITCHAT_GATED",
-                "triage_level": "LEVEL_4_INFO_AND_TRIAGE",
+                "triage_level": esi_to_legacy.get(esi_level, "LEVEL_5_INFO_ONLY"),
+                "esi_triage": esi_triage,
                 "allow_otc": False,
                 "answer": self.prompt_builder.format_chitchat_response(user_query),
                 "backend_used": "Rule-based Gating (0ms)",
@@ -142,6 +152,7 @@ class HealthTriageRAGPipeline:
                 "query": user_query,
                 "status": "EMERGENCY_RED_FLAG_115",
                 "triage_level": "LEVEL_1_EMERGENCY_115",
+                "esi_triage": esi_triage,
                 "allow_otc": False,
                 "answer": emergency_msg,
                 "red_flag_details": rf,
@@ -149,7 +160,7 @@ class HealthTriageRAGPipeline:
                 "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
             }
 
-        # Bước 3: Truy xuất Lai Tầng 3 (MRD-RAG Multi-turn + Colloquial Expansion + Profile-Aware + Causal Rerank)
+        # Bước 3: Truy xuất Lai Tầng 3 + Cổng Đủ Bằng Chứng (Evidence Gate)
         use_ce = self.use_cross_encoder_reranker if use_cross_encoder is None else use_cross_encoder
         base_search_q = q_analysis.get("retrieval_query") or q_analysis.get("normalized_query", user_query)
         search_q = self.build_multiturn_retrieval_query(base_search_q, chat_history=chat_history)
@@ -161,28 +172,38 @@ class HealthTriageRAGPipeline:
             only_patient_safe=only_patient_safe_chunks,
             user_profile=user_profile,
         )
+        evidence_gate = self.retriever.evaluate_evidence_sufficiency(
+            retrieved_chunks,
+            query_analysis=q_analysis,
+        )
+        effective_chunks = evidence_gate["filtered_chunks"]
 
-        # Bước 4: Xây dựng Prompt và gọi Generator (Qwen2.5-3B-Instruct / Fallback)
+        # Bước 4: Xây dựng Prompt và gọi Generator (Qwen2.5-7B-Instruct Prompt-Grounded / Fallback)
         messages = self.prompt_builder.build_rag_messages(
             user_query=user_query,
             query_analysis=q_analysis,
-            retrieved_chunks=retrieved_chunks,
+            retrieved_chunks=effective_chunks,
             chat_history=chat_history,
         )
         gen_out = self.generator.generate(
             messages=messages,
             query_analysis=q_analysis,
-            retrieved_chunks=retrieved_chunks,
+            retrieved_chunks=effective_chunks,
         )
 
         # Bước 5: Kiểm chứng số liệu & liều lượng hậu sinh (Dose Verifier có quy đổi g <-> mg + Numeric Grounding)
-        grounding = verify_numeric_grounding(gen_out["answer"], retrieved_chunks, q_analysis)
+        grounding = verify_numeric_grounding(gen_out["answer"], effective_chunks, q_analysis)
         dose_check = verify_generated_doses(
             gen_out["answer"],
-            retrieved_chunks,
+            effective_chunks,
             q_analysis.get("drug_check", {}).get("mentioned_drugs", []),
         )
         final_answer = gen_out["answer"]
+        if not evidence_gate["has_sufficient_evidence"]:
+            final_answer = (
+                final_answer
+                + "\n\n⚠️ *Lưu ý bằng chứng: Không tìm thấy đoạn phác đồ đạt ngưỡng tin cậy cao cho câu hỏi này; vui lòng tham khảo trực tiếp bác sĩ hoặc dược sĩ.*"
+            )
         if not dose_check["verified"] and dose_check.get("warning_note"):
             final_answer = final_answer + dose_check["warning_note"]
 
@@ -190,12 +211,18 @@ class HealthTriageRAGPipeline:
         return {
             "query": user_query,
             "status": "OK_RAG_COMPLETED",
-            "triage_level": "LEVEL_2_OR_3_CLINICAL_CONSULT" if (q_analysis["drug_check"]["has_etc_drug"] or clin_critical) else "LEVEL_4_INFO_AND_TRIAGE",
+            "triage_level": esi_to_legacy.get(esi_level, "LEVEL_4_INFO_AND_TRIAGE"),
+            "esi_triage": esi_triage,
             "allow_otc": (not q_analysis["drug_check"]["has_etc_drug"]) and (not q_analysis["drug_check"].get("has_double_dosing", False)) and (not clin_critical),
             "answer": final_answer,
             "backend_used": gen_out["backend_used"],
             "query_analysis": q_analysis,
-            "retrieved_chunks": retrieved_chunks,
+            "retrieved_chunks": effective_chunks,
+            "evidence_sufficiency": {
+                "has_sufficient_evidence": evidence_gate["has_sufficient_evidence"],
+                "kept_chunks": len(effective_chunks),
+                "total_retrieved": len(retrieved_chunks),
+            },
             "numeric_grounding": grounding,
             "dose_verification": dose_check,
             "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
